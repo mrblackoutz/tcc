@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": 1,
-  "updatedOn": "2026-11-04",
+  "updatedOn": "2026-11-15",
   "evidence": [
     {
       "evidenceId": "ADM-07-2026-09-01-01",
@@ -87,7 +87,8 @@
         "advisorSignaturePresent": false,
         "answersMatchDraft": "yes, with ChatGPT, Copilot and image generation also marked"
       },
-      "conclusion": "students-signed-advisor-signature-pending"
+      "conclusion": "students-signed-advisor-signature-pending",
+      "supersededBy": "SUB-01-2026-11-09-01"
     },
     {
       "evidenceId": "ADM-02-2026-10-31-02",
@@ -109,7 +110,33 @@
         "singlePdfSha256": "2e95885e83da5aea645a5c34f67065162a8648325882d27d25adb55c90981d35",
         "singlePdfPages": 22
       },
-      "conclusion": "single-pdf-built-awaiting-four-signatures"
+      "conclusion": "single-pdf-built-awaiting-four-signatures",
+      "supersededBy": "SUB-01-2026-11-09-01"
+    },
+    {
+      "evidenceId": "SUB-01-2026-11-09-01",
+      "taskId": "SUB-01",
+      "sourceKind": "single-submission-pdf-signed-govbr",
+      "localPath": ".runtime/submission/relatorio_tcc_ii_submissao.pdf",
+      "sha256": "319240fb8bfdd8bd4c047015db83c41fa096f3ecfc8f7579ead7fb091db97a65",
+      "byteCount": 492162,
+      "containsAcademicIdentifiers": true,
+      "trackedByGit": false,
+      "publishable": false,
+      "observation": {
+        "pages": 22,
+        "articlePages": 19,
+        "annexPages": 3,
+        "digitalSignatures": 4,
+        "digitalSignaturesIntact": 4,
+        "studentSignaturesOn": "2026-11-04",
+        "advisorSignatureOn": "2026-11-09",
+        "contentMatchesValidatedBuild": true,
+        "unsignedBuildSha256": "2e95885e83da5aea645a5c34f67065162a8648325882d27d25adb55c90981d35",
+        "checkedOn": "2026-11-15",
+        "submissionReceiptRecorded": false
+      },
+      "conclusion": "final-version-signed-by-students-and-advisor-submission-receipt-not-yet-recorded"
     }
   ]
 }

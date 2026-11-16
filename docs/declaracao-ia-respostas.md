@@ -14,10 +14,11 @@ Rascunho das respostas ao formulário REDCap do Anexo I da Resolução RE-CONSU-
 ## Situação
 
 - **Envio:** o formulário foi enviado em 31/10/2026, às 15:40, com estas respostas. Além do rascunho, o grupo marcou também ChatGPT, Copilot e Geração de imagens.
-- **Assinaturas:** os três alunos assinaram pelo gov.br em 01/11/2026. A verificação local (`pdfsig`) encontrou três assinaturas digitais íntegras. Falta a do orientador.
+- **Assinaturas:** os três alunos assinaram pelo gov.br em 01/11/2026. A verificação local (`pdfsig`) encontrou três assinaturas digitais íntegras. Essa declaração avulsa ficou como registro; vale a que está no PDF único, descrito abaixo.
 - **Onde fica:** o PDF assinado fica fora do Git, porque traz os RAs e um e-mail (SHA-256 `a7d29822fb140986…`, versão com três assinaturas).
 - **Anexo ao artigo:** o PDF de submissão é gerado por `paper/build_submission.sh`, que acrescenta a declaração depois das referências. As páginas da declaração não contam nas 20.
 - **Mudança de 04/11:** em vez de juntar a declaração já assinada, o que exige achatá-la e perde a validação criptográfica, o grupo vai assinar de novo um **PDF único** com artigo e declaração sem assinaturas (SHA-256 `a92f2d721f22caec…`). O arquivo para assinatura tem 22 páginas, 19 de artigo e 3 de declaração. Os três alunos assinam, o orientador avalia e, se aprovar sem ajustes, assina por último. `paper/check_signed_submission.sh` confere o resultado. A versão com três assinaturas fica guardada como registro.
+- **Versão final, conferida em 15/11:** os três alunos assinaram o PDF único em 04/11 e o orientador em 09/11. O arquivo tem quatro assinaturas digitais íntegras e conteúdo idêntico ao validado (SHA-256 `319240fb8bfdd8bd…`). Ele fica fora do Git.
 
 ## Respostas
 

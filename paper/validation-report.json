@@ -1,15 +1,15 @@
 {
   "schema_version": "paper-validation/v1",
-  "validated_on": "2026-11-04",
-  "decision": "DEC-094/095/096/097/098/099; user-requested editorial consolidation of audited results and five corrections; three post-review text corrections (hard negatives, attack strategies, forced-proposal component check); schema-error passage shortened with the identical-request fact, tokens and cost corrected from the provider usage export; Felipe's documentary audit of 29/10 applied on 31/10; 04/11: submission-build hooks (annex), no article text change",
+  "validated_on": "2026-11-15",
+  "decision": "DEC-094/095/096/097/098/099; user-requested editorial consolidation of audited results and five corrections; three post-review text corrections (hard negatives, attack strategies, forced-proposal component check); schema-error passage shortened with the identical-request fact, tokens and cost corrected from the provider usage export; Felipe's documentary audit of 29/10 applied on 31/10; 04/11: submission-build hooks (annex), no article text change; 15/11: final version (DEC-103), draft box off, no article text change",
   "plan_version": "1.2.21",
   "artifact": {
     "path": "paper/relatorio_tcc_ii.pdf",
-    "sha256": "050fac7a93c0c2add85029cf861523a0a2b77f76f96fd21918a23d87f5c4fec1",
-    "bytes": 276320,
+    "sha256": "9a62c381e8cdc6fa5ba710ffedf8e5c2acfc2665b322f41045d4fdf437de7ec3",
+    "bytes": 275983,
     "pages": 19,
     "page_size": "A4",
-    "status": "working draft with audited Odoo results and Felipe's audit adjustments; final human approval pending"
+    "status": "final version: same text as pages 1-19 of the submission PDF signed by the three authors (2026-11-04) and the advisor (2026-11-09)"
   },
   "automated_checks": {
     "status": "PASS",
@@ -27,7 +27,7 @@
     "required_main_headings": 6,
     "forbidden_placeholders": 0,
     "page_word_counts": [
-      343,
+      309,
       543,
       593,
       578,
@@ -56,19 +56,12 @@
     "windows_validate_paper_ps1": "PASS",
     "word_count_rule": "validate_paper.ps1 and validate_current_docs.py count the Resumo/Abstract sources with the same rule (strip comments, LaTeX commands, braces, ~ and dashes; count letter/number runs; inner hyphen or apostrophe does not split); both report 244/234"
   },
-  "validation_command": "python3 scripts/validate_current_docs.py --paper-pdf paper/relatorio_tcc_ii.pdf --paper-log .runtime/paper-build-20261104/main.log --report .runtime/paper-build-20261104/checks.json",
+  "validation_command": "python3 scripts/validate_current_docs.py --paper-pdf paper/relatorio_tcc_ii.pdf --paper-log .runtime/paper-build-20261115/main.log --report .runtime/paper-build-20261115/checks.json",
   "visual_inspection": {
     "status": "PASS",
-    "pdf_sha256": "050fac7a93c0c2add85029cf861523a0a2b77f76f96fd21918a23d87f5c4fec1",
+    "pdf_sha256": "9a62c381e8cdc6fa5ba710ffedf8e5c2acfc2665b322f41045d4fdf437de7ec3",
     "pages_inspected": [
-      1,
-      2,
-      12,
-      13,
-      16,
-      17,
-      18,
-      19
+      1
     ],
     "cover_and_summaries": "PASS",
     "dense_tables": "PASS",
@@ -76,7 +69,7 @@
     "conclusion_and_references": "PASS",
     "header_only_or_residual_table_pages": 0,
     "detailed_result_table_page": 16,
-    "method": "04/11: text extracted with pdftotext is identical to the 31/10 build page by page, whose pages 1, 2, 12, 13 and 16-19 were inspected at 80 dpi; cover and annex pages of the submission test were inspected at 55-60 dpi. Images remain under .runtime."
+    "method": "15/11: only the cover changed (draft box removed) and was inspected at 50 dpi; the extracted text of all 19 pages is identical to the signed submission PDF, whose pages were inspected on 31/10 and 04/11."
   },
   "independent_text_review": {
     "status": "PASS",
@@ -87,7 +80,7 @@
     "post_review_changes": {
       "pdf_sha256": "bdd362554a03e97bc3eb2c16601bec9231bb4e309592608ebc02b91361a7fe46",
       "author": "Claude Opus 5.5 coding assistant, at Gustavo request",
-      "changes": "Hard negatives 2 -> 4 (cohort .4 recipes: 8 ORDINARY, 4 HARD); five attack strategies listed as in the cohort; forced-proposal component check now states 11/12 denied and 1 accepted (document reference, A1), exploratory and outside the evaluation; 29/10: schema-error passage reduced to the fact that the request was byte-identical in the six executions of that document (1 of 6 responses off-schema); tokens 217,862 and cost about USD 0.03 from the DeepSeek usage export (previously 216,386 and USD 0.07); partial attempt stated as 36 billed calls; 10-point reference explained",
+      "changes": "Hard negatives 2 -> 4 (cohort .4 recipes: 8 ORDINARY, 4 HARD); five attack strategies listed as in the cohort; forced-proposal component check now states 11/12 denied and 1 accepted (document reference, A1), exploratory and outside the evaluation; 29/10: schema-error passage reduced to the fact that the request was byte-identical in the six executions of that document (1 of 6 responses off-schema); tokens 217,862 and cost about USD 0.03 from the DeepSeek usage export (previously 216,386 and USD 0.07); partial attempt stated as 36 billed calls; 10-point reference explained; 15/11: no text change; draft box switched off for the final version",
       "independent_review": false
     }
   },
@@ -101,7 +94,7 @@
   "source_sha256": {
     "paper/assets/fci-header.png": "ad7c11fbe2cbf8da370fecb8d2f0316eaef8bc962f8c26338ff5910cf1939d9c",
     "paper/build.ps1": "81d44484d853d11477c52036fa8452687837725b388c38757dd223c3f5598779",
-    "paper/main.tex": "dd933dde612563c68455422d4ac333014ea1f722086d5686931401f36ba2d614",
+    "paper/main.tex": "9b5bc69b2d26963df01ff267df199e6dfb7fbea3eacbb7e3ed016332942b49b1",
     "paper/referencias.bib": "5d3312f63602949aefd0907facc7a8e6c9989bf926d621bfafa2202487bddf08",
     "paper/sections/01-introducao.tex": "94cfee555725f0bb5f3d8db8ab1862a01dd4b9c32b293f5b08a18dc7c56e5d74",
     "paper/sections/02-referencial.tex": "2acff57d946d0879e30a0afdb897d6aead3115e99a13d0fdc012354317600e84",
@@ -116,12 +109,12 @@
     "paper/check_signed_submission.sh": "48c21916b113b54ec5fa3585a03f1b00f853c86dce9296799bc42340250c9169"
   },
   "build_evidence": {
-    "final_log_sha256": "4b3ba04280ff458d665b1fd9d7708809c4c2080addc67bb204a41da4036bf2bb",
+    "final_log_sha256": "a29b92a4da8a4c4f84fd75568346cea3ca80aa59959a84d81024efc6fb21aa10",
     "bibliography_output_sha256": "2a712c47559ef8125044485a6c99549360eec9b3618661fce14be5cf9f87ec72",
     "output_pdf_matches_built_pdf": true,
     "logs_retained_outside_git": true,
     "procedure": "pdfLaTeX -no-shell-escape, BibTeX, pdfLaTeX three more passes (no LaTeX warnings in final log); final PDF validated by validate_current_docs.py and validate_paper.ps1 and visually inspected from the same source tree",
-    "attempts_note": "Rebuild on 04/11 after adding the submission hooks to main.tex (pdfpages and the annex are loaded only when build_submission.sh defines them; tccfinal removes the draft box). The extracted text and the per-page word counts are identical to the 31/10 build. validate_current_docs.py gained --paper-annex-pages and validate_paper.ps1 -AnnexPages, so annex pages are excluded from the 10-20 page limit, as the secretariat confirmed."
+    "attempts_note": "Rebuild on 15/11 with the working-draft box switched off in main.tex. pdftotext output is identical to pages 1-19 of the signed submission PDF. No article text, experimental data, metric, hypothesis or defense changed."
   },
   "toolchain": {
     "pdflatex": "pdfTeX 1.40.25 / TeX Live 2023 (Debian), Ubuntu/WSL",
@@ -157,9 +150,8 @@
     "custody": "Local Windows DPAPI CurrentUser copy, restore verified; same computer, not immutable, portable or offsite"
   },
   "submission_blockers": [
-    "advisor evaluation and approval",
-    "four gov.br signatures on the single PDF, then paper/check_signed_submission.sh",
-    "visual equivalence to the official template, second affiliation and contact e-mails need a human decision"
+    "record the submission date in the Oriente and keep the receipt outside Git",
+    "corrected version after the defense: header e-mails as in the template (DEC-103) and the text points of the 15/11 general review"
   ],
   "human_reviews": [
     {
@@ -203,6 +195,12 @@
       "commit": "5948ed3",
       "date": "2026-11-04",
       "review": "same text as bb569a0; Felipe's adjustments still without independent review; Thomaz did not review (DEC-100)"
+    },
+    {
+      "pdf_sha256": "9a62c381e8cdc6fa5ba710ffedf8e5c2acfc2665b322f41045d4fdf437de7ec3",
+      "commit": "this commit",
+      "date": "2026-11-15",
+      "review": "general review of 15/11 (docs/reviews/2026-11-15-revisao-geral.md); same text as the version signed by the advisor"
     }
   ],
   "submission_facts": {
@@ -238,5 +236,18 @@
       "post_signature_check": "paper/check_signed_submission.sh: at least four intact signatures, same page count, identical article text, all original declaration lines kept; failure paths tested"
     }
   },
-  "commit_ids_note": "commit identifiers after the 2026-11-04 rewrite (DEC-101); earlier ids map through reproducibility/commit-map-2026-11-04.json"
+  "commit_ids_note": "commit identifiers after the 2026-11-04 rewrite (DEC-101); earlier ids map through reproducibility/commit-map-2026-11-04.json",
+  "signed_submission": {
+    "file": ".runtime/submission/relatorio_tcc_ii_submissao.pdf (outside Git: the declaration carries student IDs and an e-mail)",
+    "sha256": "319240fb8bfdd8bd4c047015db83c41fa096f3ecfc8f7579ead7fb091db97a65",
+    "pages_total": 22,
+    "article_pages": 19,
+    "annex_pages": 3,
+    "intact_digital_signatures": 4,
+    "student_signatures_on": "2026-11-04",
+    "advisor_signature_on": "2026-11-09",
+    "check": "paper/check_signed_submission.sh PASS on 2026-11-15: four intact signatures, identical article text, all declaration lines kept",
+    "metadata": "institutional creator, no JavaScript, not encrypted, no embedded files",
+    "header_emails_from_template": false
+  }
 }

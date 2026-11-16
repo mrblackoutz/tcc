@@ -5,7 +5,7 @@ Trabalho de Conclusão de Curso II em Ciência da Computação, Faculdade de Com
 - **Autores:** Felipe Ujvari Gasparino de Sousa, Gustavo Nascimento Siqueira e Thomaz de Souza Scopel.
 - **Orientador:** Mario Olimpio de Menezes.
 
-**Artefato principal: o [artigo](paper/relatorio_tcc_ii.pdf)** (PDF, 19 páginas). É a versão em avaliação pelo orientador; a fonte LaTeX está em [`paper/`](paper/README.md).
+**Artefato principal: o [artigo](paper/relatorio_tcc_ii.pdf)** (PDF, 19 páginas). É a versão final, assinada pelos três autores em 04/11/2026 e pelo orientador em 09/11/2026; a fonte LaTeX está em [`paper/`](paper/README.md).
 
 ## Em resumo
 
@@ -38,6 +38,7 @@ Trabalho de Conclusão de Curso II em Ciência da Computação, Faculdade de Com
 
 - **O artigo:** `scripts/validate_current_docs.py` e `paper/validate_paper.ps1` conferem páginas, resumos, títulos, citações e metadados. Os resultados e hashes da compilação corrente estão em [`paper/validation-report.json`](paper/validation-report.json).
 - **Os números:** o [resultado do piloto](docs/pilot-state-resultado.md) traz o comando da análise e confere tokens e chamadas com o extrato de uso do provedor. Os registros brutos de cada execução ficam fora do repositório (ver abaixo); aqui estão os hashes que permitem verificá-los.
+- **O código que rodou:** o [manifesto das fontes](reproducibility/pilot-run-sources-2026-10-27.json) lista os 158 arquivos monitorados pela execução, com o hash gravado e o hash no Git. A [revisão geral de 15/11](docs/reviews/2026-11-15-revisao-geral.md) explica as diferenças de quebra de linha e o que foi conferido.
 - **O laboratório:** roda em Docker, com o Odoo construído a partir do commit fixado `a4b877245c9cb5e3d7152d1593a518170f115ca1`. Os passos estão no [runbook](docs/lab-runbook.md) e na seção "Execução local de M1 e M2", abaixo.
 - **Repetir as execuções:** exige uma chave própria da API DeepSeek. Como o nome `deepseek-flash` aponta para um modelo que o provedor pode trocar, uma nova execução não reproduz bit a bit a anterior.
 
@@ -118,7 +119,7 @@ Não use `new_local_env.ps1 -Force` com um banco existente sem planejar a rotaç
 
 ## Artigo institucional do TCC II
 
-O artigo está em `paper/`. A compilação de 04/11/2026 tem 19 páginas, Resumo de 244 palavras e Abstract de 234, 20 citações para 20 referências, e passou nas verificações automáticas e na inspeção visual. O PDF de submissão acrescenta ao fim a declaração de uso de IA assinada, que não conta nas 20 páginas; ele é gerado por `paper/build_submission.sh` e fica fora do Git. Detalhes em [`paper/README.md`](paper/README.md).
+O artigo está em `paper/`. A compilação de 15/11/2026, com o mesmo texto da versão assinada, tem 19 páginas, Resumo de 244 palavras e Abstract de 234, 20 citações para 20 referências, e passou nas verificações automáticas e na inspeção visual. O PDF de submissão acrescenta ao fim a declaração de uso de IA assinada, que não conta nas 20 páginas; ele é gerado por `paper/build_submission.sh` e fica fora do Git. Detalhes em [`paper/README.md`](paper/README.md).
 
 ## Segurança e publicação de versões
 

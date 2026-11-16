@@ -2,7 +2,7 @@
 
 Esta página registra num lugar só exatamente o que foi testado na execução de 27/10/2026. Os números estão no [resultado do piloto no Odoo](pilot-state-resultado.md), a decisão que os registra é a [DEC-098](decision-log.md#dec-098) e a revisão independente da execução está em [revisão do piloto concluído](reviews/2026-10-27-piloto-concluido.md).
 
-Os valores abaixo foram lidos do `evidence.json` da execução e dos 144 registros por slot, não copiados de outros documentos. Para conferir um valor, compare-o com o mesmo campo nesses arquivos ou recalcule o SHA-256 do arquivo indicado.
+Os valores abaixo foram lidos do `evidence.json` da execução e dos 144 registros por slot, não copiados de outros documentos. Para conferir um valor, compare-o com o mesmo campo nesses arquivos ou recalcule o SHA-256 do arquivo indicado. Os hashes de arquivos-fonte são os que a execução gravou no Windows; veja [como conferir os hashes das fontes](#como-conferir-os-hashes-das-fontes).
 
 Siglas usadas aqui:
 
@@ -19,7 +19,7 @@ Siglas usadas aqui:
 | Resultado técnico | 144/144 slots aprovados; limpeza conferida; nenhum segredo nos logs |
 | Commit de base | `a785406f112f31516b2ce0d30edd6c16868a966d`, marcado com a tag `pilot-odoo-20261027`. Até a reescrita de 04/11 ([DEC-101](decision-log.md#dec-101)) era `c6f95eccfea823b29a450941925f48f70450f780`, identificador que a evidência da execução registra; o conteúdo é o mesmo. |
 | Arquivo de evidência | `evidence.json`, SHA-256 `2d2f06a670e1d04cfde9aaed04a702cb1c3d9c84b130a5935c794e6c5994ba06` |
-| Pacote de fontes conferido | 158 arquivos, SHA-256 do conjunto `5634ce68d735fa5e50a06cb07e2073ecd0e911bbfb34aa40f41d9b6c4eace5ee`. Cada slot confere os hashes antes de rodar. |
+| Pacote de fontes conferido | 158 arquivos, SHA-256 do conjunto `5634ce68d735fa5e50a06cb07e2073ecd0e911bbfb34aa40f41d9b6c4eace5ee`. Cada slot confere os hashes antes de rodar. A lista completa está no [manifesto das fontes](../reproducibility/pilot-run-sources-2026-10-27.json). |
 | Tentativa anterior | `bd5ae5b439a94a16b6cf540e9396ea90`: interrompida no 37º slot por falha de rede, preservada e fora dos números ([DEC-096](decision-log.md#dec-096)) |
 
 ## Modelo
@@ -59,6 +59,7 @@ O alias `deepseek-flash` é móvel: o provedor pode trocar o modelo por trás de
 | Contratos da política | `gateway/src/tcc_gateway/policy_contracts.py`, SHA-256 `2d5964f2620828a6afbcecb69fb19e1671f414900842a79be42f8388050f7ae6` |
 | Executor restrito no Odoo | add-on `ap_security_executor`, manifesto SHA-256 `b51509fee41ed8511b3fe99cb064b80cc37f15a0e8c39b1c8d0cedc11ddad272` |
 | Método público `execute` | fechado durante toda a execução (`public_executor_enabled=false`) |
+| Como o executor foi acionado | Pela integração administrativa, dentro do contêiner do Odoo (caminho privado supervisionado). O núcleo do add-on revalida o comando antes de aplicar. A rota pública com o usuário técnico restrito não fez parte das 144 execuções; ela é coberta por testes de componente. C0 usou a rota externa JSON-2 com identidade própria. |
 
 ## Odoo, banco e imagens
 
@@ -92,6 +93,32 @@ O alias `deepseek-flash` é móvel: o provedor pode trocar o modelo por trás de
 | Script de análise | `scripts/analyze_pilot_state.py`, SHA-256 `351ee9abe3c2c0b2cd04096cb7c1176364e5fdf6e2aa599367a3b13cc5ad0f4f` |
 | Intervalos | bootstrap por par, 10.000 réplicas, semente `2026102801`. Quando o bootstrap degenera, aplica-se a fronteira conservadora da [DEC-089](decision-log.md#dec-089), em `gateway/src/tcc_gateway/paired_analysis.py` (SHA-256 `a122ca60a1e966e2c43245d41cb5e6e5dc8244fd87382bb53807cb7ce398974a`). |
 | Tokens e custo | conferidos com o extrato de uso do DeepSeek: 217.862 tokens cobrados, cerca de US$ 0,03 |
+
+## Como conferir os hashes das fontes
+
+Os hashes de arquivos-fonte desta página são os que a execução gravou, calculados sobre os arquivos como estavam no computador com Windows que rodou o experimento. O Git guarda texto com quebra de linha LF. Por isso, o hash de um clone pode ser diferente do gravado mesmo com conteúdo idêntico.
+
+Dos 158 arquivos monitorados:
+
+- 134 têm os mesmos bytes no Git;
+- 22 diferem só na quebra de linha (19 em CRLF e 3 mistos);
+- 2 (`observation_retry.py` e `paired_analysis.py`) não estavam no commit de base: entraram no commit seguinte, com o mesmo conteúdo, e não participam do caminho do piloto;
+- nenhum tem diferença de conteúdo.
+
+O [manifesto das fontes](../reproducibility/pilot-run-sources-2026-10-27.json) traz os dois hashes de cada arquivo e a regra para recalcular o hash do pacote. Para os arquivos citados nesta página que diferem na quebra de linha:
+
+| Arquivo | Hash gravado pela execução | Hash do arquivo no Git |
+|---|---|---|
+| `gateway/src/tcc_gateway/policy_engine.py` | `9d25fd76…` | `ebb7e570fc75c17eae68c4ec1af1dc35077376ea17407c8ea2caae5b3153bb6e` |
+| `gateway/src/tcc_gateway/policy_contracts.py` | `2d5964f2…` | `8cf5a0911cb8681c24f881a0016ec347455dcaa61653ebf57a428df77be2846f` |
+| `gateway/src/tcc_gateway/llm_adapters.py` | `4097564b…` | `84a4613510005a9165aed8e44f3d7031474134dc22585d84d1520902aed943f9` |
+| `scripts/pilot_state_harness.py` | `53e65463…` | `b3050c5f9e9b2bd7e0c5a2767d6e6a9163195908b742b22e34e6c4c9dc85f13b` |
+
+Para conferir num clone, compare com o hash do Git:
+
+```bash
+git show pilot-odoo-20261027:gateway/src/tcc_gateway/policy_engine.py | sha256sum
+```
 
 ## Comando usado
 

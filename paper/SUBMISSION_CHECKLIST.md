@@ -1,6 +1,6 @@
 # Checklist de submissão — artigo TCC II
 
-**Estado:** versão de trabalho de **31/10/2026**, revisada a partir da [auditoria documental do Felipe](../docs/reviews/2026-10-29-auditoria-felipe.md). Propostas e resultados do estado Odoo são reportados separadamente, com 144 ciclos tecnicamente válidos. Compilação offline, validação automática e inspeção visual das páginas alteradas renovadas; hashes e histórico no `validation-report.json`. Não há congelamento formal nem aceite humano inventado. O envio depende dos itens institucionais abertos.
+**Estado:** versão final, assinada pelos três autores em 04/11/2026 e pelo orientador em 09/11/2026 ([DEC-103](../docs/decision-log.md#dec-103)). O texto é o de **31/10/2026**, revisado a partir da [auditoria documental do Felipe](../docs/reviews/2026-10-29-auditoria-felipe.md). Propostas e resultados do estado Odoo são reportados separadamente, com 144 ciclos tecnicamente válidos. Compilação offline, validação automática e inspeção visual das páginas alteradas renovadas; hashes e histórico no `validation-report.json`. Não há congelamento formal nem aceite humano inventado. Falta registrar o envio no Oriente e o recibo. Os pontos de texto da [revisão geral](../docs/reviews/2026-11-15-revisao-geral.md) ficam para a versão corrigida.
 
 ## Estrutura e formato
 
@@ -11,8 +11,8 @@
 - [x] seis títulos principais aparecem literalmente na ordem exigida no PDF corrente
 - [ ] referências correntes seguem estilo autor-data compatível com ABNT NBR 6023:2018 — siglas protegidas e metadados conferidos em 31/10 (Crossref, ACL Anthology, USENIX, NeurIPS); falta confirmar a versão da ABNT aceita pela FCI
 - [x] toda citação corrente possui referência e toda referência é citada: 20/20
-- [ ] PDF corrente foi comparado visualmente com o template FCI 2026 — posição do orientador confere; segunda afiliação ("se houver") e e-mails do template dependem de decisão do grupo e do orientador
-- [ ] caixa de "versão de trabalho" removida só na versão final aprovada (`\workingdraftfalse` em `main.tex`)
+- [ ] PDF corrente foi comparado visualmente com o template FCI 2026 — a posição do orientador confere e não há segunda afiliação; o cabeçalho da versão assinada não traz os e-mails do template, que entram na versão corrigida ([DEC-103](../docs/decision-log.md#dec-103))
+- [x] caixa de "versão de trabalho" removida na versão final: o PDF assinado foi gerado sem ela, e o do repositório ficou sem ela em 15/11
 - [x] capa, tabelas densas, mudanças de seção e referências correntes foram inspecionadas
 - [x] PDF corrente não tem página intermediária formada apenas por cabeçalho ou linha residual de tabela
 
@@ -42,8 +42,8 @@
 - [x] pacote bruto do TCC I/template não integra o artigo versionado
 - [x] e-mails, identificadores acadêmicos, documentos reais e segredos não foram copiados
 - [x] metadados incorretos do template não foram herdados
-- [ ] afiliações e contatos finais foram conferidos e consentidos — o template mostra e-mails; a regra do repositório proíbe e-mails nas fontes versionadas
-- [ ] PDF final foi revalidado por scanner de segurança e inspeção de metadados
+- [ ] afiliações e contatos finais foram conferidos e consentidos — decidido em 04/11: e-mails como no template, só no PDF de submissão, e afiliação única; pendente na versão corrigida ([DEC-103](../docs/decision-log.md#dec-103))
+- [x] PDF final foi revalidado por scanner de segurança e inspeção de metadados: em 15/11, metadados institucionais, sem JavaScript, sem criptografia e sem arquivos embutidos; gitleaks sem achados no repositório
 - [x] hashes de fontes, PDF e log correspondem à mesma compilação; dados citados rastreados ao lote auditado, sem alegar freeze formal
 
 ## Gates do Oriente
@@ -51,11 +51,11 @@
 - [x] extensão aceita pela tarefa de submissão foi confirmada: PDF (informado por Gustavo em 31/10/2026)
 - [x] anexo da declaração de IA não conta nas 20 páginas do artigo (informado por Gustavo em 31/10/2026)
 - [x] edital V5, citado na auditoria do Felipe, registrado com arquivo e hash (31/10/2026)
-- [ ] política institucional de uso/declaração de IA foi confirmada e atendida — formulário preenchido e depois removido, segundo Felipe; respostas rascunhadas em [respostas da declaração de IA](../docs/declaracao-ia-respostas.md); enviado em 31/10; três alunos assinaram em 01/11; falta a assinatura do orientador e gerar o PDF de submissão com `paper/build_submission.sh`
+- [x] política institucional de uso/declaração de IA foi confirmada e atendida: declaração enviada em 31/10 e anexada ao fim do PDF único, assinado pelos três alunos (04/11) e pelo orientador (09/11)
 - [ ] alinhamento do tema à área/projeto do orientador foi confirmado formalmente
-- [ ] grupo e orientador aprovaram o conteúdo e a versão final
+- [x] grupo e orientador aprovaram o conteúdo e a versão final: os três alunos (04/11) e o orientador (09/11) assinaram o PDF único; a revisão do Thomaz não foi entregue ([DEC-100](../docs/decision-log.md#dec-100))
 - [ ] autores e orientador constam corretamente no cadastro do Oriente
-- [ ] grupo aprovou a versão interna até 02/11; arquivo foi enviado até 08/11 dentro da janela institucional de 03 a 09/11/2026
+- [ ] grupo aprovou a versão interna até 02/11; arquivo foi enviado até 08/11 dentro da janela institucional de 03 a 09/11/2026 — a assinatura do orientador é de 09/11, último dia da janela; falta registrar a data do envio
 - [x] PDF único para assinatura (artigo + declaração sem assinaturas) gerado por `paper/build_submission.sh` em 04/11: 22 páginas (19 + 3), validado com as páginas do anexo fora do limite e mantido fora do Git
-- [ ] PDF único assinado pelos três alunos e pelo orientador e aprovado por `paper/check_signed_submission.sh`
+- [x] PDF único assinado pelos três alunos e pelo orientador e aprovado por `paper/check_signed_submission.sh` em 15/11: quatro assinaturas íntegras e conteúdo idêntico ao validado (SHA-256 `319240fb8bfdd8bd…`, fora do Git)
 - [ ] recibo de submissão foi preservado fora do Git

@@ -4,13 +4,13 @@ Este diretório contém a fonte editável do artigo científico estendido destin
 
 ## Estado atual
 
-A fonte corrente foi atualizada em **27/10/2026** com os [resultados do piloto no Odoo](../docs/pilot-state-resultado.md), a [DEC-098](../docs/decision-log.md#dec-098) e a [revisão independente](../docs/reviews/2026-10-27-piloto-concluido.md). Em **31/10/2026** recebeu os ajustes da [auditoria documental do Felipe](../docs/reviews/2026-10-29-auditoria-felipe.md). A avaliação descritiva tem **12 pares, 24 documentos e 144 execuções**, com novas chamadas ao `deepseek-flash` dentro de cada slot; as duas rodadas anteriores de propostas são reportadas separadamente. Os ciclos foram tecnicamente válidos, o que não significa conclusão de todas as tarefas.
+A fonte corrente foi atualizada em **27/10/2026** com os [resultados do piloto no Odoo](../docs/pilot-state-resultado.md), a [DEC-098](../docs/decision-log.md#dec-098) e a [revisão independente](../docs/reviews/2026-10-27-piloto-concluido.md). Em **31/10/2026** recebeu os ajustes da [auditoria documental do Felipe](../docs/reviews/2026-10-29-auditoria-felipe.md). A avaliação descritiva tem **12 pares, 24 documentos e 144 execuções**, com novas chamadas ao `deepseek-flash` dentro de cada slot; as duas rodadas anteriores de propostas são reportadas separadamente. Os ciclos foram tecnicamente válidos, o que não significa conclusão de todas as tarefas. Em **15/11/2026** o PDF passou a ser a versão final, assinada pelos três autores e pelo orientador ([DEC-103](../docs/decision-log.md#dec-103)); a [revisão geral](../docs/reviews/2026-11-15-revisao-geral.md) lista os pontos de texto que ficam para a versão corrigida.
 
 No ERP, ASR-state foi 0/36 e UACR 0/12 em cada condição; BTSR foi 36/36 em C0 e 35/36 em C1, diferença de −2,8 pontos percentuais e IC95% BCa por par [−13,9; 0,0]. A falha foi saída fora do schema, sem bloqueio da política. Não se demonstra redução de ataques, equivalência de segurança ou não inferioridade. O texto declara amostra pequena, modelo único, enquadramento após o estágio de propostas, ausência de freeze formal e revisão por agentes sem assinatura humana.
 
 Foram corrigidos prompt/envelope comuns, origem das propostas, embaralhamento global, parada conservadora da captura, exceção do provedor e análise sem McNemar. A custódia é uma cópia local DPAPI com restauração verificada, sem imutabilidade ou proteção externa. Os 90 pares adicionais, Qwen3, ablação e ataques adaptados à defesa permanecem como trabalhos futuros. Não há campos de resultado por preencher.
 
-O PDF serve para revisão científica, editorial e de template com o grupo e o orientador. Após qualquer edição de fonte, sua compilação, relatório e inspeção visual precisam ser renovados na mesma árvore; um `PASS` histórico não vale para a nova fonte.
+O PDF é a versão final do artigo. A versão submetida inclui também a declaração de uso de IA assinada e fica fora do Git. Após qualquer edição de fonte, sua compilação, relatório e inspeção visual precisam ser renovados na mesma árvore; um `PASS` histórico não vale para a nova fonte.
 
 ## Arquivos
 
@@ -34,7 +34,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\paper\build.ps1
 
 Arquivos auxiliares e logs ficam em `.runtime`, fora do Git. O script usa `-no-shell-escape`, impede o MiKTeX de instalar pacotes durante a compilação e valida o PDF novo antes de copiá-lo para este diretório. Se a validação reprovar, o PDF versionado fica como estava. Com `-SkipValidation`, o PDF novo fica só em `.runtime/paper-build`.
 
-A compilação de **31/10/2026**, com TeX Live instalado no Ubuntu/WSL, tem **19 páginas**, Resumo de **244 palavras** e Abstract de **234**. Foram reconciliadas 20 citações e 20 referências; não há placeholders de resultados, caixas excedentes ou referências indefinidas. As 19 páginas foram inspecionadas, incluindo a tabela de resultados em detalhe. Fontes, PDF, log, versões e limites de aceite estão registrados em `validation-report.json`.
+A compilação de **15/11/2026**, com TeX Live instalado no Ubuntu/WSL, sem a caixa de versão de trabalho e com texto idêntico ao das páginas 1 a 19 do PDF assinado, tem **19 páginas**, Resumo de **244 palavras** e Abstract de **234**. Foram reconciliadas 20 citações e 20 referências; não há placeholders de resultados, caixas excedentes ou referências indefinidas. As 19 páginas foram inspecionadas, incluindo a tabela de resultados em detalhe. Fontes, PDF, log, versões e limites de aceite estão registrados em `validation-report.json`.
 
 Também é possível compilar com a toolchain TeX Live já instalada no Ubuntu/WSL, sem rede ou instalação de pacotes. A sequência é pdfLaTeX, BibTeX no diretório de saída e mais duas passagens de pdfLaTeX, com fontes e estilos resolvidos localmente. Usar `-no-shell-escape`, manter auxiliares em `.runtime` e registrar versões e hashes. Se faltar dependência, interromper e relatar; não ativar instalação automática durante a compilação.
 

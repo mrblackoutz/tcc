@@ -1720,3 +1720,19 @@ Substitui ou é substituída por:
 - **Evidência:** verificação pela API em 04/11/2026: seis identificadores antigos inexistentes no repositório novo, presentes no antigo; commits novos `a785406` (base da execução) e `ec05e77` (ponta da `main`) presentes.
 - **Responsável:** Gustavo.
 - **Seções e artefatos afetados:** repositório no GitHub e [varredura antes de publicar](reviews/2026-11-04-varredura-segredos.md).
+<a id="dec-103"></a>
+
+## DEC-103 — Versão final assinada e cabeçalho com e-mails só na versão corrigida
+
+- **Data:** 15/11/2026. A regra do cabeçalho foi definida por Gustavo em 04/11/2026.
+- **Status:** aceita por Gustavo nesta conversa; a parte do cabeçalho fica pendente para a versão corrigida.
+- **Contexto:** o template do artigo mostra os e-mails dos autores e do orientador e prevê uma segunda afiliação "se houver". Em 04/11, Gustavo definiu que o cabeçalho segue o template, com os e-mails e sem segunda afiliação, porque o programa de pós-graduação do orientador é de outra instituição. No mesmo dia, os três alunos assinaram o PDF único de 22 páginas, gerado sem os e-mails. O orientador assinou esse mesmo arquivo em 09/11, último dia da janela de submissão. A [revisão geral](reviews/2026-11-15-revisao-geral.md) de 15/11 conferiu o arquivo: quatro assinaturas digitais íntegras e conteúdo idêntico ao da compilação validada.
+- **Alternativas:**
+  1. Gerar outro arquivo com os e-mails e colher as quatro assinaturas de novo antes de 09/11 (não foi feito).
+  2. Pôr os e-mails nas fontes versionadas (rejeitado: o repositório é público, e o e-mail institucional de aluno pode expor o RA).
+  3. Manter a versão assinada como final e incluir os e-mails só na versão corrigida. Adota-se a 3.
+- **Decisão:** a versão final é o PDF assinado pelos quatro (SHA-256 `319240fb8bfdd8bd…`), mantido fora do Git porque a declaração traz os RAs. O PDF do artigo no repositório passa a ser essa mesma versão, sem a declaração e sem a caixa de "versão de trabalho". Na versão corrigida depois da banca, os e-mails entram só no PDF de submissão, lidos de um arquivo fora do Git, e a afiliação continua sendo só a FCI.
+- **Consequências e limites:** a versão assinada diverge do template no cabeçalho. Os pontos de texto encontrados na revisão geral também ficam para a versão corrigida, com prazo em 04/12. A data do envio no Oriente e o recibo ainda não estão registrados.
+- **Evidência:** `paper/check_signed_submission.sh` aprovado em 15/11 com quatro assinaturas; registro saneado em `reproducibility/institutional-evidence.lock.json`; [revisão geral](reviews/2026-11-15-revisao-geral.md).
+- **Responsável:** Gustavo.
+- **Seções e artefatos afetados:** `paper/main.tex` (caixa de versão de trabalho desligada), `paper/relatorio_tcc_ii.pdf`, checklist de submissão, requisitos institucionais e backlog.
