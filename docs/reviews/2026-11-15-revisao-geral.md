@@ -73,7 +73,7 @@ Só documentos e artefatos do repositório; o texto do artigo ficou como foi ass
 
 ## O que depende de pessoas
 
-- Registrar a data do envio no Oriente e guardar o recibo fora do Git.
+- Data do envio atualizada após esta revisão: 09/11/2026, por confirmação de Gustavo reconhecida pelo orientador ([DEC-104](../decision-log.md#dec-104)); ainda falta guardar o recibo fora do Git (SUB-02).
 - Confirmar a data e a composição da banca, que acontece entre 16/11 e 01/12.
 - Preparar a apresentação de 15 a 20 minutos.
 - Apagar o repositório privado antigo, que ainda guarda os commits com e-mails reais.

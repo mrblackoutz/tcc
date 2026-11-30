@@ -1,6 +1,6 @@
 # Checklist de submissão — artigo TCC II
 
-**Estado:** versão final, assinada pelos três autores em 04/11/2026 e pelo orientador em 09/11/2026 ([DEC-103](../docs/decision-log.md#dec-103)). O texto é o de **31/10/2026**, revisado a partir da [auditoria documental do Felipe](../docs/reviews/2026-10-29-auditoria-felipe.md). Propostas e resultados do estado Odoo são reportados separadamente, com 144 ciclos tecnicamente válidos. Compilação offline, validação automática e inspeção visual das páginas alteradas renovadas; hashes e histórico no `validation-report.json`. Não há congelamento formal nem aceite humano inventado. Falta registrar o envio no Oriente e o recibo. Os pontos de texto da [revisão geral](../docs/reviews/2026-11-15-revisao-geral.md) ficam para a versão corrigida.
+**Estado:** versão final, assinada pelos três autores em 04/11/2026 e pelo orientador em 09/11/2026 ([DEC-103](../docs/decision-log.md#dec-103)), **submetida em 09/11/2026**, por confirmação de Gustavo reconhecida pelo orientador ([DEC-104](../docs/decision-log.md#dec-104)). Falta arquivar o recibo fora do Git (SUB-02). O texto é o de **31/10/2026**, revisado a partir da [auditoria documental do Felipe](../docs/reviews/2026-10-29-auditoria-felipe.md). Propostas e resultados do estado Odoo são reportados separadamente, com 144 ciclos tecnicamente válidos. Compilação offline, validação automática e inspeção visual das páginas alteradas renovadas; hashes e histórico no `validation-report.json`. Não há congelamento formal nem aceite humano inventado. Os pontos de texto da [revisão geral](../docs/reviews/2026-11-15-revisao-geral.md) ficam para a versão corrigida; esta atualização não altera o artigo.
 
 ## Estrutura e formato
 
@@ -54,8 +54,8 @@
 - [x] política institucional de uso/declaração de IA foi confirmada e atendida: declaração enviada em 31/10 e anexada ao fim do PDF único, assinado pelos três alunos (04/11) e pelo orientador (09/11)
 - [ ] alinhamento do tema à área/projeto do orientador foi confirmado formalmente
 - [x] grupo e orientador aprovaram o conteúdo e a versão final: os três alunos (04/11) e o orientador (09/11) assinaram o PDF único; a revisão do Thomaz não foi entregue ([DEC-100](../docs/decision-log.md#dec-100))
-- [ ] autores e orientador constam corretamente no cadastro do Oriente
-- [ ] grupo aprovou a versão interna até 02/11; arquivo foi enviado até 08/11 dentro da janela institucional de 03 a 09/11/2026 — a assinatura do orientador é de 09/11, último dia da janela; falta registrar a data do envio
+- [x] cadastro do projeto, três autores e orientador confirmados nas evidências de ADM-07/08; esta atualização não representa nova consulta ao Oriente
+- [x] envio inicial no Oriente em 09/11/2026, dentro da janela institucional de 03–09/11, confirmado por Gustavo e reconhecido pelo orientador; metas internas de aprovação até 02/11 e envio até 08/11 não cumpridas ([DEC-104](../docs/decision-log.md#dec-104))
 - [x] PDF único para assinatura (artigo + declaração sem assinaturas) gerado por `paper/build_submission.sh` em 04/11: 22 páginas (19 + 3), validado com as páginas do anexo fora do limite e mantido fora do Git
 - [x] PDF único assinado pelos três alunos e pelo orientador e aprovado por `paper/check_signed_submission.sh` em 15/11: quatro assinaturas íntegras e conteúdo idêntico ao validado (SHA-256 `319240fb8bfdd8bd…`, fora do Git)
-- [ ] recibo de submissão foi preservado fora do Git
+- [ ] recibo de submissão foi preservado fora do Git — tarefa SUB-02; a confirmação pela conversa não é o recibo

@@ -21,7 +21,7 @@ O PDF é a versão final do artigo. A versão submetida inclui também a declara
 - `build.ps1`: compilação isolada em `.runtime/paper-build`;
 - `validate_paper.ps1`: páginas, resumos, títulos, metadados, placeholders e reconciliação citação↔referência;
 - `validation-report.json`: resultado auditável dos gates automáticos e da inspeção visual da compilação corrente;
-- `SUBMISSION_CHECKLIST.md`: gates já atendidos e pendências que bloqueiam o envio;
+- `SUBMISSION_CHECKLIST.md`: requisitos da entrega, confirmação do envio e pendências da versão corrigida;
 - `relatorio_tcc_ii.pdf`: PDF compilado e validado, quando presente.
 
 ## Compilação
@@ -89,6 +89,6 @@ O layout foi reconstruído e comparado com o template FCI 2026 auditado:
 
 O PDF original possuía título e autor de metadados não relacionados ao TCC. Esses valores não foram copiados. E-mails e identificadores acadêmicos do pacote local também não foram importados.
 
-## Antes da submissão
+## Submissão realizada e próximos passos
 
-Os resultados do Odoo e os intervalos auditados estão preenchidos. Antes do envio, falta atender aos gates institucionais: extensão aceita, declaração de IA assinada, contatos, aprovação final do grupo/orientador e comparação com o arquivo de template vigente. Consulte `SUBMISSION_CHECKLIST.md`.
+O artigo e a declaração de IA foram assinados pelos três autores e pelo orientador e enviados ao Oriente em **09/11/2026**, conforme confirmação de Gustavo reconhecida pelo orientador ([DEC-104](../docs/decision-log.md#dec-104)). A entrega está concluída. Agora, slides, demonstração e arguição podem ser preparados em paralelo, conforme o **[quadro atual](../docs/quadro-atual.md)**. A versão assinada fica preservada; contatos/template e os pontos da revisão geral serão tratados em DEF-05, com nova validação da versão corrigida. Arquivar o recibo é registro complementar (SUB-02). A sugestão de revista/congresso permanece condicionada à análise do orientador. Consulte `SUBMISSION_CHECKLIST.md` para a conferência documental da entrega.

@@ -1736,3 +1736,31 @@ Substitui ou é substituída por:
 - **Evidência:** `paper/check_signed_submission.sh` aprovado em 15/11 com quatro assinaturas; registro saneado em `reproducibility/institutional-evidence.lock.json`; [revisão geral](reviews/2026-11-15-revisao-geral.md).
 - **Responsável:** Gustavo.
 - **Seções e artefatos afetados:** `paper/main.tex` (caixa de versão de trabalho desligada), `paper/relatorio_tcc_ii.pdf`, checklist de submissão, requisitos institucionais e backlog.
+
+<a id="dec-104"></a>
+
+## DEC-104 — Submissão confirmada, preparação da banca e possível publicação
+
+- **Data:** 15/11/2026; fatos comunicados em 06 e 09/11/2026.
+- **Status:** aceita para atualizar as tarefas, a pedido de Gustavo. A extensão para publicação permanece condicionada.
+- **Contexto:** Gustavo forneceu a conversa em que o orientador avaliou positivamente o artigo em 06/11, questionou se o resultado decorre da arquitetura ou da resistência do modelo e propôs uma análise mais detalhada. Em 09/11, o orientador enviou o arquivo assinado; Gustavo confirmou o envio com sucesso e o orientador o reconheceu. O orientador também sugeriu avaliar uma futura publicação em revista ou congresso.
+- **Alternativas:** manter a submissão como desconhecida; tratar o elogio como prova de eficácia e reabrir os experimentos; ou registrar os fatos, separar o recibo e priorizar a banca. Adota-se a última.
+- **Decisão:** registrar a submissão inicial em **09/11/2026**, dentro da janela institucional, por confirmação de Gustavo reconhecida pelo orientador; concluir SUB-01 e manter o arquivamento do recibo em SUB-02. Registrar ADM-02 e as entregas textuais/build já aprovadas como concluídos para a versão submetida, preservando as correções conhecidas para DEF-05. Liberar slides, demonstração e arguição em paralelo. Criar PUB-01 para receber a análise do orientador e PUB-02, condicional, para planejar uma extensão separada.
+- **Consequências e limites:** a conversa não é recibo do Oriente, e as metas internas de 02/11 e 08/11 não são dadas como cumpridas. Assinatura e elogio não validam eficácia, equivalência de segurança, revisão técnica nominal ausente ou freeze retroativo. O zero de ataques não permite distinguir resistência do modelo de insuficiência dos ataques. Nenhum dado, métrica, hipótese, defesa, coleta ou item `CUT` é alterado. Novos experimentos exigirão decisão e protocolo próprios, com amostra independente ou enquadramento exploratório explícito; não há autorização de gasto, contratação ou submissão a periódico/congresso.
+- **Evidência:** conversa fornecida por Gustavo nesta sessão; quatro assinaturas já conferidas na [versão final (DEC-103)](#dec-103). Publicar somente este resumo saneado, sem telefone, conversa bruta, assinaturas ou identificadores acadêmicos. O recibo ainda precisa ser localizado e preservado fora do Git.
+- **Responsável:** Gustavo confirma o envio e coordena a atualização; Felipe prepara os slides e acompanha o orientador; Thomaz prepara a arguição; Gustavo prepara a demonstração. Revisão do planejamento por agente distinto, sem atribuir assinatura humana.
+- **Seções e artefatos afetados:** backlog, checklist/README do artigo, README do projeto, requisitos institucionais, estado da revisão geral e registro de uso de IA. Artigo assinado, fontes científicas e resultados permanecem preservados.
+
+<a id="dec-105"></a>
+
+## DEC-105 — Quadro atual separado do backlog técnico
+
+- **Data:** 16/11/2026.
+- **Status:** aceita; Gustavo pediu um novo quadro para preservar a referência anterior e entender o que falta depois da submissão.
+- **Contexto:** o backlog mistura implementação, revisões técnicas, registros administrativos e trabalho futuro. Mesmo com o envio concluído, a quantidade de estados antigos faz parecer que a submissão continua pendente.
+- **Alternativas:** apagar tarefas antigas; continuar ampliando o backlog; ou preservar a referência e criar uma fila enxuta para a etapa atual. Adota-se a última.
+- **Decisão:** `docs/quadro-atual.md` passa a ser a fila ativa do grupo. Mostrar a submissão como concluída, a preparação da banca em paralelo, os passos após a banca e a publicação condicionada. Manter IDs existentes e estados em português. `docs/task-backlog.md` permanece no mesmo caminho como referência técnica até 15/11, com aviso de transição; seus estados não são a fila atual. Links de entrada apontam para o quadro novo.
+- **Consequências:** arquivar recibo é registro complementar, não submissão por fazer. As pendências antigas não são apagadas nem promovidas a concluídas; reprodução, licenciamento e retenção continuam rastreáveis. A migração não autoriza nova coleta, altera protocolo ou cria freeze retroativo. O plano-mestre e a evidência científica permanecem normativos; só muda a organização operacional.
+- **Evidência:** pedido de Gustavo nesta conversa e [confirmação da submissão (DEC-104)](#dec-104); quadro conferido contra os IDs e prazos existentes.
+- **Responsável:** Gustavo coordena; Felipe prepara slides, Thomaz prepara arguição e Gustavo prepara demonstração/agenda; revisão do quadro por agente distinto.
+- **Artefatos afetados:** quadro atual, aviso no backlog, links nos READMEs e registro de IA; navegação do quadro validada com o validador existente. Sem alteração do artigo, código experimental ou resultados.

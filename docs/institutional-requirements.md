@@ -4,6 +4,8 @@
 
 **Decisões vinculadas:** DEC-010 / D14 e DEC-011 / D15.
 
+**Entrega atual:** submissão inicial em **09/11/2026**, confirmada por Gustavo e reconhecida pelo orientador na conversa fornecida em 15/11 ([DEC-104](decision-log.md#dec-104)). O PDF único e a declaração têm as quatro assinaturas já conferidas. A confirmação não é recibo; seu arquivamento permanece em SUB-02. **Banca confirmada: 01/12/2026, 18h–19h, Prédio 31, Sala 202**; orientador, dois avaliadores e suplente com aceite no Oriente, conforme captura fornecida em 16/11 e [manifesto de evidência](../reproducibility/institutional-evidence.lock.json). A agenda (ADM-09) está concluída no [quadro atual](quadro-atual.md). Assinatura/entrega não encerram as pendências de formato e da versão corrigida abaixo.
+
 ## 1. Escopo e precedência
 
 Esta matriz traduz as exigências recuperadas para o fluxo operacional do grupo. Em caso de divergência, prevalecem a tarefa vigente no Oriente, o edital oficial, o Regulamento Geral de TCC, o Guia Geral de TCC e uma orientação formal da FCI. A divergência deve ser registrada; nenhum requisito será corrigido ou presumido silenciosamente.
@@ -104,12 +106,12 @@ Meta editorial: trabalhar para 18–19 páginas, preservando margem para correç
 | Submissão inicial do artigo | 03–09/11/2026 | arquivo aprovado pelo grupo até 02/11; submeter até 08/11 |
 | Indicação dos avaliadores | 03–11/11/2026 | acompanhar com o orientador |
 | Divulgação das bancas | até 13/11/2026 | registrar data e sala |
-| Banca | 16 a 27/11/2026 fora do horário de aula, com avaliadores PPI/PPP; 30/11 e 01/12/2026 em qualquer horário, podendo ter avaliadores PPA (V5) | confirmar data, sala e avaliadores no Oriente |
+| Banca | 16 a 27/11/2026 fora do horário de aula, com avaliadores PPI/PPP; 30/11 e 01/12/2026 em qualquer horário, podendo ter avaliadores PPA (V5) | confirmada em 01/12/2026, 18h–19h, Prédio 31, Sala 202; composição e aceites no quadro atual |
 | Artigo corrigido | até 04/12/2026 | revisão do grupo até 03/12 |
 | Termo Adelpha, quando aplicável | até 04/12/2026 | decidir publicação com o orientador antes de assinar |
 | Anuência final do orientador | até 07/12/2026 | preservar confirmação |
 
-O edital associa o período de 16 a 27/11 a bancas fora do horário de aula e a avaliadores nas condições PPI/PPP. Em outro trecho, associa outros horários e a condição PPA ao intervalo malformado `31/11–01/12`. Como `31/11/2026` é uma data inexistente e o calendário consolidado informa bancas entre 16/11 e 01/12, a janela, os horários e a elegibilidade aplicável dos avaliadores devem ser confirmados conjuntamente no Oriente; este documento não corrige a fonte silenciosamente. O V5 corrigiu o intervalo para 30/11 e 01/12/2026; horários e elegibilidade continuam a confirmar.
+O edital associa o período de 16 a 27/11 a bancas fora do horário de aula e a avaliadores nas condições PPI/PPP. A versão anterior continha o intervalo inexistente `31/11–01/12`; o V5 o corrigiu para 30/11 e 01/12/2026. A captura do Oriente de 16/11 confirma a banca em 01/12, das 18h às 19h, e os aceites dos membros. Ela não informa as categorias funcionais PPI/PPP/PPA; não se deduz essa classificação dos aceites.
 
 ## 8. Apresentação, avaliação e meta de excelência
 
@@ -132,13 +134,15 @@ Para conceito Excelente ou Muito Bom, o termo de autorização do Adelpha deve s
 - [x] registrar o edital V5 (arquivo e hash), citado na auditoria do Felipe de 29/10/2026: registrado em 31/10/2026;
 - [x] preencher, assinar (três alunos e orientador) e anexar a declaração de uso de IA: enviada em 31/10 e anexada ao fim do PDF único, assinado pelos três alunos em 04/11 e pelo orientador em 09/11 (conferido em 15/11);
 - [x] confirmar se o anexo da declaração conta no limite de 20 páginas: não conta (informado por Gustavo em 31/10/2026);
-- [ ] confirmar horários e elegibilidade dos avaliadores da banca (PPI/PPP/PPA); o V5 corrigiu a data inexistente `31/11/2026` para `30/11/2026`;
+- [x] confirmar data, horário, local e composição da banca: 01/12/2026, 18h–19h, Prédio 31, Sala 202; quatro membros com aceite no Oriente. A captura não informa as categorias funcionais PPI/PPP/PPA;
 - [ ] confirmar condição PPI/PPP e dados institucionais do orientador;
 - [ ] confirmar formalmente o alinhamento do tema à área ou projeto de pesquisa do orientador;
 - [x] atribuir papéis P1/P2/P3 nominalmente conforme DEC-021; disponibilidade será revista nos checkpoints semanais;
 - [x] designar Gustavo/P3 como único owner operacional do cadastro e requerimento;
 - [x] conferir a conclusão externa do cadastro no Oriente e os três autores — evidência de 01/09/2026 mostra o projeto e os três integrantes confirmados; a captura com identificadores permanece fora do Git e somente seu hash e conclusão saneada constam em `reproducibility/institutional-evidence.lock.json`;
 - [x] concluir o requerimento no Portal do Aluno, conferir os três autores e preservar o recibo correspondente — protocolado em 01/09/2026; evidência privada registrada por hash no lock institucional, sem protocolo ou identificadores no Git, conforme ADM-08;
+- [x] submeter o artigo e a declaração assinados dentro da janela de 03–09/11/2026 — envio em 09/11 confirmado por Gustavo e reconhecido pelo orientador; meta interna de 08/11 não cumprida;
+- [ ] arquivar o recibo da submissão fora do Git e registrar somente hash/conclusão saneada (SUB-02);
 - [ ] manter orientação semanal ou quinzenal com presença, pauta e encaminhamentos registrados;
 - [x] criar fonte separada e editável do artigo, reconstruída e comparada visualmente com o template conforme DEC-019, sem carregar metadados herdados.
 

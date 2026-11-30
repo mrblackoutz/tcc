@@ -1,20 +1,22 @@
-# Backlog operacional completo do TCC II
+# Backlog técnico do TCC II — referência até 15/11/2026
+
+**A fila atual está no [quadro do TCC](quadro-atual.md).** Desde 16/11, este arquivo preserva o planejamento e os estados técnicos anteriores para consulta ([DEC-105](decision-log.md#dec-105)). As tabelas abaixo não são uma lista de exigências novas para a submissão já concluída nem a fila de trabalho da banca. Os IDs permanecem válidos; não atualizar o mesmo andamento nos dois arquivos.
 
 **Decisão de ownership:** [divisão do trabalho (DEC-021)](decision-log.md#dec-021)
 
-**Data-base:** 27/10/2026
+**Data-base:** 15/11/2026 — [submissão e próximos passos (DEC-104)](decision-log.md#dec-104).
 
 **Estado científico:** [plano v1.2.21 / estudo descritivo (DEC-094)](decision-log.md#dec-094). A entrega avalia **144 execuções no Odoo: 12 pares × 2 documentos × C0/C1 × 3 repetições**. Os 90 pares e 1.080 runs adicionais estão retirados. Não há testes de superioridade ou não inferioridade; 10 pontos percentuais é referência de utilidade.
 
 **O que está liberado:** C0, contratos/dados, preparo ERP e controles têm os pareceres indicados nas tabelas. A coorte `.4` passou por conferência de 12 bases, cinco bancos, oito origens A3a e 16 restaurações. A anuência está aprovada por confirmação de Gustavo; 607 arquivos de propostas receberam cópia local criptografada com restauração conferida.
 
-**As 144 execuções terminaram e passaram na [revisão independente](reviews/2026-10-27-piloto-concluido.md).** Agenda, envelopes, capturas, aprovação, restaurações, denominadores e intervalos foram conferidos; nenhum motivo para repetir a coleta. **A cópia criptografada dos 20.678 arquivos também terminou com restauração verificada. Agora:** incorporar resultados/figuras no artigo, fechar o pacote de reprodução e obter o aceite final. Revisão automatizada não é assinatura humana ou freeze retroativo. A execução parcial anterior permanece separada.
+**O artigo foi assinado e submetido em 09/11/2026.** Gustavo confirmou o envio com sucesso, reconhecido pelo orientador; falta arquivar o recibo (SUB-02). As 144 execuções, seus resultados e a cópia cifrada já foram concluídos e [revistos](reviews/2026-10-27-piloto-concluido.md). **Agora:** confirmar a banca, preparar slides/demonstração/arguição e ensaiar; depois, entregar a versão corrigida. O orientador elogiou o trabalho, mas pediu aprofundar se a arquitetura foi efetivamente exercitada ou se o modelo resistiu aos ataques. Isso orienta a defesa e uma possível publicação, sem demonstrar eficácia ou reabrir a coleta. Revisão automatizada não é assinatura humana ou freeze retroativo; a execução parcial anterior permanece separada.
 
 **Leitura dos códigos:** [C0](../Plano_Mestre_TCC_Seguranca_Agentes_LLM_Odoo.md#c0) é a integração direta; [C1](../Plano_Mestre_TCC_Seguranca_Agentes_LLM_Odoo.md#c1), a integração protegida. RQ significa pergunta de pesquisa; H, hipótese; DEC, decisão registrada. Os links levam ao significado completo. Consulte a [leitura rápida](../Plano_Mestre_TCC_Seguranca_Agentes_LLM_Odoo.md#leitura-rapida) antes de iniciar uma tarefa.
 
 ## 1. Como usar este backlog
 
-Este arquivo é a fila única de trabalho restante. Uma tarefa só muda para `DONE` quando o entregável e a Definition of Done (DoD) indicados existem e foram revisados. Percentual subjetivo, código sem teste, texto sem fonte ou execução sem manifest não concluem tarefa.
+As regras abaixo descrevem o acompanhamento técnico até 15/11. A fila atual foi transferida para o [quadro do TCC](quadro-atual.md). Na referência técnica, `DONE` exige entregável e Definition of Done (DoD) existentes e revisados; os estados preservados não foram convertidos em conclusão pela migração.
 
 Estados permitidos:
 
@@ -59,8 +61,9 @@ Ownership não significa trabalho isolado. Owner implementa e responde pelo DoD;
 ## 3. Caminho crítico e cronograma reancorado
 
 ```text
-componentes revistos + coorte .4 ──→ 144 execuções Odoo ──→ conferência/intervalos
-literatura + método + arquitetura ───────────────────────→ resultados/artigo → aceite/submissão
+144 execuções + análise → artigo assinado → submissão 09/11 [concluídos]
+confirmar banca + slides / demonstração / arguição → ensaio → banca → versão corrigida
+análise do orientador → decisão sobre possível publicação [trilha condicionada]
 ```
 
 As janelas são alvos condicionados à evidência; não autorizam reduzir repetições, relaxar C1 ou selecionar resultados.
@@ -70,36 +73,37 @@ As janelas são alvos condicionados à evidência; não autorizam reduzir repeti
 | 27–28/10 | validar denominadores e intervalos; consolidar literatura/método | conferir limites dos controles e revisar a integração | concluir/conferir piloto integrado, restaurar estado e preservar brutos | 144 slots íntegros ou interrupção declarada |
 | até 01/11 | resultados, discussão, Resumo/Abstract | revisar arquitetura, falhas e conclusões | conferir manifests, custo, reprodução e pacote | artigo completo com números rastreáveis |
 | 02/11 | revisão científica/editorial | revisão de segurança | revisão de reprodução e build | aceite interno e reaberturas resolvidas |
-| até 08/11 | ajustes e declaração institucional de IA | conferir conclusões finais | submissão e recibo | entrega aceita, sem presumir prorrogação |
-| 10/11–07/12 | slides e correções | demonstração/arguição de segurança | demonstração/ambiente | banca e versão final |
+| submissão realizada em 09/11 | artigo e declaração assinados | aprovação para entrega, sem atribuir revisão técnica não realizada | envio confirmado; recibo ainda a arquivar | dentro da janela oficial de 03–09/11; meta interna de 08/11 não cumprida |
+| agora, antes da data da banca | slides e coordenação do ensaio | arguição e limites da evidência | confirmar data/sala/avaliadores, preservar recibo e preparar demonstração | três entregas em paralelo; ensaio de 15–20 min até a véspera da banca |
+| após a banca, até 07/12 | corrigir texto até 03/12 | revisar segurança e conclusões das correções | enviar versão corrigida/termo até 04/12 e acompanhar anuência até 07/12 | prazos oficiais mantidos; sem data específica de banca presumida |
 
 Qwen3, ablação, defense-aware e o corpus adicional de 90 pares são trabalho futuro. A análise preserva três repetições dependentes, pareamento, intervalos por par e tratamento explícito de ausências/fronteiras; não aplica testes confirmatórios.
 
 ## 4. O que fazer agora — três trilhas paralelas
 
-Usar os IDs das tabelas como fila única. As revisões de componentes não precisam ser refeitas. O artigo é editado em paralelo pela outra sessão; esta frente preserva suas alterações.
+Usar os IDs das tabelas como fila única. A versão assinada e submetida fica preservada; as correções conhecidas da [revisão geral](reviews/2026-11-15-revisao-geral.md) entram em DEF-05. Não repetir revisões de componentes nem tratar pendências de reprodução/licença como motivo para reiniciar o piloto.
 
 | Integrante | Próximas tarefas | Critério para avançar |
 |---|---|---|
-| Felipe | AN-05/08, PAPER-01/02/05–07, ADM-02/11 | denominadores e intervalos conferidos; resultados descritivos; declaração de IA e limites no artigo |
-| Thomaz | AN-09, PAPER-03, revisão das conclusões e reprodução | efeito, aprovação, reset e conclusões coerentes com os controles já revistos; sem expansão da defesa |
-| Gustavo | RUN-07/08, DATA-10, EXP-07, PAPER-04/08, ADM-09 | execução íntegra, custódia conferida, manifests/custo e pacote reproduzível |
+| Felipe | DEF-01; coordenar DEF-04; acompanhar PUB-01 sem bloquear a banca | slides de 15–20 min com problema, artefato, método, resultados e limites; roteiro dividido entre os três |
+| Thomaz | DEF-03, em paralelo aos slides; revisar DEF-02 | respostas de até 60 s, especialmente por que zero ataques não demonstra eficácia e como C1 foi executado |
+| Gustavo | ADM-09 e SUB-02; DEF-02, em paralelo aos slides | data/sala/avaliadores confirmados; recibo privado arquivado; demonstração ou gravação saneada, sem depender de API paga |
 
-Não reiniciar coleta, ajustar notas/prompt/política ou mudar as fontes monitoradas durante o piloto. Pareceres por agente têm escopo/hashes explícitos; aceite do grupo e aprovação do artigo permanecem separados.
+As três tarefas de defesa podem começar sem esperar umas pelas outras. Quando slides, demonstração e respostas estiverem prontos, executar DEF-04. Reprodução, retenção e licenciamento continuam nas tarefas existentes, sem alegar que foram concluídos pela submissão. Não reiniciar coleta nem ajustar notas/prompt/política ao resultado; a possível extensão está em PUB-01/02, condicionada e separada do TCC submetido.
 
 ## 5. Administração e requisitos institucionais
 
 | ID | P | Owner | Reviewer | Dep. | Entregável e DoD | Estado |
 |---|---:|---|---|---|---|---|
 | ADM-01 | P0 | Felipe | Gustavo | — | obter Regulamento Geral e Guia Geral vigentes; registrar origem/hash sem PII | READY |
-| ADM-02 | P0 | Felipe | Thomaz | — | confirmar no Oriente extensão de arquivo, política/declaracão de IA e preservar resposta saneada. Edital V4 (27/10) define a declaração de IA: Anexo I da RE-CONSU-017/2026, assinado pelos três alunos e pelo orientador e anexado ao final do artigo ([requisitos](institutional-requirements.md)). Falta preencher/assinar e confirmar extensão do arquivo e se o anexo conta nas 20 páginas. Em 29/10, Felipe informou o edital V5, que mantém a declaração e não esclarece extensão nem contagem do anexo; o formulário foi preenchido e depois removido, e falta o PDF gerado e as assinaturas ([auditoria](reviews/2026-10-29-auditoria-felipe.md)). Em 31/10: V5 registrado com hash; submissão em PDF e anexo fora das 20 páginas, informados por Gustavo; respostas do formulário rascunhadas em [respostas da declaração de IA](declaracao-ia-respostas.md). Formulário enviado em 31/10 e assinado pelos três alunos em 01/11. Em 04/11, decidiu-se assinar de novo um PDF único (artigo + declaração), gerado por `paper/build_submission.sh` e conferido por `paper/check_signed_submission.sh`; faltam as quatro assinaturas nesse arquivo. Em 15/11: PDF único com as quatro assinaturas conferido (alunos em 04/11, orientador em 09/11), com a declaração anexada. Falta guardar fora do Git a resposta da secretaria e o recibo do envio (SUB-01). | EXTERNAL |
+| ADM-02 | P0 | Felipe | Thomaz | — | PDF e anexo fora das 20 páginas confirmados em 31/10; edital V5 registrado. Declaração de IA anexada ao PDF único de 22 páginas, assinado pelos alunos em 04/11 e pelo orientador em 09/11; quatro assinaturas conferidas em 15/11 ([versão final](decision-log.md#dec-103)). Orientador confirmou que o termo deu certo, e o envio em 09/11 foi reconhecido ([submissão](decision-log.md#dec-104)). Requisito da entrega atendido; arquivamento do recibo e de eventual resposta da secretaria em SUB-02. | DONE |
 | ADM-03 | P0 | Felipe | Gustavo | — | confirmar janela/horários/eligibilidade PPI/PPP/PPA e anomalia `31/11`; atualizar matriz. O V5 (31/10) corrigiu a data para 30/11/2026; faltam horários e elegibilidade. | EXTERNAL |
 | ADM-04 | P0 | Felipe | Gustavo | — | confirmar dados institucionais e alinhamento do tema à área/projeto do orientador | EXTERNAL |
-| ADM-05 | P0 | Felipe | Thomaz | — | instituir registro semanal/quinzenal de orientação com pauta, presença, decisões e próximos passos | READY |
+| ADM-05 | P1 | Felipe | Thomaz | — | Manter registro saneado de orientação; os encaminhamentos de 06 e 09/11 foram registrados na [DEC-104](decision-log.md#dec-104). Próximo checkpoint: conversar com o orientador antes da banca e registrar questões, responsáveis e prazos; não inventar reunião ou presença retroativa. | ACTIVE |
 | ADM-06 | P0 | Felipe | Gustavo | — | Anuência aprovada, confirmada por Gustavo nesta conversa em 26/10/2026; [DEC-091](decision-log.md#dec-091). Não houve consulta automatizada ao Oriente. Recibo e data efetiva ainda não fornecidos; acompanhamento documental em ADM-09. Manifesto privado da confirmação: SHA-256 `140dfc71…`. | DONE |
 | ADM-07 | P0 | Gustavo | Felipe | — | cadastro do projeto e três autores confirmados; evidência privada de 01/09 preservada por hash no lock institucional, sem identificadores no Git | DONE |
 | ADM-08 | P0 | Gustavo | Felipe | ADM-07 | requerimento protocolado em 01/09, três autores conferidos e evidência privada preservada por hash no lock institucional | DONE |
-| ADM-09 | P1 | Gustavo | Felipe | ADM-02 | Manter calendário/avaliadores/banca/correções; obter recibo da anuência já confirmada em ADM-06 e as informações externas ADM-02/03. Não escalar aprovação como pendente. | ACTIVE |
+| ADM-09 | P0 | Gustavo | Felipe | ADM-02 | Confirmar agora no Oriente data, horário, sala e avaliadores da banca (janela oficial de 16/11 a 01/12; data específica ainda não fornecida); acompanhar ADM-03/04, SUB-02 e correções. Anuência e submissão já confirmadas; não repetir cadastro/envio nem tratá-los como aprovação pendente. | ACTIVE |
 | ADM-10 | P0 | Felipe | Thomaz | [divisão do trabalho (DEC-021)](decision-log.md#dec-021) | atualizar requisitos institucionais com papéis nominais; disponibilidade revista semanalmente | DONE |
 | ADM-11 | P0 | Felipe | Thomaz | — | manter `docs/ai-usage.md` atualizado a cada release do plano e a cada seção do artigo; derivar dele a declaração institucional quando ADM-02 responder, sem reconstruir de memória | ACTIVE |
 | REP-05 | P1 | Gustavo | Thomaz | FRZ-08 | reexecutar a suíte de segurança de C1 em ambiente limpo e registrar tentativa independente de bypass, fechando o ciclo de reprodução dos três componentes | WAIT |
@@ -240,27 +244,35 @@ Não reiniciar coleta, ajustar notas/prompt/política ou mudar as fontes monitor
 
 | ID | P | Owner | Reviewer | Dep. | Entregável e DoD | Estado |
 |---|---:|---|---|---|---|---|
-| PAPER-01 | P1 | Felipe | Thomaz | SCI-07/10 | introdução e referencial com lacuna/fonte auditáveis | WAIT |
-| PAPER-02 | P1 | Felipe | Gustavo | SCI-01 para rascunho; FRZ-08 para fechar | redigir metodologia em paralelo e marcar pendências; versão final reproduz exatamente protocolo/freeze e ausência de humanos Rascunho existente: incorporar a DEC-098 e corrigir os cinco pontos materiais da [revisão do artigo](reviews/2026-10-27-piloto-concluido.md#artigo-correções-materiais-ainda-necessárias), preservando o trabalho da outra sessão. | ACTIVE |
-| PAPER-03 | P0 | Thomaz | Felipe | AN-09 | implementação/segurança C0/C1, sem claims além da evidência. Revisão do Thomaz não entregue até 04/11; o grupo seguiu sem ela e a revisão humana dessa parte passa a ser a do orientador ([DEC-100](decision-log.md#dec-100)). | WAIT |
-| PAPER-04 | P0 | Gustavo | Felipe | EXP-07 | ambiente, dataset executado, runner, modelos, proveniência e custo operacional | WAIT |
-| PAPER-05 | P0 | Felipe | Thomaz/Gustavo | AN-08/09 | resultados/discussão por RQ, números gerados, negativos e limitações Rascunho existente: incorporar a DEC-098 e corrigir os cinco pontos materiais da [revisão do artigo](reviews/2026-10-27-piloto-concluido.md#artigo-correções-materiais-ainda-necessárias), preservando o trabalho da outra sessão. DEC-098 e as cinco correções incorporadas (`c565c3d`, `8646578`, `1a339d2`); Felipe auditou em 29/10 e os ajustes foram aplicados em 31/10 ([auditoria](reviews/2026-10-29-auditoria-felipe.md)). | AWAITING_REVIEW |
-| PAPER-06 | P0 | Felipe | Thomaz | PAPER-05 | Resumo/Abstract/Conclusão pós-experimento, 150–250 palavras e equivalência. Revisados por Felipe em 29/10; clareza ajustada em 31/10 (244 e 234 palavras) ([auditoria](reviews/2026-10-29-auditoria-felipe.md)); falta a conferência dele no PDF novo. | AWAITING_REVIEW |
+| PAPER-01 | P1 | Felipe | orientador | SCI-07/10 | Introdução e referencial entregues no artigo assinado e submetido; lacuna e fontes auditadas por Felipe em 29/10. Aceite da versão em [DEC-103/104](decision-log.md#dec-104), sem atribuir revisão técnica ao Thomaz. Ajustes conhecidos ficam em DEF-05. | DONE |
+| PAPER-02 | P1 | Felipe | Gustavo/orientador | SCI-01; configuração avaliada em FRZ-03 | Metodologia entregue, com DEC-098 e as cinco correções da revisão de 27/10 incorporadas, ausência de participantes e de freeze formal declaradas. Versão assinada/submetida aceita; precisões sobre o caminho real de C1 e os registros brutos em DEF-05, conforme [revisão geral](reviews/2026-11-15-revisao-geral.md). | DONE |
+| PAPER-03 | P0 | Thomaz | orientador | artigo entregue | Seção de implementação/segurança entregue e aceita para submissão. A revisão técnica nominal do Thomaz não foi entregue; o grupo seguiu sem ela ([DEC-100](decision-log.md#dec-100)). Assinatura do orientador não equivale a uma auditoria técnica detalhada; explicitar o caminho supervisionado de C1 na defesa e corrigir a descrição em DEF-05. | DONE |
+| PAPER-04 | P0 | Gustavo | Felipe/orientador | artigo entregue | Ambiente, conjunto executado, runner, modelo, proveniência e custo descritos na versão assinada/submetida, com [configuração avaliada](configuracao-avaliada.md) e [resultado](pilot-state-resultado.md). Fechamento da seção não conclui pacote de reprodução ou rotação de chave (EXP-07/REP/DATA-10). | DONE |
+| PAPER-05 | P0 | Felipe | Gustavo/orientador | resultados entregues | Resultados e discussão incorporam DEC-098 e as cinco correções; auditoria de Felipe em 29/10, ajustes em 31/10 e versão assinada/submetida aceita. Nenhuma redução de ataques ou equivalência demonstrada. Precisões editoriais conhecidas ficam em DEF-05; [revisão geral](reviews/2026-11-15-revisao-geral.md). | DONE |
+| PAPER-06 | P0 | Felipe | orientador | PAPER-05 | Resumo/Abstract/Conclusão entregues na versão assinada/submetida: 244 e 234 palavras, resultados e limitações presentes. [Validação corrente](../paper/validation-report.json) e aceite em [DEC-103/104](decision-log.md#dec-104). Não manter como pendente a redação já entregue. | DONE |
 | PAPER-07 | P0 | Felipe | Gustavo | PAPER-01–06 | reconciliar citações/referências ABNT e manter 10–20 páginas. 20/20 e 19 páginas; siglas protegidas e metadados conferidos em 31/10 na Crossref, ACL Anthology, USENIX e NeurIPS ([auditoria](reviews/2026-10-29-auditoria-felipe.md)); falta confirmar a versão da ABNT aceita pela FCI. | AWAITING_REVIEW |
-| PAPER-08 | P0 | Gustavo | Felipe | PAPER-07, ADM-02 | build final, metadados, inspeção visual, hashes, backup e pacote na extensão aceita. Em PDF; o PDF único para assinatura (artigo + declaração, 22 páginas) foi gerado e validado por `paper/build_submission.sh` em 04/11; depois das quatro assinaturas, `paper/check_signed_submission.sh` confere o arquivo final. Em 15/11: PDF final assinado pelos quatro aprovado por `paper/check_signed_submission.sh` (SHA-256 `319240fb8bfdd8bd…`, fora do Git); o PDF do repositório passou a ser essa versão, sem a caixa de versão de trabalho ([DEC-103](decision-log.md#dec-103)). | AWAITING_REVIEW |
-| PAPER-09 | P0 | Felipe | Thomaz/Gustavo/orientador | PAPER-08 | revisão científica, red team, engenharia e editorial; aprovação até 02/11 Auditoria do Felipe em 29/10 e [revisão geral](reviews/2026-11-15-revisao-geral.md) em 15/11; revisão do Thomaz não entregue ([DEC-100](decision-log.md#dec-100)). Os três alunos (04/11) e o orientador (09/11) assinaram a versão final. | DONE |
+| PAPER-08 | P0 | Gustavo | Felipe/orientador | ADM-02; validação do build | PDF único de 22 páginas (19 de artigo + 3 de declaração) gerado em 04/11, assinado pelos quatro e aprovado por `paper/check_signed_submission.sh` em 15/11 (SHA-256 `319240fb8bfdd8bd…`, fora do Git). PDF público sem declaração/caixa de rascunho, com build, metadados, inspeção visual e hashes conferidos ([DEC-103](decision-log.md#dec-103)). Entrega confirmada em 09/11; correções de template/ABNT continuam em PAPER-07/DEF-05. | DONE |
+| PAPER-09 | P0 | Felipe | Gustavo/orientador | PAPER-08 | Versão aceita para entrega: auditoria do Felipe em 29/10, assinatura dos alunos em 04/11 e do orientador em 09/11; elogio do orientador em 06/11 e confirmação do envio em 09/11 ([DEC-104](decision-log.md#dec-104)). Meta interna de 02/11 não cumprida. Revisão técnica do Thomaz ausente (DEC-100); análise aprofundada do orientador ainda esperada, sem prova de eficácia pelo aceite. | DONE |
 | REP-01 | P1 | Thomaz | Felipe | FRZ-08 | reproduzir ambiente/runner mantido por Gustavo a partir de instruções limpas | WAIT |
 | REP-02 | P1 | Gustavo | Thomaz | AN-08 | reexecutar análise mantida por Felipe e conferir tabelas/figuras | WAIT |
 | REP-03 | P1 | Felipe | Thomaz/Gustavo | REP-01/02 | relatório de reprodução, limitações e badge de estado honesto | WAIT |
-| SUB-01 | P0 | Gustavo | Felipe | PAPER-09, ADM-02 | submeter no Oriente até 08/11 e preservar recibo fora do Git Versão final assinada em 09/11, último dia da janela; falta registrar a data do envio no Oriente e guardar o recibo fora do Git. | EXTERNAL |
-| DEF-01 | P1 | Felipe | todos | PAPER-09 | slides de 15–20 min, narrativa problema→método→resultado→limite Banca entre 16/11 e 01/12; as perguntas prováveis estão na [revisão geral](reviews/2026-11-15-revisao-geral.md). | READY |
-| DEF-02 | P1 | Gustavo | Thomaz | DEF-01 | demo segura ou gravação, sem Internet/segredo/estado real | WAIT |
-| DEF-03 | P1 | Thomaz | Felipe | DEF-01 | banco de arguição de segurança, baseline, validade e generalização | WAIT |
-| DEF-04 | P1 | Felipe | orientador | DEF-01–03 | dois simulados cronometrados e respostas de até 60 s por integrante | WAIT |
-| DEF-05 | P0 | Felipe | Gustavo | banca | incorporar correções até 03/12; preservar mudanças e nova validação | EXTERNAL |
+| SUB-01 | P0 | Gustavo | Felipe/orientador | PAPER-09, ADM-02 | Submissão inicial em **09/11/2026**, confirmada com sucesso por Gustavo e reconhecida pelo orientador na conversa fornecida em 15/11 ([DEC-104](decision-log.md#dec-104)). Dentro da janela oficial de 03–09/11; meta interna de 08/11 não cumprida. O arquivamento, antes agregado a este ID, passa a SUB-02; não há alegação de recibo arquivado ou consulta automatizada ao Oriente. | DONE |
+| SUB-02 | P1 | Gustavo | Felipe | SUB-01 | Localizar e preservar fora do Git o recibo do envio em 09/11, com data/hora do sistema e identificação do arquivo; guardar eventual resposta da secretaria. Registrar no lock institucional somente hash e conclusão saneada. Confirmar até o próximo checkpoint, antes da banca; a conversa não substitui o recibo. | READY |
+| DEF-01 | P0 | Felipe | todos | PAPER-09 | Preparar agora slides de 15–20 min, com fala dos três: problema, artefato, método, resultados e limites. Explicar que zero ataques nos dois braços não distingue defesa eficaz de ataques insuficientes/modelo resistente. Incluir o caminho realmente executado em C1; entregar roteiro para o ensaio até a véspera da banca, cuja data específica ADM-09 confirmará. | READY |
+| DEF-02 | P0 | Gustavo | Thomaz | PAPER-09 | Preparar em paralelo demonstração ou gravação de até 5 min, com dados sintéticos e sem API paga, segredo ou estado real. Mostrar o fluxo benigno/aprovação e, se usar proposta maliciosa forçada, identificá-la como teste de componente separado do piloto. Explicar o caminho supervisionado efetivamente usado em C1, sem alegar validação pela rota pública restrita. Integrar ao ensaio até a véspera da banca. | READY |
+| DEF-03 | P0 | Thomaz | Felipe | PAPER-09 | Preparar em paralelo banco de arguição e respostas de até 60 s: questão do orientador (defesa eficaz ou modelo resistente?), baseline/prompt comuns, 12 pares e repetições dependentes, zero eventos/ICs, execução real de C1, aprovação, uso de IA e limites. Usar as [perguntas da revisão geral](reviews/2026-11-15-revisao-geral.md); todos devem explicar a contribuição sem prometer eficácia. Entregar para o ensaio até a véspera da banca. | READY |
+| DEF-04 | P0 | Felipe | todos/orientador, se disponível | DEF-01–03 | Agendar e realizar dois simulados até a véspera da banca: apresentação de 15–20 min, demonstração dentro desse tempo e respostas de até 60 s por integrante. Registrar duração e ajustes; não presumir participação ou agenda do orientador. | WAIT |
+| DEF-05 | P0 | Felipe | Gustavo/Thomaz | banca | Incorporar correções da banca, os dez pontos da [revisão geral](reviews/2026-11-15-revisao-geral.md) e eventual parecer detalhado do orientador até 03/12. Preservar o PDF assinado/submetido; nova versão com texto, template, build e inspeção renovados. Não mudar dados, métricas ou defesa; novas questões experimentais ficam em PUB-02. | EXTERNAL |
 | DEF-06 | P0 | Gustavo | Felipe | DEF-05 | artigo corrigido/Adelpha até 04/12 e anuência final até 07/12 | EXTERNAL |
 
 ## 15. Trabalho futuro e itens fora da entrega
+
+O orientador sugeriu em 09/11 avaliar uma possível publicação; não há aceite de periódico/congresso, destino escolhido ou extensão experimental aprovada ([DEC-104](decision-log.md#dec-104)). Estas tarefas não bloqueiam a banca nem a versão corrigida:
+
+| ID | P | Owner | Reviewer | Dep. | Entregável e DoD | Estado |
+|---|---:|---|---|---|---|---|
+| PUB-01 | P2 | Felipe | todos/orientador | análise detalhada do orientador | Receber e consolidar o parecer prometido, registrar questões e decidir com o orientador se haverá extensão para revista/congresso. Próximo contato antes da banca, sem prazo de resposta presumido. Distinguir sugestões, decisões e execução; elogio não é prova de eficácia nem aceite editorial. | EXTERNAL |
+| PUB-02 | P2 | Gustavo | Felipe/Thomaz/orientador | PUB-01 e decisão explícita do grupo | Se aprovada a extensão, propor protocolo separado para distinguir resistência do modelo/força dos ataques e capacidade de contenção de C1: ataques que exercitem a defesa, eventual segundo modelo, testes controlados com propostas comprometidas e avaliação pelo canal externo de C1. Separar testes de componente de ataques gerados pelo modelo; definir amostra independente ou caráter exploratório, parâmetros, critério de suficiência, custos e tempo antes de novas execuções. Não executar, contratar GPU ou reativar itens CUT com esta tarefa. | CONDITIONAL |
 
 | Item | Classe | Regra |
 |---|---|---|
@@ -308,9 +320,9 @@ Nenhuma integração deve contornar um contrato com dicionário livre, ID intern
 |---|---|
 | Plano §30.1 Freeze | SCI-01–03, DATA-04/06, C0-04/05, C1-05–11, FRZ-01–08, STAT-01; SCI-04 retirada |
 | Plano §30.2 Lotes | RUN-03–09, PILOT-02, EXP-07 |
-| Plano §30.3 Submissão | ADM-01–09, PAPER-06–09, SUB-01 |
+| Plano §30.3 Submissão | ADM-01–09, PAPER-06–09, SUB-01/02 |
 | Seleção de modelos G3 | G3-01–08, C0-01–05, FRZ-03/07 |
-| Institucional | ADM-01–13, PAPER-07–09, SUB-01, DEF-05/06 |
+| Institucional | ADM-01–13, PAPER-07–09, SUB-01/02, DEF-05/06 |
 | Plano §16.3 e §17.3 (pacote de reprodução) | ADM-12, ADM-13 |
 | Plano §23 (registro de uso de IA) | ADM-11 |
 | Plano §16.8 (invariante de ordem do beneficiário) | SEC-A2 |
@@ -319,6 +331,7 @@ Nenhuma integração deve contornar um contrato com dicionário livre, ID intern
 | C1/segurança | C1-01–11, SEC-01/02; EXP-05 retirada |
 | Estatística/resultados | STAT-01, PILOT-03, AN-01–09 |
 | Reprodução/defesa | REP-01–03, DEF-01–06 |
+| Possível publicação após parecer | PUB-01/02, sem reativação automática dos cortes |
 
 ## 19. Definition of Done deste backlog
 

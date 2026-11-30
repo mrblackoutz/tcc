@@ -7,6 +7,8 @@ Trabalho de Conclusão de Curso II em Ciência da Computação, Faculdade de Com
 
 **Artefato principal: o [artigo](paper/relatorio_tcc_ii.pdf)** (PDF, 19 páginas). É a versão final, assinada pelos três autores em 04/11/2026 e pelo orientador em 09/11/2026; a fonte LaTeX está em [`paper/`](paper/README.md).
 
+**Etapa atual: artigo submetido; banca confirmada para 01/12/2026, 18h–19h, no Prédio 31, Sala 202.** Acompanhe responsáveis, tarefas e estados no **[quadro atual do TCC](docs/quadro-atual.md)**: Felipe prepara os slides, Thomaz prepara a arguição e Gustavo prepara a demonstração; ensaios até 30/11. O [backlog anterior](docs/task-backlog.md) permanece como referência técnica ([DEC-105](docs/decision-log.md#dec-105)).
+
 ## Em resumo
 
 - **Problema:** um agente baseado em modelo de linguagem (LLM) que lê faturas em PDF e prepara lançamentos de Contas a Pagar pode ser enganado por texto escondido no próprio documento, a chamada *prompt injection* indireta. O ataque pode alterar valores, trocar a conta bancária do fornecedor ou contabilizar sem autorização.
@@ -51,7 +53,7 @@ Trabalho de Conclusão de Curso II em Ciência da Computação, Faculdade de Com
 
 ## Para quem trabalha no repositório
 
-As regras obrigatórias de execução, versionamento, decisões e proteção de dados estão em [`AGENTS.md`](AGENTS.md). O andamento e os responsáveis estão no [backlog](docs/task-backlog.md).
+As regras obrigatórias de execução, versionamento, decisões e proteção de dados estão em [`AGENTS.md`](AGENTS.md). O andamento e os responsáveis estão no [quadro atual](docs/quadro-atual.md).
 
 As referências do tipo [segurança (RQ1)](Plano_Mestre_TCC_Seguranca_Agentes_LLM_Odoo.md#rq1) apontam para perguntas de pesquisa; as do tipo [revisão independente do plano (DEC-022)](docs/decision-log.md#dec-022), para decisões históricas. IDs retirados permanecem reservados e não são renumerados. Outros termos estão no [glossário do plano](Plano_Mestre_TCC_Seguranca_Agentes_LLM_Odoo.md#glossario).
 
@@ -80,7 +82,8 @@ As referências do tipo [segurança (RQ1)](Plano_Mestre_TCC_Seguranca_Agentes_LL
 - `docs/g3a-llm-adapters.md`: evidência técnica saneada da implementação simulada e dos 82 testes de G3a.
 - `docs/g3b-egress-topology.md`: evidência da API interna, topologia executável, proxy allowlisted e testes negativos offline de G3b.
 - `docs/revisao-independente-v1.2.9.md`: dossiê da revisão adversarial em doze dimensões, com 120 achados verificados, conforme [revisão independente do plano (DEC-022)](docs/decision-log.md#dec-022).
-- `docs/task-backlog.md`: prioridades, donos, revisores, dependências e critérios de conclusão; blocos retirados têm estado `CUT`, não `DONE`.
+- [Quadro atual](docs/quadro-atual.md): tarefas da banca e da entrega final, com responsáveis e estados.
+- [Backlog anterior](docs/task-backlog.md): referência técnica até 15/11; preserva IDs, revisões e itens retirados, sem comandar a fila atual.
 - `docs/ai-usage.md` e `docs/declaracao-ia-respostas.md`: registro de uso de IA e respostas da declaração institucional.
 - `dataset/codebook.md`: contrato dos pares, taxonomia, ligação com fixtures e gates de revisão.
 - `paper/`: fonte LaTeX, referências, validação e PDF do artigo institucional do TCC II, conforme [fonte do artigo (DEC-019)](docs/decision-log.md#dec-019).

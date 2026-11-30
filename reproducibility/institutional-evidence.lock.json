@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schemaVersion": 1,
-  "updatedOn": "2026-11-15",
+  "updatedOn": "2026-11-16",
   "evidence": [
     {
       "evidenceId": "ADM-07-2026-09-01-01",
@@ -137,6 +137,33 @@
         "submissionReceiptRecorded": false
       },
       "conclusion": "final-version-signed-by-students-and-advisor-submission-receipt-not-yet-recorded"
+    },
+    {
+      "evidenceId": "ADM-09-2026-11-16-01",
+      "taskId": "ADM-09",
+      "sourceKind": "user-supplied-oriente-confirmed-defense-screenshot",
+      "localPath": ".runtime/evidence/institutional/adm-09-oriente-banca-confirmada-2026-11-16.jpeg",
+      "sha256": "96838a761be12655f41250a1e1942dcad12b1e52b4ce6260274a121673b95c26",
+      "byteCount": 532615,
+      "containsAcademicIdentifiers": true,
+      "trackedByGit": false,
+      "publishable": false,
+      "observation": {
+        "checkedOn": "2026-11-16",
+        "defenseDate": "2026-12-01",
+        "defenseStartTime": "18:00",
+        "defenseEndTime": "19:00",
+        "timeZone": "America/Sao_Paulo",
+        "building": "31",
+        "room": "202",
+        "advisorConfirmed": true,
+        "confirmedExaminers": 2,
+        "substituteConfirmed": true,
+        "finalGradeStatus": "awaiting",
+        "facultyEmploymentCategoriesVisible": false,
+        "receiptVisible": false
+      },
+      "conclusion": "defense-schedule-and-four-member-acceptances-confirmed-final-grade-awaiting"
     }
   ]
 }
