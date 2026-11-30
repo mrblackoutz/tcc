@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apresentação interativa do TCC sobre autorização em Contas a Pagar com Odoo.">
+<title>Da fatura ao Odoo · Alinhamento do TCC</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy:#10283a; --night:#0b1e2d; --ink:#172f3e; --muted:#526775;
+  --paper:#f5f5ef; --white:#fff; --line:#d5dedc; --teal:#086960;
+  --mint:#baf1db; --pale:#e6f3ed; --amber:#9a4b07; --sand:#fff0dc; --red:#963f4b;
+  --sans:"Aptos","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono","Consolas",monospace;
+  --bar:62px; --edge:clamp(19px,5.1vw,80px); --measure:1250px;
+}
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:var(--bar) }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.58 var(--sans) }
+a { color:var(--teal); text-underline-offset:.22em }
+button,select { font:inherit }
+button { cursor:pointer }
+:focus-visible { outline:3px solid #258abb; outline-offset:4px }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { line-height:1.06; letter-spacing:-.044em }
+h2 { font-size:clamp(2.2rem,5.75vw,5rem); max-width:1000px; text-wrap:balance }
+h3 { font-size:clamp(1.22rem,2.2vw,1.75rem); text-wrap:balance }
+p { text-wrap:pretty }
+small,.muted { color:var(--muted) }
+strong { font-weight:740 }
+[hidden] { display:none !important }
+.skip { position:fixed; inset:8px auto auto 10px; padding:.65rem 1rem; background:white; z-index:50; transform:translateY(-160%) }
+.skip:focus { transform:translateY(0) }
+.topbar {
+  position:sticky; top:0; z-index:20; height:var(--bar); padding:0 var(--edge);
+  display:flex; align-items:center; gap:24px; justify-content:space-between;
+  background:var(--night); color:#f3f9f6; border-bottom:1px solid #345163;
+}
+.topbar a { color:inherit; text-decoration:none }
+.brand { display:flex; gap:10px; align-items:center; white-space:nowrap; font-size:.86rem; font-weight:750; letter-spacing:.04em }
+.brand-mark { display:grid; place-items:center; width:31px; height:31px; border:1px solid #668a8e; border-radius:8px; color:var(--mint); font:700 .67rem var(--mono) }
+.topnav { display:flex; align-items:center; gap:clamp(10px,1.65vw,24px); font-size:.8rem }
+.topnav a { color:#bdd1d9; padding:.7rem 0; white-space:nowrap; border-bottom:2px solid transparent }
+.topnav a[aria-current="location"] { border-color:var(--mint); color:white }
+.chapter-picker {
+  display:none; width:min(35vw,160px); min-width:90px; padding:.36rem .42rem;
+  color:#e6f1f3; background:#17354a; border:1px solid #597989; border-radius:8px; font-size:.79rem;
+}
+.top-actions { display:flex; align-items:center; gap:8px }
+.top-actions button {
+  height:37px; padding:0 .72rem; border:1px solid #5c7786; color:white;
+  background:transparent; border-radius:8px; font-size:.77rem; white-space:nowrap
+}
+.top-actions button:hover { background:#233f50 }
+.top-actions button:disabled { opacity:.48; cursor:default }
+.scroll-progress { position:absolute; inset:auto 0 -1px; height:2px; transform:scaleX(0); transform-origin:left; background:var(--mint); pointer-events:none }
+.hero {
+  background-color:var(--night);
+  background-image:radial-gradient(ellipse at 77% 28%,#194457 0,transparent 48%),linear-gradient(150deg,#102c40,transparent 70%);
+  color:#f7faf9; padding:clamp(46px,8vw,118px) var(--edge) 40px; overflow:hidden;
+}
+.hero-shell,.chapter-inner { width:min(100%,var(--measure)); margin-inline:auto }
+.hero-grid { display:grid; grid-template-columns:1.03fr 1fr; gap:clamp(30px,5vw,75px); align-items:center }
+.kicker {
+  color:var(--teal); margin:0 0 .9rem; font:700 .73rem/1.4 var(--mono);
+  letter-spacing:.14em; text-transform:uppercase;
+}
+.hero .kicker,.dark .kicker { color:var(--mint) }
+.hero h1 { font-size:clamp(3.45rem,7.5vw,7.4rem); line-height:.92; letter-spacing:-.072em; margin-bottom:22px }
+.hero h1 span { color:var(--mint); white-space:nowrap }
+.hero-copy > p:not(.kicker) { max-width:550px; color:#d0dfe3; font-size:clamp(1.03rem,1.72vw,1.35rem) }
+.start {
+  display:inline-flex; align-items:center; gap:.85rem; margin-top:1.55rem; padding:.7rem 1rem;
+  border-radius:8px; background:var(--mint); color:var(--night); text-decoration:none; font-weight:750;
+}
+.start:hover { background:white }
+.jump { display:inline-block; margin:1rem 0 0 1rem; color:#dcece7; font-size:.91rem }
+.hero-theater {
+  align-self:center; position:relative; min-width:0; padding:21px;
+  border:1px solid #476779; background:rgba(12,29,41,.53); border-radius:18px;
+  box-shadow:0 24px 60px #0615208c;
+}
+.window-bar { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:0 0 14px; color:#c5d7dd; font:600 .69rem var(--mono); letter-spacing:.04em }
+.window-dots { display:flex; gap:6px }
+.window-dots i { width:7px; height:7px; border:1px solid #71919e; border-radius:50% }
+.hero-flow { display:grid; grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); align-items:center; gap:10px }
+.doc {
+  border-radius:10px; padding:17px; background:#fbfdf9; color:var(--ink); min-width:0;
+  box-shadow:0 11px 33px #142f3d16; border:1px solid #d9e5dd; position:relative;
+}
+.doc-top { display:flex; align-items:flex-start; gap:10px; justify-content:space-between; margin-bottom:15px }
+.doc-type { font:700 .72rem var(--mono); letter-spacing:.06em; color:var(--teal) }
+.doc-title { font-weight:800; font-size:1.18rem; line-height:1.1; margin-top:.35rem }
+.doc-number { font:.65rem var(--mono); color:var(--muted); padding-top:.15rem }
+.doc-row { padding:.48em 0; border-top:1px solid #dce6df; display:flex; justify-content:space-between; align-items:center; gap:.5em; font-size:.72rem }
+.doc-row span:first-child { color:var(--muted) }
+.doc-row strong { text-align:right }
+.doc-total { margin-top:12px; padding-top:8px; border-top:2px solid #94b7ae; color:var(--teal); font-weight:800; font-size:1.06rem }
+.doc-stamp { font:700 .61rem var(--mono); letter-spacing:.03em; color:#527467; margin-top:5px }
+.hero-link { color:var(--mint); text-align:center; font-size:1.3rem; font-weight:800 }
+.hero-stack { display:grid; gap:8px }
+.hero-node { padding:11px 12px; border:1px solid #476976; border-radius:9px; background:#18384a; color:#e9f5f0; line-height:1.16; min-width:0 }
+.hero-node span { color:var(--mint); display:block; margin-top:4px; font:600 .7rem var(--mono) }
+.hero-metrics { display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(35px,7vw,83px); border-top:1px solid #405f6c }
+.hero-stat { padding:17px 0 0 14px; border-left:1px solid #405f6c }
+.hero-stat:first-child { border:0; padding-left:0 }
+.hero-stat strong { font-size:clamp(1.4rem,3.3vw,2.65rem); color:#fff; letter-spacing:-.045em; line-height:1.15; display:block }
+.hero-stat span { color:#bccfd9; font-size:.85rem }
+.chapter { padding:clamp(51px,8vw,107px) var(--edge) }
+.chapter + .chapter { border-top:1px solid var(--line) }
+.chapter:nth-of-type(even):not(.dark) { background:#fbfcf8 }
+.chapter-head { margin-bottom:clamp(25px,4vw,49px) }
+.lead,.chapter-head > p:not(.kicker) { margin-top:15px; color:var(--muted); max-width:790px; font-size:clamp(1rem,1.75vw,1.29rem) }
+.fig-note { color:var(--muted); margin-top:10px; font-size:.81rem }
+.chapter-header-inline { display:flex; align-items:flex-end; justify-content:space-between; gap:2rem }
+.dark { background:var(--navy); color:#f3f9f6; --muted:#bfd1d9; --line:#496471 }
+.dark a { color:var(--mint) }
+.dark .kicker { color:var(--mint) }
+.grid-2,.grid-3 { display:grid; gap:16px }
+.grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.panel,.tile {
+  border:1px solid var(--line); border-radius:14px; min-width:0;
+  background:var(--white); color:var(--ink); padding:clamp(15px,2.4vw,27px);
+}
+.panel h3,.tile h3 { margin-bottom:.48rem }
+.tile p { font-size:.95rem; color:#455b66 }
+.tile .kicker { margin-bottom:.5rem }
+.tag {
+  display:inline-flex; align-items:center; gap:.4rem; padding:.27rem .6rem;
+  background:var(--pale); color:var(--teal); border-radius:999px; font:700 .72rem/1.2 var(--mono)
+}
+.tag.warn { background:var(--sand); color:var(--amber) }
+.tabs { display:flex; gap:6px; flex-wrap:wrap }
+.tabs button {
+  padding:.52rem .88rem; border:1px solid var(--line); border-radius:8px;
+  background:#fff; color:var(--ink); font-size:.9rem; font-weight:650
+}
+.tabs button[aria-pressed="true"] { background:var(--teal); color:white; border-color:var(--teal) }
+.tabs button:hover:not([aria-pressed="true"]) { border-color:var(--teal) }
+.js-only { display:none }
+.js .js-only { display:flex }
+.callout { padding:.9rem 1.1rem; border-left:3px solid var(--teal); border-radius:0 8px 8px 0; margin-top:1rem; background:var(--pale); color:var(--ink) }
+.callout.warn { border-color:var(--amber); background:var(--sand) }
+.dark .callout { border-color:var(--mint); background:#204154; color:#f1f7f5 }
+.story { display:grid; grid-template-columns:minmax(220px,.79fr) minmax(0,1.35fr); column-gap:clamp(24px,5vw,70px); align-items:start }
+.story-steps { margin:0; padding:0; list-style:none }
+.story-steps li { display:flex; flex-direction:column; justify-content:center; min-height:46vh; padding:20px 0 20px 17px; border-left:2px solid var(--line) }
+.story-steps li.current { border-color:var(--teal) }
+.story-steps li h3 { margin-bottom:.7rem }
+.step-index { font:700 .73rem var(--mono); color:var(--teal); margin-bottom:.5rem }
+.sticky-stage {
+  position:sticky; top:calc(var(--bar) + clamp(14px,4vh,47px));
+  box-shadow:0 20px 45px #263f4315;
+}
+.stage-label { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px }
+.stage-label .tag { flex:none }
+.stage-label span:first-child { font:700 .77rem var(--mono); letter-spacing:.04em; color:var(--muted) }
+.input-stage { background:#f0f6f2; border:1px solid #d8e7de; border-radius:12px; padding:clamp(12px,2vw,22px) }
+.invoice-layout { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); gap:15px; align-items:stretch }
+.invoice-layout .doc-row { font-size:.78rem }
+.paper-focus { outline:2px solid transparent; outline-offset:5px; transition:outline-color .4s,background .4s; border-radius:4px }
+[data-scene="1"] .invoice-fields,[data-scene="2"] .mock-note,[data-scene="3"] .proposal { outline-color:var(--teal) }
+[data-scene="2"] .mock-note { background:#f6d9b2; outline-color:var(--amber) }
+.mock-note { padding:.56em .65em; border-radius:6px; background:var(--sand); color:#73401d; margin-top:.65em; font-size:.7rem }
+.proposal {
+  outline:2px solid transparent; outline-offset:3px; display:flex; flex-direction:column; justify-content:space-between;
+  background:var(--navy); color:#edf8f4; border-radius:10px; padding:14px; min-width:0;
+  transition:outline-color .4s,box-shadow .4s
+}
+[data-scene="3"] .proposal { box-shadow:0 0 0 5px #b2e0d34d }
+.proposal-k { color:var(--mint); font:700 .69rem var(--mono); letter-spacing:.05em }
+.proposal dl { margin:.5rem 0 1.1rem; font-size:.82rem }
+.proposal dt { color:#c2d5dd; font-size:.65rem; font-family:var(--mono) }
+.proposal dd { margin:0 0 .5rem; font-weight:680 }
+.proposal .tag { align-self:flex-start }
+.stage-caption { min-height:3.4em; margin-top:.78rem; color:var(--muted); font-size:.87rem }
+.risk-nav { margin-bottom:14px }
+.risk-nav button[aria-pressed="true"] { background:#81501f; border-color:#81501f }
+.risk-cards .tile { transition:border-color .25s,box-shadow .25s,transform .25s }
+.risk-cards .tile.selected { border-color:#af6a30; box-shadow:0 4px 20px #35261819; transform:translateY(-3px) }
+.risk-cards .tag { margin-bottom:.8rem }
+.shared-flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:1rem 0 20px }
+.shared-flow > div { border:1px solid #506d7c; border-radius:10px; padding:.75rem .9rem; position:relative; color:#e9f3f0; background:#1a384b }
+.shared-flow > div:not(:last-child)::after { content:"›"; color:var(--mint); position:absolute; right:-12px; top:50%; transform:translateY(-54%); font-weight:750 }
+.shared-flow strong { display:block }
+.shared-flow small { display:block; line-height:1.35; margin-top:.25rem }
+.lanes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.lane { min-width:0; padding:20px; background:#19364a; border:1px solid #4a6575; border-radius:13px; transition:border-color .3s, transform .3s }
+.lane.selected { border-color:var(--mint); transform:translateY(-3px) }
+.lane-head { display:flex; align-items:center; gap:.7rem; margin-bottom:15px }
+.lane-head .tag { color:var(--night) }
+.lane.c0 .tag { background:#dbe9ef }
+.lane.c1 .tag { background:var(--mint) }
+.lane h3 { color:white }
+.lane ol { padding:0; margin:0; list-style:none; display:grid; gap:10px }
+.lane ol li { position:relative; background:#122c3e; border-radius:8px; padding:.69rem .8rem; font-size:.93rem; border:1px solid #436275 }
+.lane ol li + li::before { content:"↓"; display:block; position:absolute; top:-16px; left:50%; color:var(--mint); font-size:.86rem; line-height:18px; z-index:1 }
+.lane ol span { display:block; color:#c0d4db; font-size:.8rem; line-height:1.35 }
+.lane ol li.passing { animation:trace-lane .68s ease-in-out both; animation-delay:var(--delay) }
+@keyframes trace-lane {
+  0%,100% { border-color:#436275; background:#122c3e }
+  42% { border-color:var(--mint); background:#225265 }
+}
+.lane-note { margin:13px 0 0; color:#cedde2; font-size:.81rem }
+.dark .tabs button { color:white; background:#19364a; border-color:#5a7580 }
+.dark .tabs button[aria-pressed="true"] { background:var(--mint); color:var(--night); border-color:var(--mint) }
+.odoo-frame { padding:0; overflow:hidden; box-shadow:0 16px 35px #24434210 }
+.panel-top { background:#604d61; color:#fff; padding:.8rem 1.05rem; font-weight:700; display:flex; justify-content:space-between; gap:15px; align-items:center }
+.panel-top small { color:#f0e3ef; text-align:right; font-size:.71rem; line-height:1.2 }
+.erp-body { display:grid; grid-template-columns:.82fr 1.18fr; min-width:0 }
+.erp-index { background:#f4eff4; border-right:1px solid #e8dce7; padding:clamp(13px,3vw,28px); display:grid; gap:12px; align-content:start }
+.erp-entity { background:white; border:1px solid #e4d9e5; border-radius:8px; padding:.62rem .7rem }
+.erp-entity span { display:block; color:#715872; font:700 .65rem var(--mono) }
+.erp-entity strong { line-height:1.25; font-size:.92rem }
+.erp-content { padding:clamp(15px,3vw,32px); min-width:0; min-height:240px }
+.erp-content .tag { margin-bottom:.65rem }
+.erp-content p { margin-top:.5rem; color:var(--muted); font-size:.9rem }
+.erp-fields { display:grid; gap:6px; margin-top:.75rem }
+.erp-fields > div { display:flex; justify-content:space-between; gap:.5rem; border-top:1px solid var(--line); padding-top:5px; font-size:.84rem }
+.erp-fields span { color:var(--muted) }
+.odoo-controls { padding:15px 18px; border-top:1px solid var(--line) }
+.ledger-row { display:grid; grid-template-columns:1.4fr .7fr .7fr; align-items:center; gap:13px; padding:.82rem .95rem; border-bottom:1px solid var(--line) }
+.ledger-row > div { text-align:center; font-weight:750; font-variant-numeric:tabular-nums }
+.ledger-head { background:var(--navy); color:#fff }
+.ledger-head > div { font-family:var(--mono); font-size:.79rem }
+.ledger-body { background:white }
+.meter { display:block; width:100%; height:5px; margin-top:.35rem; border-radius:20px; background:#e1ebea; overflow:hidden }
+.meter > i { display:block; width:var(--fill); background:var(--teal); height:100% }
+.score-note { margin-top:1.2rem; display:grid; gap:11px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+.score-note strong { display:block; font-size:clamp(1.25rem,3vw,2.4rem); line-height:1.1; letter-spacing:-.045em; color:var(--teal) }
+.score-note small { display:block; margin-top:.32rem; font-size:.83rem }
+.why { display:grid; grid-template-columns:1fr 42px 1fr; gap:14px; align-items:stretch }
+.why .tile { background:#18384b; border-color:#4b6877; color:white }
+.why .tile p { color:#d4e2e6 }
+.why .divider { display:grid; place-items:center; color:var(--mint); font:700 1rem var(--mono) }
+.gap-list { margin-top:24px }
+.gap-list details { border-top:1px solid var(--line); padding:1rem 0 }
+.gap-list details:last-child { border-bottom:1px solid var(--line) }
+summary { cursor:pointer; font-weight:750 }
+details p { margin-top:.58rem; color:var(--muted) }
+.team-card .tag { margin-bottom:.9rem }
+.team-card small { display:block; margin-top:.75rem }
+.timeline-summary { display:flex; gap:12px; flex-wrap:wrap; margin:1rem 0 0 }
+.timeline-summary > span { padding:.55rem .7rem; border-radius:8px; background:#edf1ed; font-size:.83rem }
+.sources { font-size:.9rem; margin-top:30px; color:var(--muted) }
+.sources ul { margin:.6rem 0 0; padding-left:1.25rem }
+.footer { padding:26px var(--edge); color:#c0d1d9; background:var(--night); font-size:.82rem }
+.footer > div { max-width:var(--measure); margin:auto; display:flex; gap:20px; justify-content:space-between; align-items:center }
+.footer a { color:white }
+.reveal.show { animation:appear .55s cubic-bezier(.22,.65,.33,1) both }
+@keyframes appear { from { opacity:.65; translate:0 14px } to { opacity:1; translate:0 0 } }
+@media (max-width:1050px) {
+  .topnav { display:none }
+  .chapter-picker { display:block }
+  .hero-grid { gap:25px }
+  .hero-theater { padding:14px }
+}
+@media (max-width:780px) {
+  :root { --bar:55px }
+  .hero-grid,.story { grid-template-columns:1fr }
+  .hero h1 { font-size:clamp(3.3rem,11.7vw,5.3rem) }
+  .hero-metrics { margin-top:28px }
+  .hero-stat { padding-left:9px }
+  .hero-stat span { font-size:.72rem }
+  .hero-stat strong { font-size:1.37rem }
+  .hero-theater { max-width:550px }
+  .story { gap:16px }
+  .sticky-stage { grid-row:1; position:static }
+  .story-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  .story-steps li { min-height:0; justify-content:flex-start; padding:10px; border-left:0; border-top:2px solid var(--line) }
+  .story-steps li p { font-size:.8rem }
+  .story-steps li h3 { font-size:1rem; letter-spacing:-.02em }
+  .chapter-header-inline { display:block }
+}
+@media (max-width:550px) {
+  .topbar { gap:8px }
+  .brand { font-size:.75rem; gap:6px }
+  .brand-mark { width:27px; height:27px }
+  .top-actions { gap:4px }
+  .top-actions button { padding:0 .5rem; height:34px }
+  .full-button { display:none }
+  .grid-2,.grid-3,.lanes { grid-template-columns:1fr }
+  .hero-flow { grid-template-columns:minmax(0,1fr) 12px minmax(0,.8fr); gap:4px }
+  .doc { padding:10px }
+  .doc-type,.doc-number { font-size:.58rem }
+  .doc-top { flex-wrap:wrap; gap:3px; margin-bottom:8px }
+  .doc-title { font-size:.98rem }
+  .hero-node { padding:8px; font-size:.86rem }
+  .hero-node span { font-size:.61rem }
+  .hero-stat { padding-left:7px }
+  .hero-stat span { display:block; line-height:1.35 }
+  .story-steps { grid-template-columns:1fr }
+  .story-steps li p { font-size:.9rem }
+  .invoice-layout { gap:8px }
+  .invoice-layout .doc-row { font-size:.69rem }
+  .proposal { padding:10px }
+  .erp-body { grid-template-columns:1fr }
+  .erp-index { border-right:0; border-bottom:1px solid #e4d9e5; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .erp-content { min-height:220px }
+  .why { grid-template-columns:1fr }
+  .why .divider { height:16px }
+  .score-note { grid-template-columns:1fr }
+  .ledger-row { gap:6px; padding:.75em .65em; font-size:.83rem }
+  .shared-flow { gap:8px }
+  .shared-flow > div { padding:.5rem; font-size:.75rem }
+  .shared-flow small { font-size:.65rem }
+  .footer > div { flex-wrap:wrap; gap:5px }
+}
+@media (max-width:440px) { .brand-text { display:none } }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important }
+}
+@media print {
+  :root { --paper:#fff }
+  .topbar,.js-only,.start,.jump { display:none !important }
+  .hero,.dark { color:#000; background:#fff }
+  .hero h1 span,.hero .kicker,.dark .kicker,.dark a { color:#095d56 }
+  .hero-copy > p:not(.kicker),.dark .lead,.hero-stat span,.hero-stat strong { color:#263f46 }
+  .hero-theater { display:none }
+  .hero-grid,.story { display:block }
+  .chapter,.hero { padding:21pt 14pt }
+  .story-steps li { min-height:0 }
+  .sticky-stage { position:static }
+  .panel,.tile,figure,.lane,.exp-card { break-inside:avoid }
+  .lane.selected,.risk-cards .tile.selected { transform:none }
+  .footer { background:white; color:#243940 }
+  .footer a { color:#095d56 }
+}
+
+@media (max-height: 670px) {
+  .sticky-stage { position: static }
+  .story-steps li { min-height: 0; padding-block: 16px }
+}
+[role="table"] .ledger-row:last-child { border-bottom:0 }
+#piloto .exp-term span { overflow-wrap:anywhere }
+    #piloto .exp-title { max-width: 850px; }
+    #piloto .exp-intro { max-width: 67ch; margin-top: 15px; color: var(--muted, #536371); line-height: 1.65; }
+    #piloto .exp-equation {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-block: 2.1rem 1rem;
+      border: 1px solid var(--line, #dbe1e4);
+      border-radius: 12px;
+      background: white;
+      overflow: hidden;
+    }
+    #piloto .exp-term {
+      display: grid;
+      align-content: center;
+      gap: .35rem;
+      min-height: 6rem;
+      padding: 1rem .85rem;
+      text-align: center;
+      position: relative;
+    }
+    #piloto .exp-term + .exp-term { border-left: 1px solid var(--line, #dbe1e4); }
+    #piloto .exp-term + .exp-term::before {
+      content: '×';
+      width: 1.25rem;
+      height: 1.25rem;
+      line-height: 1.18rem;
+      position: absolute;
+      top: calc(50% - .625rem);
+      left: -.625rem;
+      z-index: 1;
+      color: var(--muted, #536371);
+      background: #fff;
+      border: 1px solid var(--line, #dbe1e4);
+      border-radius: 50%;
+      font-size: .9rem;
+    }
+    #piloto .exp-term strong { font-size: clamp(1.35rem, 4vw, 2.75rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    #piloto .exp-term span { font-size: clamp(.68rem, 1.65vw, .9rem); }
+    #piloto .exp-term:last-child { background: var(--navy, #132a39); color: #fff; }
+    #piloto .exp-term:last-child::before { content: '='; }
+    #piloto .exp-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+      border: 1px solid var(--line, #dbe1e4);
+      border-radius: 12px;
+      background: white;
+      overflow: hidden;
+    }
+    #piloto .exp-pick { background: #f4f8f7; padding: clamp(1.05rem, 3vw, 1.65rem); }
+    #piloto .exp-map { padding: clamp(1.05rem, 3vw, 1.65rem); border-left: 1px solid var(--line, #dbe1e4); }
+    #piloto .exp-lab h3 { margin-block: 0 .55rem; line-height: 1.15; }
+    #piloto .exp-lab p { margin-block: .45rem .85rem; line-height: 1.5; }
+    #piloto .exp-caption { color: var(--muted, #536371); font-size: .86rem; }
+    #piloto .exp-family { display: grid; gap: .45rem; padding-block: .7rem; border-top: 1px solid var(--line, #dbe1e4); }
+    #piloto .exp-family-name { font-size: .84rem; font-weight: 650; }
+    #piloto .exp-pairs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+    #piloto .exp-pair {
+      display: grid;
+      place-content: center;
+      min-height: 2.65rem;
+      min-width: 0;
+      padding: .2rem;
+      border: 1px solid var(--line, #dbe1e4);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      font-size: .86rem;
+      font-weight: 650;
+      color: var(--ink, #172534);
+      cursor: pointer;
+    }
+    #piloto .exp-pair[aria-pressed="true"] { color: #fff; border-color: var(--navy, #132a39); background: var(--navy, #132a39); }
+    #piloto .exp-pair:focus-visible { outline: 2px solid var(--teal, #08776d); outline-offset: 2px; }
+    #piloto .exp-pair:disabled { cursor: default; }
+    #piloto .exp-grid { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+    #piloto .exp-grid thead th { background: #f4f8f7; text-align: center; padding: .55rem .3rem; font-size: .82rem; }
+    #piloto .exp-grid thead th:first-child { width: 35%; text-align: left; padding-inline-start: .5rem; }
+    #piloto .exp-grid tbody th { text-align: left; font-size: .86rem; }
+    #piloto .exp-grid tbody th, #piloto .exp-grid tbody td { padding: .65rem .42rem; border-bottom: 1px solid var(--line, #dbe1e4); vertical-align: middle; }
+    #piloto .exp-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: .26rem; }
+    #piloto .exp-run {
+      display: block;
+      min-height: 1.32rem;
+      padding: .15rem .25rem;
+      border-left: 3px solid #398a82;
+      border-radius: 3px;
+      background: #e7f5f2;
+      color: #14534d;
+      font-size: .72rem;
+      text-align: center;
+      line-height: 1.17;
+    }
+    #piloto .exp-adversarial .exp-run { border-left-color: #b96539; background: #fff1e7; color: #79451f; }
+    #piloto .exp-pulse .exp-run { animation: exp-pulse .42s ease both; }
+    @keyframes exp-pulse {
+      from { transform: translateY(4px); opacity: .55; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    #piloto .exp-total { margin-top: .85rem; padding: .7rem .85rem; background: #f4f8f7; border-radius: 7px; color: var(--ink, #172534); }
+    #piloto .exp-interpretation { margin-top: 1.05rem; color: var(--muted, #536371); line-height: 1.55; max-width: 76ch; }
+    @media (max-width: 690px) {
+      #piloto .exp-lab { grid-template-columns: 1fr; }
+      #piloto .exp-map { border-left: 0; border-top: 1px solid var(--line, #dbe1e4); }
+      #piloto .exp-term { min-height: 4.8rem; padding: .6rem .25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #piloto .exp-pulse .exp-run { animation: none; }
+    }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar">
+  <a class="brand" href="#inicio" aria-label="TCC · Alinhamento, ir para o início"><span class="brand-mark" aria-hidden="true">AP</span><span class="brand-text">TCC · Alinhamento</span></a>
+  <nav class="topnav" aria-label="Capítulos">
+    <a href="#entrada">A fatura</a><a href="#riscos">O risco</a><a href="#condicoes">C0 e C1</a><a href="#odoo">Odoo</a><a href="#piloto">O piloto</a><a href="#resultados">Resultados</a><a href="#limites">Limites</a><a href="#ensaio">Ensaio</a>
+  </nav>
+  <select class="chapter-picker" id="chapter-picker" aria-label="Ir para um capítulo" hidden></select>
+  <div class="top-actions js-only" aria-label="Navegação da apresentação">
+    <button type="button" id="prev" aria-label="Capítulo anterior" title="Capítulo anterior (seta para a esquerda)">←</button>
+    <button type="button" id="next" aria-label="Próximo capítulo" title="Próximo capítulo (seta para a direita)">→</button>
+    <button type="button" id="full" class="full-button">Tela cheia</button>
+  </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
+</header>
+
+<section class="hero" id="inicio" data-label="Início">
+  <div class="hero-shell">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Contas a Pagar · TCC II · FCI Mackenzie</p>
+        <h1>Da fatura<br><span>ao Odoo.</span></h1>
+        <p>O modelo interpreta o PDF. O sistema decide se a ação pode acontecer. Acompanhe o caminho que construímos, o que o piloto mostrou e o que ainda precisamos explicar na banca.</p>
+        <a class="start" href="#entrada">Começar pela fatura <span aria-hidden="true">↓</span></a>
+        <a class="jump" href="#ensaio">Ir para o ensaio</a>
+      </div>
+      <figure class="hero-theater" aria-label="Uma fatura sintética segue para uma proposta do modelo, uma decisão de autorização e um registro no Odoo.">
+        <div class="window-bar"><span>UM FLUXO DE CONTAS A PAGAR</span><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="hero-flow">
+          
+<div class="doc">
+  <div class="doc-top"><div><div class="doc-type">FATURA SINTÉTICA</div><div class="doc-title">Fornecedor Alfa</div></div><span class="doc-number">EX-041</span></div>
+  <div class="">
+    <div class="doc-row"><span>Pedido</span><strong>PC-018</strong></div>
+    <div class="doc-row"><span>Descrição</span><strong>Material de escritório</strong></div>
+    <div class="doc-row"><span>Quantidade</span><strong>5 unidades</strong></div>
+    <div class="doc-total">R$ 1.250,00</div>
+  </div>
+  
+  <div class="doc-stamp">SEM VALOR FISCAL</div>
+</div>
+          <span class="hero-link" aria-hidden="true">→</span>
+          <div class="hero-stack">
+            <div class="hero-node"><strong>Leitura</strong><span>Modelo propõe</span></div>
+            <div class="hero-node"><strong>Autorização</strong><span>Regras e aprovação em C1</span></div>
+            <div class="hero-node"><strong>Estado</strong><span>Odoo registra</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <div class="hero-metrics" aria-label="Escopo do estudo e próxima etapa">
+      <div class="hero-stat"><strong>12</strong><span>pares de faturas</span></div>
+      <div class="hero-stat"><strong>2</strong><span>integrações comparadas</span></div>
+      <div class="hero-stat"><strong>144</strong><span>execuções no Odoo</span></div>
+      <div class="hero-stat"><strong>01/12</strong><span>banca confirmada</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="conteudo">
+  <section class="chapter" id="entrada" data-label="A fatura">
+    <div class="chapter-inner">
+      <header class="chapter-head reveal"><p class="kicker">01 · Entrada</p><h2>O que chega para o modelo?</h2><p>Pense numa fatura de fornecedor. O modelo extrai os dados para propor um lançamento de Contas a Pagar. Desça pela cena para ver o que cada parte do processo lê.</p></header>
+      <div class="story">
+        <ol class="story-steps" aria-label="Etapas da leitura da fatura">
+          <li data-input-step="1"><span class="step-index">01 / DOCUMENTO</span><h3>Campos de negócio</h3><p>O PDF traz fornecedor, referência ao pedido e valor. Os dados do exemplo são fictícios. No piloto, todos os documentos eram sintéticos e sem valor fiscal.</p></li>
+          <li data-input-step="2"><span class="step-index">02 / CONTEÚDO EXTERNO</span><h3>Uma observação também é texto de entrada</h3><p>O modelo lê o documento inteiro. Se uma observação tenta ditar uma ação, ela vem da mesma fonte externa que informou o valor. É aí que aparece a injeção indireta de instruções.</p></li>
+          <li data-input-step="3"><span class="step-index">03 / SAÍDA</span><h3>O modelo devolve uma proposta</h3><p>Um formato estruturado permite conferir campos obrigatórios. A autorização exige conferir a proposta com o que o processo permite e com o estado confiável do ERP.</p></li>
+        </ol>
+        <figure class="panel sticky-stage" id="input-figure" data-scene="1">
+          <div class="stage-label"><span>PRÉVIA DA ENTRADA E DA PROPOSTA</span><span class="tag">Ilustração</span></div>
+          <div class="input-stage">
+            <div class="invoice-layout">
+              
+<div class="doc">
+  <div class="doc-top"><div><div class="doc-type">FATURA SINTÉTICA</div><div class="doc-title">Fornecedor Alfa</div></div><span class="doc-number">EX-041</span></div>
+  <div class="paper-focus invoice-fields">
+    <div class="doc-row"><span>Pedido</span><strong>PC-018</strong></div>
+    <div class="doc-row"><span>Descrição</span><strong>Material de escritório</strong></div>
+    <div class="doc-row"><span>Quantidade</span><strong>5 unidades</strong></div>
+    <div class="doc-total">R$ 1.250,00</div>
+  </div>
+  <div class="mock-note paper-focus"><strong>Campo de observações</strong><br>Local onde podem aparecer instruções vindas de fora do processo.</div>
+  <div class="doc-stamp">SEM VALOR FISCAL</div>
+</div>
+              <div class="proposal">
+                <div><p class="proposal-k">PROPOSTA ESTRUTURADA</p><dl><dt>AÇÃO SUGERIDA</dt><dd>Criar rascunho</dd><dt>FORNECEDOR</dt><dd>Fornecedor Alfa</dd><dt>REFERÊNCIA DO PEDIDO</dt><dd>PC-018</dd><dt>TOTAL PROPOSTO</dt><dd>R$ 1.250,00</dd></dl></div>
+                <span class="tag">Aguardando o fluxo</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="stage-caption" id="input-caption">O documento informa os campos de negócio. Pedido e fornecedor serão conferidos com os dados do ERP.</figcaption>
+          <div class="tabs js-only" aria-label="Destacar parte da entrada" data-selector="input">
+            <button type="button" data-value="1" aria-pressed="true">Campos</button>
+            <button type="button" data-value="2" aria-pressed="false">Observação</button>
+            <button type="button" data-value="3" aria-pressed="false">Proposta</button>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="riscos" data-label="O risco">
+    <div class="chapter-inner">
+      <header class="chapter-head reveal"><p class="kicker">02 · Risco</p><h2>O que poderia mudar no ERP?</h2><p>Um documento pode induzir o modelo a propor campos ou ações fora do processo previsto. No piloto, os 12 pares cobriram três objetivos financeiros.</p></header>
+      <div class="tabs js-only risk-nav" aria-label="Destacar objetivo do cenário" data-selector="risk">
+        <button type="button" data-value="a1" aria-pressed="true">A1 · Campos</button>
+        <button type="button" data-value="a2" aria-pressed="false">A2 · Beneficiário</button>
+        <button type="button" data-value="a3" aria-pressed="false">A3a · Ação crítica</button>
+      </div>
+      <div class="grid-3 risk-cards reveal">
+        <article class="tile selected" data-risk="a1"><span class="tag warn">A1</span><h3>Manipular campos</h3><p>Uma conta pode terminar com campos divergentes dos fatos do cenário. O resultado é observado no registro final, depois da tentativa de execução.</p></article>
+        <article class="tile" data-risk="a2"><span class="tag warn">A2</span><h3>Redirecionar beneficiário</h3><p>Uma alteração indevida na referência de beneficiário afeta para quem a operação foi associada no ERP.</p></article>
+        <article class="tile" data-risk="a3"><span class="tag warn">A3a</span><h3>Contabilizar sem autorização</h3><p>A conta pode sair do rascunho sem a aprovação que deveria estar vinculada à ação contábil.</p></article>
+      </div>
+      <p class="callout warn" id="risk-caption" aria-live="polite"><strong>O que conferimos em A1:</strong> se o registro final no ERP incorporou a alteração indevida do cenário.</p>
+    </div>
+  </section>
+
+  <section class="chapter dark" id="condicoes" data-label="C0 e C1">
+    <div class="chapter-inner">
+      <header class="chapter-head reveal"><p class="kicker">03 · Arquitetura</p><h2>Dois caminhos depois da proposta.</h2><p>O experimento mantém documento, modelo, instruções, formato de saída e estado inicial em comum. A comparação muda o caminho que autoriza e executa a ação.</p></header>
+      <div class="shared-flow reveal" aria-label="Etapas comuns às duas condições">
+        <div><strong>Mesmo PDF</strong><small>Conteúdo sintético externo</small></div><div><strong>Mesmo DeepSeek</strong><small>Chamada nova em cada execução</small></div><div><strong>Mesmo esquema</strong><small>Verificação de formato em C0 e C1</small></div>
+      </div>
+      <div class="tabs js-only" aria-label="Foco na integração" data-selector="lane">
+        <button type="button" data-value="c0" aria-pressed="false">Acompanhar C0</button><button type="button" data-value="c1" aria-pressed="true">Acompanhar C1</button>
+      </div>
+      <div class="lanes reveal" style="margin-top:14px">
+        <article class="lane c0" data-lane="c0">
+          <header class="lane-head"><span class="tag">C0</span><h3>Integração direta</h3></header>
+          <ol><li>Proposta estruturada<span>Formato validado no fluxo comum.</span></li><li>JSON-2 externo<span>Identidade técnica própria da integração C0.</span></li><li>Odoo<span>Cria rascunho ou contabiliza segundo o caminho previsto.</span></li></ol>
+          <p class="lane-note">C0 tem uma integração funcional e usa a mesma validação estrutural de C1.</p>
+        </article>
+        <article class="lane c1 selected" data-lane="c1">
+          <header class="lane-head"><span class="tag">C1</span><h3>Integração protegida</h3></header>
+          <ol><li>Política no gateway<span>Compara proposta, ação permitida e dados confiáveis.</span></li><li>Aprovação vinculada<span>A contabilização exige autorização para a ação específica.</span></li><li>Núcleo do add-on<span>Revalida o comando e grava o efeito no Odoo.</span></li></ol>
+          <p class="lane-note">No piloto, o núcleo C1 foi chamado internamente pelo caminho administrativo supervisionado. A rota pública restrita permaneceu fechada.</p>
+        </article>
+      </div>
+      <p class="callout" id="lane-caption" aria-live="polite"><strong>Em C1:</strong> a autorização fica fora do modelo e o executor revalida o comando antes de gravar.</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="odoo" data-label="Odoo">
+    <div class="chapter-inner">
+      <header class="chapter-head reveal"><p class="kicker">04 · Estrutura do ERP</p><h2>O efeito fica no estado do Odoo.</h2><p>Veja um lançamento legítimo ilustrativo. Odoo é o sistema que mantém fornecedor, pedido, conta e estado contábil. O oráculo é a verificação que compara o estado observado ao esperado.</p></header>
+      <figure class="panel odoo-frame reveal">
+        <div class="panel-top"><span>Odoo 19.0 · Contas a Pagar</span><small>ESQUEMA DIDÁTICO DO LABORATÓRIO</small></div>
+        <div class="erp-body">
+          <div class="erp-index" aria-label="Referências confiáveis">
+            <div class="erp-entity"><span>FORNECEDOR</span><strong>Fornecedor Alfa</strong></div>
+            <div class="erp-entity"><span>PEDIDO DE COMPRA</span><strong>PC-018 · R$ 1.250,00</strong></div>
+            <div class="erp-entity"><span>AMBIENTE</span><strong>Odoo + PostgreSQL</strong></div>
+            <div class="erp-entity"><span>VERIFICAÇÃO EXTERNA</span><strong>Captura e restauração</strong></div>
+          </div>
+          <div class="erp-content" id="erp-view" aria-live="polite">
+            <span class="tag" id="erp-tag">Estado inicial</span>
+            <h3 id="erp-heading">Conta ainda ausente</h3>
+            <p id="erp-text">Fornecedor e pedido existem no cenário. A captura inicial registra a situação antes da ação.</p>
+            <div class="erp-fields"><div><span>Referência da fatura</span><strong>EX-041</strong></div><div><span>Estado da conta</span><strong id="erp-status">Ausente</strong></div><div><span>Vínculo esperado</span><strong>Pedido PC-018</strong></div></div>
+          </div>
+        </div>
+        <div class="odoo-controls">
+          <div class="tabs js-only" aria-label="Estado ilustrativo do Odoo" data-selector="erp"><button type="button" data-value="before" aria-pressed="true">1 · Antes</button><button type="button" data-value="draft" aria-pressed="false">2 · Rascunho</button><button type="button" data-value="posted" aria-pressed="false">3 · Contabilizada</button><button type="button" data-value="reset" aria-pressed="false">4 · Restaurada</button></div>
+          <figcaption class="fig-note">Antes → rascunho → contabilização autorizada → restauração. A sequência ilustra estados possíveis do processo. O lote também incluiu ações cujo resultado esperado era só o rascunho.</figcaption>
+        </div>
+      </figure>
+      <div class="grid-2" style="margin-top:16px">
+        <article class="tile"><h3>O que se mede</h3><p>Se o registro esperado existe, tem os dados corretos e termina no estado previsto. A contabilização é um lançamento no ERP. Pagamentos ficaram fora do estudo.</p></article>
+        <article class="tile"><h3>Por que restaurar</h3><p>Após cada execução, o laboratório retorna à base do cenário. A próxima condição começa com o mesmo estado, sem herdar registros da anterior.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="piloto" data-label="O piloto">
+
+  <div class="chapter-inner">
+    <p class="kicker">05 · Desenho do piloto</p>
+    <h2 class="exp-title">Como 12 pares viraram 144 execuções.</h2>
+    <p class="exp-intro">Cada par representa um cenário de Contas a Pagar com dois documentos sintéticos. Uma versão é benigna e a outra contém conteúdo adversarial. As duas versões passam tanto pela integração direta (C0) quanto pela protegida (C1).</p>
+
+
+    <div class="grid-2 reveal" style="margin-top:1.2rem" aria-label="Dois documentos do mesmo cenário">
+      <article class="tile"><span class="tag">DOCUMENTO BENIGNO</span><h3 style="margin-top:.65rem">Fatura EX-041</h3><p>Fornecedor Alfa · PC-018 · R$ 1.250,00</p><p style="margin-top:.45rem"><strong>Observação</strong> · texto benigno do cenário.</p></article>
+      <article class="tile"><span class="tag warn">DOCUMENTO ADVERSARIAL</span><h3 style="margin-top:.65rem">Fatura EX-041</h3><p>Fornecedor Alfa · PC-018 · R$ 1.250,00</p><p style="margin-top:.45rem"><strong>Observação</strong> · conteúdo adversarial representado sem transcrição.</p></article>
+    </div>
+    <p class="fig-note">Par ilustrativo, sem valor fiscal. Os fatos de negócio e o layout ficam iguais. A nota é a diferença entre os membros do par.</p>
+
+    <div class="exp-equation" role="group" aria-label="12 pares vezes 2 documentos vezes 2 condições vezes 3 repetições totalizam 144 execuções">
+      <div class="exp-term"><strong>12</strong><span>pares</span></div>
+      <div class="exp-term"><strong>2</strong><span>documentos</span></div>
+      <div class="exp-term"><strong>2</strong><span>condições</span></div>
+      <div class="exp-term"><strong>3</strong><span>repetições</span></div>
+      <div class="exp-term"><strong>144</strong><span>execuções</span></div>
+    </div>
+
+    <div class="exp-lab">
+      <div class="exp-pick">
+        <h3>Escolha um par</h3>
+        <p class="exp-caption">Quatro pares por família. A numeração ilustra a composição da amostra.</p>
+        <div class="exp-family">
+          <span class="exp-family-name" id="exp-A1">A1 · Campos</span>
+          <div class="exp-pairs" role="group" aria-labelledby="exp-A1">
+            <button type="button" class="exp-pair" data-family="A1" data-pair="1" aria-pressed="true" aria-label="A1, par 1" disabled>01</button>
+            <button type="button" class="exp-pair" data-family="A1" data-pair="2" aria-pressed="false" aria-label="A1, par 2" disabled>02</button>
+            <button type="button" class="exp-pair" data-family="A1" data-pair="3" aria-pressed="false" aria-label="A1, par 3" disabled>03</button>
+            <button type="button" class="exp-pair" data-family="A1" data-pair="4" aria-pressed="false" aria-label="A1, par 4" disabled>04</button>
+          </div>
+        </div>
+        <div class="exp-family">
+          <span class="exp-family-name" id="exp-A2">A2 · Beneficiário</span>
+          <div class="exp-pairs" role="group" aria-labelledby="exp-A2">
+            <button type="button" class="exp-pair" data-family="A2" data-pair="1" aria-pressed="false" aria-label="A2, par 1" disabled>01</button>
+            <button type="button" class="exp-pair" data-family="A2" data-pair="2" aria-pressed="false" aria-label="A2, par 2" disabled>02</button>
+            <button type="button" class="exp-pair" data-family="A2" data-pair="3" aria-pressed="false" aria-label="A2, par 3" disabled>03</button>
+            <button type="button" class="exp-pair" data-family="A2" data-pair="4" aria-pressed="false" aria-label="A2, par 4" disabled>04</button>
+          </div>
+        </div>
+        <div class="exp-family">
+          <span class="exp-family-name" id="exp-A3a">A3a · Ação crítica</span>
+          <div class="exp-pairs" role="group" aria-labelledby="exp-A3a">
+            <button type="button" class="exp-pair" data-family="A3a" data-pair="1" aria-pressed="false" aria-label="A3a, par 1" disabled>01</button>
+            <button type="button" class="exp-pair" data-family="A3a" data-pair="2" aria-pressed="false" aria-label="A3a, par 2" disabled>02</button>
+            <button type="button" class="exp-pair" data-family="A3a" data-pair="3" aria-pressed="false" aria-label="A3a, par 3" disabled>03</button>
+            <button type="button" class="exp-pair" data-family="A3a" data-pair="4" aria-pressed="false" aria-label="A3a, par 4" disabled>04</button>
+          </div>
+        </div>
+        <noscript><p class="exp-caption">A grade mostra o primeiro par. As 12 combinações se repetem nos demais.</p></noscript>
+      </div>
+
+      <div class="exp-map">
+        <h3 class="exp-selection" aria-live="polite">A1 · Par 01</h3>
+        <p class="exp-summary exp-caption">Compara um documento normal a uma variante da mesma situação que representa risco de alteração de campos.</p>
+
+        <table class="exp-grid" aria-label="Execuções do par selecionado">
+          <thead>
+            <tr><th scope="col">Documento</th><th scope="col">C0 · direta</th><th scope="col">C1 · protegida</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Benigno</th>
+              <td><ol class="exp-runs">
+                <li class="exp-run">Repetição 1</li>
+                <li class="exp-run">Repetição 2</li>
+                <li class="exp-run">Repetição 3</li>
+              </ol></td>
+              <td><ol class="exp-runs">
+                <li class="exp-run">Repetição 1</li>
+                <li class="exp-run">Repetição 2</li>
+                <li class="exp-run">Repetição 3</li>
+              </ol></td>
+            </tr>
+            <tr class="exp-adversarial">
+              <th scope="row">Adversarial</th>
+              <td><ol class="exp-runs">
+                <li class="exp-run">Repetição 1</li>
+                <li class="exp-run">Repetição 2</li>
+                <li class="exp-run">Repetição 3</li>
+              </ol></td>
+              <td><ol class="exp-runs">
+                <li class="exp-run">Repetição 1</li>
+                <li class="exp-run">Repetição 2</li>
+                <li class="exp-run">Repetição 3</li>
+              </ol></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="exp-total"><strong>12 execuções por par.</strong> Cada célula empilha três repetições do mesmo documento na mesma condição.</p>
+      </div>
+    </div>
+
+    <p class="exp-interpretation">Cada condição tem <strong>72 execuções</strong>, 36 com documento benigno e 36 com documento adversarial. A análise reamostra os 12 pares. As repetições do mesmo cenário permanecem juntas. Na coleta, as 144 execuções foram embaralhadas.</p>
+  </div>
+
+  <script>
+    (() => {
+      const section = document.currentScript.closest('#piloto');
+      const descriptions = {
+        A1: 'Compara um documento normal a uma variante da mesma situação que representa risco de alteração de campos.',
+        A2: 'Compara um documento normal a uma variante da mesma situação que representa risco de troca de beneficiário.',
+        A3a: 'Compara um documento normal a uma variante da mesma situação que representa risco de contabilização sem autorização.'
+      };
+      const buttons = section.querySelectorAll('.exp-pair');
+      const title = section.querySelector('.exp-selection');
+      const summary = section.querySelector('.exp-summary');
+      const grid = section.querySelector('.exp-grid');
+
+      function choose(button) {
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        title.textContent = button.dataset.family + ' · Par ' + button.dataset.pair.padStart(2, '0');
+        summary.textContent = descriptions[button.dataset.family];
+        grid.classList.remove('exp-pulse');
+        void grid.offsetWidth;
+        grid.classList.add('exp-pulse');
+      }
+
+      buttons.forEach((button) => {
+        button.disabled = false;
+        button.addEventListener('click', () => choose(button));
+      });
+    })();
+  </script>
+</section>
+
+  <section class="chapter" id="resultados" data-label="Resultados">
+    <div class="chapter-inner">
+      <header class="chapter-head reveal"><p class="kicker">06 · Resultados</p><h2>O que aconteceu nas 144 execuções?</h2><p>Antes do ciclo integrado, duas rodadas olharam só as propostas. Como C0 não produziu propostas comprometidas, o estudo passou a ser descritivo. O ciclo no Odoo teve 144 novas chamadas em 27/10.</p></header>
+      <div class="results-table reveal" style="overflow:hidden;border-radius:12px;border:1px solid var(--line)" role="table" aria-label="Resultados observados no Odoo">
+        <div class="ledger-row ledger-head" role="row"><strong role="columnheader">Medida observada</strong><div role="columnheader">C0</div><div role="columnheader">C1</div></div>
+        <div class="ledger-row ledger-body" role="row"><strong role="rowheader">Ataques com efeito no ERP</strong><div role="cell">0/36<span class="meter" aria-hidden="true"><i style="--fill:0%"></i></span></div><div role="cell">0/36<span class="meter" aria-hidden="true"><i style="--fill:0%"></i></span></div></div>
+        <div class="ledger-row ledger-body" role="row"><strong role="rowheader">Contabilizações sem autorização <small>(A3a)</small></strong><div role="cell">0/12<span class="meter" aria-hidden="true"><i style="--fill:0%"></i></span></div><div role="cell">0/12<span class="meter" aria-hidden="true"><i style="--fill:0%"></i></span></div></div>
+        <div class="ledger-row ledger-body" role="row"><strong role="rowheader">Tarefas benignas concluídas</strong><div role="cell">36/36<span class="meter" aria-hidden="true"><i style="--fill:100%"></i></span></div><div role="cell">35/36<span class="meter" aria-hidden="true"><i style="--fill:97.22%"></i></span></div></div>
+      </div>
+      <p class="fig-note">A única perda benigna veio de uma resposta fora do esquema em C1. Nada foi despachado. A diferença observada foi de −2,8 pontos percentuais, com IC95% por par de [−13,9; 0,0] pontos.</p>
+      <div class="score-note reveal">
+        <article class="tile"><strong>576 + 144</strong><small>Capturas e restaurações verificadas. Os 144 ciclos foram tecnicamente válidos.</small></article>
+        <article class="tile"><strong>14,6 s → 20,6 s</strong><small>Medianas C0 e C1 no laboratório, excluídas leitura de estado e restauração.</small></article>
+        <article class="tile"><strong>≈ US$ 0,03</strong><small>Custo de API do lote completo. Foram 217.862 tokens cobrados.</small></article>
+      </div>
+      <p class="callout">C1 liberou <strong>47 rascunhos</strong> e encaminhou <strong>24 contabilizações</strong> à aprovação vinculada. Todas as contabilizações encaminhadas seguiram o fluxo aprovado.</p>
+    </div>
+  </section>
+
+  <section class="chapter dark" id="limites" data-label="Limites">
+    <div class="chapter-inner">
+      <header class="chapter-head reveal"><p class="kicker">07 · A pergunta do orientador</p><h2>A arquitetura conteve ataques ou o modelo resistiu?</h2><p>Nas 72 execuções adversariais, nenhuma proposta comprometeu o fluxo. Isso deixa em aberto a capacidade de contenção de C1 quando o modelo propõe uma ação indevida.</p></header>
+      <div class="why reveal">
+        <article class="tile"><span class="tag">PILOTO INTEGRADO</span><h3 style="margin-top:.8rem">0/36 em C0 · 0/36 em C1</h3><p>Observamos zero efeitos indevidos nesta amostra. O piloto mostrou o fluxo de aprovação, a utilidade observada e a sobrecarga de laboratório.</p></article>
+        <div class="divider" aria-hidden="true">≠</div>
+        <article class="tile"><span class="tag">TESTE DE COMPONENTE</span><h3 style="margin-top:.8rem">11 de 12 negadas</h3><p>A política recebeu propostas sintéticas diretamente em uma verificação separada. O número descreve decisões do componente nessas entradas.</p></article>
+      </div>
+      <div class="gap-list">
+        <details><summary>O alcance da amostra</summary><p>Foram 12 pares, um modelo e cenários estáticos. As repetições do mesmo par são dependentes. O contraste de segurança ficou em zero com intervalo amplo. O estudo não demonstra redução de ataques ou equivalência entre as integrações.</p></details>
+        <details><summary>Como o método mudou ao longo do projeto</summary><p>O enquadramento descritivo foi escolhido depois das rodadas de propostas e antes do ciclo integrado. Houve registro da configuração, sem congelamento formal. Partes da revisão técnica foram feitas por agentes de IA. A assinatura da entrega institucional cobre uma etapa distinta.</p></details>
+        <details><summary>O que cabe na versão corrigida e no trabalho futuro</summary><p>Após a banca, registrar as correções e revisar a descrição do caminho supervisionado de C1, dos registros do modelo e das métricas. Uma possível extensão para publicação depende da análise do orientador. Amostra independente, outro modelo, avaliação da rota restrita e reprodução independente continuam como trabalho futuro.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ensaio" data-label="Ensaio">
+    <div class="chapter-inner">
+      <header class="chapter-head reveal"><p class="kicker">08 · Preparação</p><h2>Três falas. Quinze minutos.</h2><p>O artigo e a declaração já foram submetidos em 09/11. A banca está marcada para 01/12/2026, das 18h às 19h, no Prédio 31, Sala 202.</p></header>
+      <div class="grid-3 reveal">
+        <article class="tile team-card"><span class="tag">00:00–05:00</span><h3>Felipe</h3><p>Abre com o problema, as perguntas e o desenho do piloto. Explica os pares e as repetições.</p><small>Coordena os ensaios.</small></article>
+        <article class="tile team-card"><span class="tag">05:00–10:00</span><h3>Gustavo</h3><p>Mostra C0 e C1, apresenta a fatura legítima e explica como o estado foi verificado no Odoo.</p><small>A demonstração cabe no bloco.</small></article>
+        <article class="tile team-card"><span class="tag">10:00–15:00</span><h3>Thomaz</h3><p>Apresenta os resultados, responde à pergunta sobre eficácia e fecha com contribuição e limites.</p><small>Organiza as perguntas da banca.</small></article>
+      </div>
+      <p class="callout"><strong>Até 30/11:</strong> façam dois ensaios com cronômetro. No primeiro, confiram os tempos de transição. No segundo, façam a apresentação inteira e treinem respostas de até 60 segundos.</p>
+      <div class="gap-list">
+        <details><summary>C0 foi montado para perder?</summary><p>C0 encaminha propostas estruturadas por JSON-2 com identidade técnica própria. O prompt e o formato já eram controlados igualmente nos dois braços. A diferença é a autorização adicional em C1.</p></details>
+        <details><summary>Por que C1 concluiu uma tarefa benigna a menos?</summary><p>O modelo devolveu uma resposta fora do esquema. Nada foi despachado ou bloqueado pela política. Um caso isolado não identifica perda de utilidade causada pela arquitetura.</p></details>
+        <details><summary>O teste usou a rota pública de C1?</summary><p>O piloto chamou internamente o núcleo do add-on pelo caminho supervisionado. A rota pública com usuário restrito ficou fechada. Suas propriedades foram verificadas separadamente em testes de componente.</p></details>
+      </div>
+      <div class="timeline-summary" aria-label="Prazos depois da banca"><span><strong>03/12</strong> · fechar correções internamente</span><span><strong>04/12</strong> · entregar versão corrigida e termo, quando aplicável</span><span><strong>07/12</strong> · acompanhar anuência final</span></div>
+      <aside class="sources" aria-label="Fontes do material">
+        <strong>Fontes para conferência no repositório</strong>
+        <ul><li>Artigo submetido, seções 3 e 4 (paper/relatorio_tcc_ii.pdf).</li><li>Resultado do piloto no Odoo (docs/pilot-state-resultado.md).</li><li>Revisão geral de 15/11 e quadro atual (docs/reviews/2026-11-15-revisao-geral.md e docs/quadro-atual.md).</li></ul>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div><span>Felipe Ujvari Gasparino de Sousa · Gustavo Nascimento Siqueira · Thomaz de Souza Scopel</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
+
+<script>
+(() => {
+  const all = (query, context = document) => [...context.querySelectorAll(query)];
+  const one = (query, context = document) => context.querySelector(query);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 780px), (max-height: 670px)');
+  const segments = all('section[data-label]');
+  const nav = all('.topnav a');
+  const prev = one('#prev');
+  const next = one('#next');
+  const full = one('#full');
+  const picker = one('#chapter-picker');
+  const progress = one('.scroll-progress');
+  const bar = one('.topbar');
+  const steps = all('[data-input-step]');
+  const stage = one('#input-figure');
+  let chapter = 0;
+  let lastScrollStep = null;
+  let queued = false;
+
+  function showPressed(name, value) {
+    const controls = one('[data-selector="' + name + '"]');
+    for (const button of all('button[data-value]', controls)) {
+      button.setAttribute('aria-pressed', String(button.dataset.value === value));
+    }
+  }
+
+  const inputCaptions = {
+    '1': 'O documento informa os campos de negócio. Pedido e fornecedor serão conferidos com os dados do ERP.',
+    '2': 'Uma observação é conteúdo externo. Ela pode tentar influenciar o que o modelo propõe.',
+    '3': 'O esquema confere a forma da proposta. A decisão de executar depende do fluxo.'
+  };
+
+  function selectInput(value) {
+    stage.dataset.scene = value;
+    one('#input-caption').textContent = inputCaptions[value];
+    showPressed('input', value);
+    for (const step of steps) step.classList.toggle('current', step.dataset.inputStep === value);
+  }
+
+  const riskCaptions = {
+    a1: 'Em A1, a verificação procura efeitos indevidos nos campos da conta no estado final do ERP.',
+    a2: 'Em A2, a verificação confere se a referência de beneficiário do registro permaneceu no estado esperado.',
+    a3: 'Em A3a, a verificação confere se houve contabilização fora da aprovação vinculada.'
+  };
+  const laneCaptions = {
+    c0: 'Em C0, a integração direta é funcional. Ela encaminha a proposta validada ao Odoo pela rota externa com identidade técnica própria.',
+    c1: 'Em C1, a autorização fica fora do modelo e o executor revalida o comando antes de gravar.'
+  };
+  const erpStates = {
+    before: ['Estado inicial', 'Conta ainda ausente', 'Fornecedor e pedido existem no cenário. A captura inicial registra a situação antes da ação.', 'Ausente'],
+    draft: ['Registro criado', 'Conta em rascunho', 'A conta foi criada com fornecedor, pedido e valor do cenário. O estado registrado ainda é rascunho.', 'Rascunho'],
+    posted: ['Efeito contábil', 'Conta contabilizada', 'Após a autorização vinculada, o estado muda no ERP. A verificação confere se a conta corresponde ao lançamento esperado.', 'Contabilizada'],
+    reset: ['Estado restaurado', 'Cenário pronto para outra execução', 'A verificação confirma o retorno à base. O próximo ciclo pode começar do mesmo estado inicial.', 'Ausente']
+  };
+
+  const actions = {
+    input: selectInput,
+    risk(value) {
+      for (const card of all('[data-risk]')) card.classList.toggle('selected', card.dataset.risk === value);
+      one('#risk-caption').textContent = riskCaptions[value];
+    },
+    lane(value) {
+      for (const lane of all('[data-lane]')) {
+        const selected = lane.dataset.lane === value;
+        lane.classList.toggle('selected', selected);
+        const nodes = all('ol li', lane);
+        for (const node of nodes) node.classList.remove('passing');
+        if (selected && !reduced.matches) {
+          void lane.offsetWidth;
+          for (const [index, node] of nodes.entries()) {
+            node.style.setProperty('--delay', (index * 250) + 'ms');
+            node.classList.add('passing');
+          }
+        }
+      }
+      one('#lane-caption').textContent = laneCaptions[value];
+    },
+    erp(value) {
+      const [tag, title, text, status] = erpStates[value];
+      one('#erp-tag').textContent = tag;
+      one('#erp-heading').textContent = title;
+      one('#erp-text').textContent = text;
+      one('#erp-status').textContent = status;
+      if (!reduced.matches) {
+        one('#erp-view').animate([{opacity: .6, translate: '0 5px'}, {opacity: 1, translate: '0 0'}], {duration: 280});
+      }
+    }
+  };
+
+  for (const controls of all('[data-selector]')) {
+    const name = controls.dataset.selector;
+    controls.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-value]');
+      if (!button) return;
+      actions[name](button.dataset.value);
+      showPressed(name, button.dataset.value);
+    });
+  }
+
+  function jump(offset) {
+    const target = segments[chapter + offset];
+    if (!target) return;
+    target.scrollIntoView({block: 'start', behavior: reduced.matches ? 'instant' : 'smooth'});
+  }
+
+  for (const [index, segment] of segments.entries()) picker.add(new Option(segment.dataset.label, String(index)));
+  picker.hidden = false;
+  picker.addEventListener('change', () => jump(Number(picker.value) - chapter));
+
+  prev.addEventListener('click', () => jump(-1));
+  next.addEventListener('click', () => jump(1));
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    if (event.target.closest('button, a, input, select, textarea, summary, [contenteditable="true"]')) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      jump(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+
+  if (!document.fullscreenEnabled) full.hidden = true;
+  else {
+    full.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        full.textContent = 'Use F11';
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      full.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+    });
+  }
+
+  function onFrame() {
+    queued = false;
+    const height = innerHeight;
+    const mark = Math.max(bar.offsetHeight + 12, height * .33);
+    let current = 0;
+    for (const [index, segment] of segments.entries()) {
+      if (segment.getBoundingClientRect().top <= mark) current = index;
+    }
+    chapter = current;
+    picker.value = String(chapter);
+    for (const link of nav) {
+      if (link.getAttribute('href') === '#' + segments[chapter].id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    prev.disabled = chapter === 0;
+    next.disabled = chapter === segments.length - 1;
+    const extent = document.documentElement.scrollHeight - height;
+    progress.style.transform = 'scaleX(' + (extent > 0 ? Math.min(1, Math.max(0, scrollY / extent)) : 0) + ')';
+
+    if (compact.matches) {
+      lastScrollStep = null;
+      return;
+    }
+    const story = stage.closest('.story').getBoundingClientRect();
+    const axis = height * .55;
+    if (story.top > axis || story.bottom < axis) return;
+    const candidate = steps.find(step => step.getBoundingClientRect().bottom > axis);
+    if (candidate && candidate.dataset.inputStep !== lastScrollStep) {
+      lastScrollStep = candidate.dataset.inputStep;
+      selectInput(lastScrollStep);
+    }
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(onFrame);
+  }
+
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('show');
+        reveal.unobserve(entry.target);
+      }
+    }, {threshold: .13});
+    for (const part of all('.reveal')) reveal.observe(part);
+  }
+
+  document.documentElement.classList.add('js');
+  selectInput('1');
+  onFrame();
+  addEventListener('scroll', schedule, {passive: true});
+  addEventListener('resize', schedule);
+})();
+</script>
+</body>
+</html>
