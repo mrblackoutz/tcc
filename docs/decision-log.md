@@ -1802,3 +1802,24 @@ Substitui ou é substituída por:
 - **Evidência:** código citado acima; renderização dos 19 slides conferida; textos dos slides 1 a 5 e 12 a 19 sem alteração.
 - **Responsável:** Gustavo pediu e confere as falas; assistente de código redesenhou; Felipe e Thomaz conferem no ensaio. Sem aceite humano registrado.
 - **Artefatos afetados:** `apresentacoes/TCC-apresentacao-banca.pptx` (slides 6 a 11 e notas), fontes dos diagramas, revisão geral, quadro atual e registro de uso de IA.
+
+<a id="dec-107"></a>
+
+## DEC-107 — Slides de resultados mais enxutos, a pedido de Felipe
+
+- **Data:** 01/12/2026.
+- **Status:** aceita para a apresentação, a pedido de Felipe, transmitido por Gustavo. O artigo assinado não muda.
+- **Contexto:** Felipe achou confusos os números de custo e os intervalos de confiança nos slides de resultados. O custo de US$ 0,07 era uma estimativa por rodada do piloto de propostas, com 144 chamadas de C0 e C1 juntas. O de US$ 0,03 é o valor cobrado pelo lote de 144 execuções no Odoo em 27/10. São lotes do mesmo tamanho: a estimativa e o valor cobrado naquele dia diferem.
+- **Alternativas:** manter os slides e explicar na fala; ou enxugar os slides e deixar os números retirados como respostas prontas nas notas. Adota-se a última.
+- **Decisão:**
+  - **slide 12:** sai o custo de US$ 0,07 e fica a mediana de 2,1 s;
+  - **slide 13:** saem as colunas de diferença e de IC 95%;
+  - **slide 15:** os limites de 22% e 53% e a verificação com propostas forçadas dão lugar a uma frase. A ausência de ataques bem-sucedidos em amostra reduzida não permite descartar sucesso em outros cenários;
+  - **slide 16:** ficam só Amostra e Ataques, em dois cartões;
+  - **slide 17:** sai a utilidade de 36/36 e 35/36 do primeiro cartão.
+
+  Tudo o que saiu dos slides entra nas notas de fala como resposta pronta, com os mesmos números do artigo.
+- **Consequências:** nenhum dado, métrica ou resultado muda. Saem dos slides quatro limitações e a limitação residual de C1 (troca da referência impressa aceita na verificação de componente). Elas continuam nas Seções 3.9 e 4.5 do artigo e nas notas. O enquadramento escolhido após o piloto e a revisão feita só por IA estão entre as três limitações estruturais do artigo, e a banca pode perguntar por elas. Isso substitui a menção da [DEC-106](#dec-106) de que a limitação da revisão continuava no slide 16.
+- **Evidência:** comparação do texto dos 19 slides antes e depois, só com as mudanças pedidas, e renderização conferida. Os parágrafos editados nos slides 15 e 16 ficaram com uma única definição de parágrafo, como pede o formato do PowerPoint.
+- **Responsável:** Felipe pediu; Gustavo transmitiu; assistente de código aplicou. Felipe confere no ensaio.
+- **Artefatos afetados:** `apresentacoes/TCC-apresentacao-banca.pptx` (slides 12, 13, 15, 16 e 17 e notas), quadro atual e registro de uso de IA.

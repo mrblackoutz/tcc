@@ -33,7 +33,7 @@ Para revisar o projeto, abram o [alinhamento interativo do grupo](../apresentaco
 
 | Tarefa | Quem faz | Estado | Pronto quando |
 |---|---|---|---|
-| **Slides** (DEF-01) | Felipe | Apresentação de 19 slides pronta, com as falas nas notas | Os três conferem as falas e o roteiro cabe em 15–20 minutos no ensaio. |
+| **Slides** (DEF-01) | Felipe | Apresentação de 19 slides pronta, com as falas nas notas; slides 12–17 enxugados em 01/12 a pedido de Felipe ([DEC-107](decision-log.md#dec-107)) | Os três conferem as falas e o roteiro cabe em 15–20 minutos no ensaio. |
 | **Demonstração** (DEF-02) | Gustavo | Slides 7–11 redesenhados em 01/12 com diagramas: o par, C1 como C0 mais camadas, o zoom em C1, a grade do dataset e o ciclo, com 144 chamadas e 576 capturas ([DEC-106](decision-log.md#dec-106)) | Gustavo apresenta a metodologia e o ciclo (slides 7–11) no seu bloco de cerca de cinco minutos. |
 | **Perguntas e respostas** (DEF-03) | Thomaz | Perguntas e respostas no alinhamento e nas notas da apresentação da banca | Os três conferem as respostas e treinam versões de até 60 segundos. |
 
