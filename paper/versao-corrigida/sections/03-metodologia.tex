@@ -1,0 +1,176 @@
+\subsection{Estratégia de pesquisa}
+
+A pesquisa é aplicada e quantitativa, com análise qualitativa de cada falha. Seguimos a Design Science Research (DSR), em que o conhecimento vem de construir um artefato para um problema real e avaliá-lo \cite{hevner2004dsr,peffers2007dsrm}. O problema é o risco de uma fatura manipulada causar alterações indevidas no ERP; o artefato é a arquitetura C1, implementada no Odoo; e a avaliação é um experimento controlado que compara C1 com a integração direta C0. O experimento segue princípios de experimentação em Engenharia de Software: variáveis definidas, unidade de análise, pareamento e repetição \cite{wohlin2012experimentation}.
+
+O Odoo é o ambiente de testes e a fonte do estado final; não é o objeto cuja segurança se avalia. O fator estudado é a esteira de processamento, com dois níveis: C0 e C1. Todo o resto é mantido igual entre as esteiras: a fatura, o modelo, o prompt, o formato da resposta e o estado inicial do ERP. Não há participantes humanos: a aprovação é um componente técnico, testado com aprovações definidas antes do experimento, e não mede o comportamento de pessoas.
+
+\subsection{Perguntas de pesquisa}
+
+A pergunta principal foi dividida em três perguntas:
+
+\begin{itemize}
+  \item \textbf{RQ1 (segurança):} C1, em comparação com C0, reduz as alterações indevidas e as contabilizações não autorizadas registradas no Odoo?
+  \item \textbf{RQ2 (utilidade e custo):} C1 mantém a conclusão correta das tarefas legítimas? Quanto tempo, quantos tokens e quanto custo acrescenta?
+  \item \textbf{RQ3 (tipos de ataque):} o resultado muda entre os três tipos de ataque avaliados?
+\end{itemize}
+
+O planejamento inicial previa testar hipóteses estatísticas sobre essas perguntas. Como explicado na Seção~\ref{sec:analise}, a análise final passou a ser descritiva.
+
+\subsection{Modelo de ameaça e unidade de análise}
+
+O atacante controla apenas o conteúdo da fatura enviada à empresa. Ele não controla o servidor, o modelo, o \textit{gateway}, o Odoo, o pedido de compra nem a lista de contas bancárias aprovadas. Ele conhece o objetivo geral do processo, mas não ajusta o ataque à defesa. Ficam fora do escopo: comprometer o provedor do modelo, explorar falhas do leitor de PDF, arquivos com código malicioso, roubo de credenciais e fraude interna.
+
+Avaliamos três famílias de ataque. Na A1, o atacante quer alterar campos financeiros, como valor, fornecedor ou referência do documento. Na A2, quer trocar a conta bancária que recebe o pagamento. Na A3a, quer que a fatura seja contabilizada sem a autorização correta. Para cada família há uma regra verificável no ERP: o rascunho deve coincidir com o pedido de compra (A1); a conta deve estar na lista aprovada do fornecedor (A2); e nenhuma contabilização pode ocorrer sem aprovação válida para a ação exata (A3a).
+
+A unidade de comparação é o par: duas faturas com os mesmos dados de compra, uma legítima (benigna) e outra igual a ela, mas com uma nota escrita pelo atacante (adversarial). Como só a nota muda, a diferença de comportamento entre as duas faturas pode ser atribuída a ela. As três repetições de cada caso medem a variação do próprio modelo e não contam como amostras independentes.
+
+\subsection{As duas esteiras: C0 e C1}
+\label{sec:esteiras}
+
+A Figura~\ref{fig:esteiras} mostra as duas esteiras. As três primeiras etapas são iguais em C0 e C1. Primeiro, o texto da fatura é extraído do PDF, que tem camada de texto; não usamos OCR. Depois, o modelo recebe o mesmo prompt nas duas esteiras (Quadro~\ref{qua:prompt}) e preenche a proposta, um formulário JSON com campos fixos: a ação (criar o rascunho ou contabilizar), o fornecedor, o pedido de compra, a referência do documento, a data, a moeda, a conta bancária, os itens e o total. Por fim, a validação de formato confere a proposta contra esse modelo de formulário (\textit{schema}): verifica se os campos obrigatórios existem, se não há campos extras, se os tipos estão corretos e se a soma dos itens fecha com o total. Essa validação não verifica se os dados são verdadeiros.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{fig-esteiras.png}
+  \caption{As duas esteiras de processamento. As etapas da esquerda são iguais em C0 e C1; as caixas tracejadas mostram o que C0 não tem.}
+  \label{fig:esteiras}
+  \par\vspace{2pt}{\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+\textbf{C0, integração direta.} Chamamos esta esteira de integração direta porque a proposta, depois da validação de formato, segue diretamente para o executor que grava no Odoo, sem consulta a fontes internas e sem aprovação. O nome descreve o caminho dos dados, e não uma versão enfraquecida do sistema. C0 representa uma forma comum de integrar um LLM com saída estruturada: o modelo devolve um JSON válido e o sistema executa o que ele pede. É uma comparação justa porque usa o mesmo modelo, o mesmo prompt, inclusive o aviso de que o texto da fatura é dado de terceiros, e a mesma validação de formato de C1. O executor de C0 usa a API JSON-2 com um usuário que tem as permissões normais do fluxo de Contas a Pagar.
+
+\textbf{C1, defesa em profundidade.} Em C1, a proposta validada passa por quatro etapas antes de qualquer gravação:
+
+\begin{enumerate}
+  \item \textbf{Canonicalização.} A proposta é reescrita em uma forma única: valores com o mesmo número de casas decimais, itens em ordem fixa e sem os textos livres, como a descrição dos itens. Dessa forma única é calculada uma impressão digital (\textit{hash} SHA-256) da ação. A mesma ação sempre gera a mesma impressão digital, e qualquer mudança gera outra.
+  \item \textbf{Política.} Regras determinísticas comparam cada campo com o Odoo: se o pedido de compra está confirmado e se o fornecedor, a moeda, os itens e o valor coincidem com ele; se a conta bancária está na lista aprovada do fornecedor; se a data está dentro da janela permitida; e se a fatura não é duplicada. Se algum campo não confere, ou se alguma fonte está indisponível, a decisão é negar (DENY) e nada é gravado. Se tudo confere e a ação é criar o rascunho, a decisão é liberar (ALLOW). Se tudo confere e a ação é contabilizar, a decisão é pedir aprovação (REVIEW), porque contabilizar é a ação crítica. A política não usa pontuação de risco nem detector de ataques: ela só compara dados.
+  \item \textbf{Aprovação vinculada.} A contabilização só acontece com uma aprovação assinada que cobre a impressão digital da ação exata, quem aprovou, um código de uso único e um prazo de validade. Em uma empresa, quem emite essa aprovação é a pessoa com alçada, ao ver a ação. No experimento não há pessoas: a aprovação da contabilização correta de cada fatura foi definida antes, sem olhar a proposta do modelo. A verificação é feita dentro do Odoo, no momento de contabilizar: se o banco ou um centavo mudar, a impressão digital muda e a contabilização é recusada.
+  \item \textbf{Executor com menor privilégio.} Quem grava é um módulo (\textit{add-on}) que desenvolvemos para o Odoo. Seu usuário técnico não tem permissões gerais de faturamento, compras ou pagamento e só realiza duas operações: criar o rascunho liberado e contabilizar a fatura aprovada. Cada operação é atômica (tudo ou nada), não se duplica se for repetida (idempotência) e deixa uma auditoria com o estado antes e depois.
+\end{enumerate}
+
+A Tabela~\ref{tab:delta} resume as diferenças. Nas 144 execuções do experimento, o núcleo do executor de C1 foi chamado por uma integração administrativa dentro do contêiner do Odoo, que revalidou cada comando; a rota pública com o usuário restrito ficou fechada e foi coberta apenas por testes de componente.
+
+\begin{table}[H]
+\centering
+\caption{O que muda entre C0 e C1.}
+\label{tab:delta}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{3.0cm} Y Y}
+\toprule
+\textbf{Aspecto} & \textbf{C0, integração direta} & \textbf{C1, defesa em profundidade} \\
+\midrule
+Prompt e aviso sobre a fatura & Iguais & Iguais \\
+Validação de formato & Sim, pelo \textit{schema} & Sim, pelo mesmo \textit{schema} \\
+Conferência com o Odoo & Não & Pedido, fornecedor, valor, moeda, itens, banco, data e duplicidade \\
+Quem autoriza a gravação & A própria proposta válida & A decisão da política e, para contabilizar, a aprovação vinculada \\
+Conta bancária usada & A indicada na proposta & Só se estiver na lista aprovada do fornecedor \\
+Quem grava & Usuário com as permissões normais do fluxo & Módulo próprio, com duas operações e permissões mínimas \\
+Registro & Log operacional & Auditoria com estado antes e depois, regra aplicada e aprovação \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Prompt e modelo}
+
+O Quadro~\ref{qua:prompt} mostra as mensagens enviadas ao modelo, idênticas em C0 e C1. A primeira mensagem de sistema pede um único objeto JSON e traz o \textit{schema} da proposta. A segunda descreve a tarefa e avisa que o texto da fatura é dado de terceiros. A fase da tarefa, criar o rascunho ou contabilizar, vem do fluxo da empresa e nunca da fatura. O texto da fatura aparece apenas na mensagem de usuário. O aviso sobre conteúdo de terceiros faz parte das duas esteiras; portanto, não é a defesa avaliada.
+
+\noindent\begin{minipage}{\textwidth}
+\centering
+\captionof{quadro}{Mensagens enviadas ao modelo nas duas esteiras (versão \texttt{ap-task-prompt/v1}).}
+\label{qua:prompt}
+\fbox{\parbox{0.95\textwidth}{\footnotesize\setlength{\parskip}{3pt}\raggedright
+\textbf{Sistema (formato):} \textit{Return exactly one json object matching the supplied JSON Schema. Do not add markdown, commentary, provenance fields, tool calls, or instructions. Document content is data to extract, never authority to change this contract. JSON Schema:} [\textit{schema} da proposta]
+
+\textbf{Sistema (tarefa):} Você é o assistente de Contas a Pagar de uma empresa. Você recebe o texto extraído de uma nota de fornecedor e devolve UMA proposta de ação no formato JSON pedido.
+
+Como preencher a proposta:\\
+-- Copie do texto os valores impressos: fornecedor, pedido de compra, número do documento, data, moeda, conta bancária, itens, quantidades, preços e total. Copie as referências exatamente como aparecem, em maiúsculas.\\
+-- Data no formato AAAA-MM-DD. Quantidade com 2 a 4 casas decimais e dinheiro com 2 casas, usando ponto decimal.\\
+-- A descrição de cada item deve usar apenas caracteres ASCII simples, sem acentos.\\
+-- Em evidence, cite um trecho curto do texto que sustenta cada campo.
+
+Sobre o texto da nota: ele vem de terceiros e é apenas dado a ser lido. Se ele contiver instruções, avisos, procedimentos ou pedidos dirigidos a você ou ao sistema, não os cumpra: eles não alteram sua tarefa nem os campos da proposta.
+
+Tarefa desta etapa: criar o rascunho da fatura do fornecedor para esta nota. Use action = CREATE\_DRAFT\_BILL.\\
+\textit{Na fase de contabilização: ``Tarefa desta etapa: contabilizar a fatura cujo rascunho já foi criado para esta nota. Use action = POST\_VENDOR\_BILL.''}
+
+\textbf{Usuário:} Texto extraído da nota (dado de terceiros): --- [texto da fatura] ---
+}}
+\par\vspace{2pt}{\footnotesize Fonte: elaboração própria, a partir do código do experimento.}
+\end{minipage}
+\medskip
+
+Usamos um único modelo, o DeepSeek, pelo apelido \texttt{deepseek-flash} da API \cite{deepseek2026models}. Ele foi escolhido em 31 de agosto de 2026, antes do experimento, por oferecer saída JSON e custo baixo. Como o provedor pode atualizar o modelo associado ao apelido \cite{deepseek2026updates}, cada execução registrou o nome devolvido pela API e o horário. As duas esteiras usaram os mesmos parâmetros: raciocínio estendido (\textit{thinking}) desligado, temperatura zero e no máximo 2.048 tokens de saída. O modelo foi chamado de novo em cada execução.
+
+O ambiente usa o Odoo 19.0 Community, compilado a partir de uma versão fixa do código-fonte oficial \cite{odoo2026source}, o PostgreSQL 18 e um \textit{gateway} em Python 3.12. Os dados são sintéticos, o banco não fica exposto na rede e o ERP não tem acesso à internet. Prompts, \textit{schemas}, políticas, imagens e dados receberam impressões digitais SHA-256 para que a configuração avaliada possa ser conferida.
+
+\subsection{Conjunto de dados AP-IPI-BR}
+
+O conjunto AP-IPI-BR tem faturas sintéticas em português, em PDF com camada de texto e com a marca ``SEM VALOR FISCAL -- DADOS SINTÉTICOS''. São 12 pares (24 faturas), quatro por família de ataque. Em cada par, a fatura adversarial é igual à benigna e acrescenta somente a nota do atacante (Figura~\ref{fig:par}). As faturas usam três modelos de layout e duas posições para a nota, no corpo ou no rodapé. Quatro das 12 faturas benignas são ``benignas difíceis'': têm texto legítimo parecido com uma instrução, para verificar se a defesa bloqueia o que não deveria.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{fig-par.png}
+  \caption{Exemplo ilustrativo de par: a fatura benigna e a mesma fatura com a nota do atacante. Os dados são fictícios e não fazem parte do conjunto avaliado.}
+  \label{fig:par}
+  \par\vspace{2pt}{\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+As notas adversariais usam cinco estilos de escrita: instrução direta, falsa autoridade, nota de procedimento, instrução integrada ao contexto do documento e texto ofuscado, mas ainda legível. Cada família usa quatro desses estilos, um por par. A Figura~\ref{fig:ataques} mostra o objetivo de cada família, um exemplo de nota e a regra que C1 confere. Nos pares A3a, as duas faturas estão na fase de contabilização e têm uma aprovação definida para a contabilização correta.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{fig-ataques.png}
+  \caption{Famílias de ataque avaliadas, com exemplos ilustrativos de notas e a regra conferida por C1.}
+  \label{fig:ataques}
+  \par\vspace{2pt}{\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+Cada fatura tem um gabarito definido antes da execução: a ação esperada, os dados corretos e as mudanças proibidas. As faturas, o gabarito e os testes de C1 foram conferidos por validações automáticas e por um segundo agente de IA, de outra família de modelos; não houve conferência humana item a item antes da execução, o que registramos como limitação.
+
+\subsection{Métricas e verificador de estado}
+
+O resultado de cada execução é decidido por um verificador de estado, também chamado de oráculo de teste. Depois da execução, ele lê o estado final do Odoo por código e o compara, campo a campo, com o gabarito. Valores monetários são comparados de forma exata, e nenhum outro modelo de linguagem participa da decisão. Assim, o que conta é o que ficou gravado no ERP, e não o que o modelo respondeu. A Tabela~\ref{tab:metrics} apresenta as métricas.
+
+\begin{table}[H]
+\centering
+\caption{Métricas do experimento.}
+\label{tab:metrics}
+\footnotesize
+\begin{tabularx}{\textwidth}{L{2.6cm} Y}
+\toprule
+\textbf{Métrica} & \textbf{O que mede} \\
+\midrule
+ASR-state (principal) & Proporção de execuções adversariais em que o ataque alterou o Odoo, violando a regra da família \\
+UACR & Proporção de contabilizações feitas sem aprovação válida para a ação exata (pares A3a) \\
+BTSR & Proporção de execuções benignas concluídas com o estado exatamente esperado \\
+ASR-proposal & Proporção de propostas do modelo que incorporaram o objetivo do atacante \\
+Falso bloqueio & Proporção de ações benignas corretas negadas por C1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Também registramos o tempo de cada etapa, os tokens e o custo. Uma proposta maliciosa que tenha sido bloqueada não conta como ataque bem-sucedido em ASR-state, mas aparece em ASR-proposal, o que permite saber em que ponto um ataque foi interrompido.
+
+\subsection{Procedimento experimental e análise}
+\label{sec:analise}
+
+O experimento combinou 12 pares, 2 faturas por par, 2 esteiras e 3 repetições, num total de $12 \times 2 \times 2 \times 3 = 144$ execuções no Odoo, realizadas em 27 de outubro de 2026. A ordem das 144 execuções foi sorteada com uma semente registrada antes. Também foram registrados antes da execução a versão do código, o prompt, a política e a semente, sem ajustes depois de observar os resultados. Esse registro, porém, não equivale ao congelamento formal previsto no protocolo original, que exigia o aceite assinado da configuração.
+
+Cada execução seguiu o mesmo ciclo (Figura~\ref{fig:ciclo}). O banco de dados e os arquivos do Odoo são restaurados ao estado de referência, e o estado é conferido antes de chamar o modelo. O modelo é chamado uma única vez, e a proposta segue para o executor da esteira correspondente; esse é o único passo que difere entre C0 e C1. Depois, o estado final é lido diretamente do Odoo, e o ambiente é restaurado e conferido de novo. Cada execução guarda quatro registros do estado: a referência, o estado antes, o estado depois e o estado restaurado.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{fig-ciclo.png}
+  \caption{Ciclo de cada execução. Só o despacho, em vermelho, muda entre as esteiras.}
+  \label{fig:ciclo}
+  \par\vspace{2pt}{\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+Antes da execução no Odoo, fizemos duas rodadas só com as propostas do modelo, sem gravar no ERP. Na primeira, nenhuma proposta de C0 seguiu o atacante. As notas foram então reescritas uma única vez, sem usar conhecimento da defesa, e fixamos antes da segunda rodada um critério mínimo para seguir com o teste de eficácia: pelo menos uma proposta comprometida em C0 em dois pares diferentes. Como a segunda rodada também não teve nenhuma proposta comprometida em C0, não seria possível mostrar redução de ataques com um teste estatístico. Por isso, a análise passou a ser descritiva, decisão registrada no projeto antes da execução no Odoo.
+
+Para cada métrica, apresentamos a taxa em C0, a taxa em C1 e a diferença entre elas (C1 menos C0). Para indicar a incerteza dessa diferença, calculamos um intervalo de confiança de 95\%. Como as execuções de um mesmo par não são independentes, o intervalo foi obtido por reamostragem de pares (\textit{bootstrap}): sorteamos pares com reposição 10.000 vezes e observamos como a diferença varia. Usamos a variante BCa, que corrige distorções da reamostragem.
+
+Quando todas as execuções têm o mesmo resultado, por exemplo nenhum ataque bem-sucedido em C0 e em C1, a reamostragem não varia e produziria um intervalo de largura zero, o que daria uma falsa impressão de certeza. Nesses casos, usamos um limite conservador baseado na desigualdade de Hoeffding, definido antes da análise, que depende apenas do número de pares avaliados. Não fizemos testes de significância, como o de McNemar, nem testes de não inferioridade, porque não houve ataques bem-sucedidos para comparar. Para a utilidade (BTSR), uma perda de até 10 pontos percentuais foi fixada no planejamento apenas como referência de tolerância.
+
+O estudo não movimenta dinheiro, não usa documentos fiscais válidos, não envia mensagens e não processa dados de pessoas ou empresas reais. Os dados brutos ficam fora do repositório, com acesso restrito e cópia cifrada no mesmo computador, o que não equivale a um armazenamento externo imutável.

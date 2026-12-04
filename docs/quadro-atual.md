@@ -1,10 +1,10 @@
 # TCC — quadro atual
 
-**Atualizado em 30/11/2026.** O [backlog anterior](task-backlog.md) fica como referência técnica, com seus IDs e registros preservados ([decisão de transição](decision-log.md#dec-105)).
+**Atualizado em 04/12/2026.** O [backlog anterior](task-backlog.md) fica como referência técnica, com seus IDs e registros preservados ([decisão de transição](decision-log.md#dec-105)).
 
 ## Onde estamos
 
-**O artigo já foi submetido. A próxima etapa é apresentar o trabalho à banca.**
+**A banca aconteceu em 01/12/2026: aprovado com ressalvas. A próxima etapa é entregar a versão corrigida.** As recomendações e o plano estão na [revisão da banca](reviews/2026-12-01-banca.md) e na [DEC-108](decision-log.md#dec-108).
 
 | Etapa encerrada | Estado |
 |---|---|
@@ -15,7 +15,7 @@
 
 A submissão foi confirmada por Gustavo e reconhecida pelo orientador ([registro](decision-log.md#dec-104)). O arquivo submetido fica preservado.
 
-## Banca confirmada
+## Banca realizada
 
 **01/12/2026, das 18h às 19h — Prédio 31, Sala 202.**
 
@@ -48,13 +48,13 @@ A pergunta do orientador merece destaque: **a arquitetura conteve os ataques ou 
 | Tarefa | Quem faz | Estado | Pronto quando |
 |---|---|---|---|
 | **Ensaiar juntos** (DEF-04) | Felipe coordena e todos participam | Materiais disponíveis. Ensaios a marcar. | Dois simulados realizados até **30/11/2026**, com apresentação de 15 minutos e ajustes anotados. |
-| **Apresentar à banca** | Todos | Agendada para **01/12/2026, 18h–19h** | Apresentação realizada no Prédio 31, Sala 202, e recomendações dos avaliadores anotadas. |
+| **Apresentar à banca** | Todos | Concluído em **01/12/2026**: aprovado com ressalvas | Apresentação realizada no Prédio 31, Sala 202, e recomendações dos avaliadores anotadas. |
 
 ## Depois da banca — finalizar a entrega institucional
 
 | Tarefa | Quem faz | Estado | Prazo e conclusão |
 |---|---|---|---|
-| **Corrigir o artigo** (DEF-05) | Felipe; Gustavo e Thomaz revisam | Aguardando a banca | Até **03/12**: incorporar as recomendações da banca e os [ajustes já identificados](reviews/2026-11-15-revisao-geral.md#pontos-do-artigo-para-a-versão-corrigida); validar e conferir o novo PDF. |
+| **Corrigir o artigo** (DEF-05) | Os três reescrevem suas seções; Gustavo coordena | Em andamento: rascunho reestruturado em `paper/versao-corrigida/` para o grupo reescrever com linguagem própria ([DEC-108](decision-log.md#dec-108)) | Prazo a confirmar com o orientador (previsto para 03/12): incorporar as recomendações da banca e os [ajustes já identificados](reviews/2026-11-15-revisao-geral.md#pontos-do-artigo-para-a-versão-corrigida); validar e conferir o novo PDF. |
 | **Entregar a versão corrigida e o termo Adelpha** (DEF-06) | Gustavo; Felipe confere | Aguardando a versão corrigida | Até **04/12**: enviar a versão e o termo conforme os [requisitos institucionais](institutional-requirements.md#7-calendário-oficial-e-gates-internos), preservando a confirmação. |
 | **Acompanhar a anuência final** (parte de DEF-06) | Gustavo e orientador | Aguardando a versão corrigida | Até **07/12**: aprovação final confirmada e preservada. |
 

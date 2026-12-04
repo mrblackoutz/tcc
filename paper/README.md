@@ -12,6 +12,10 @@ Foram corrigidos prompt/envelope comuns, origem das propostas, embaralhamento gl
 
 O PDF é a versão final do artigo. A versão submetida inclui também a declaração de uso de IA assinada e fica fora do Git. Após qualquer edição de fonte, sua compilação, relatório e inspeção visual precisam ser renovados na mesma árvore; um `PASS` histórico não vale para a nova fonte.
 
+## Versão corrigida (em andamento)
+
+Depois da banca de 01/12/2026 (aprovado com ressalvas), o rascunho da versão corrigida fica em [`versao-corrigida/`](versao-corrigida/), separado da fonte submetida ([DEC-108](../docs/decision-log.md#dec-108)). Ele foi reestruturado com auxílio de IA para o grupo reescrever com linguagem própria; a [revisão da banca](../docs/reviews/2026-12-01-banca.md) mostra onde cada recomendação foi tratada. Para compilar: `bash paper/versao-corrigida/build.sh` (WSL/Linux) ou `paper\versao-corrigida\build.ps1` (Windows). O PDF sai em `versao-corrigida/rascunho.pdf`.
+
 ## Arquivos
 
 - `main.tex`: layout, metadados, autoria e composição do artigo;

@@ -1823,3 +1823,41 @@ Substitui ou é substituída por:
 - **Evidência:** comparação do texto dos 19 slides antes e depois, só com as mudanças pedidas, e renderização conferida. Os parágrafos editados nos slides 15 e 16 ficaram com uma única definição de parágrafo, como pede o formato do PowerPoint.
 - **Responsável:** Felipe pediu; Gustavo transmitiu; assistente de código aplicou. Felipe confere no ensaio.
 - **Artefatos afetados:** `apresentacoes/TCC-apresentacao-banca.pptx` (slides 12, 13, 15, 16 e 17 e notas), quadro atual e registro de uso de IA.
+
+<a id="dec-108"></a>
+
+## DEC-108 — Versão corrigida após a banca: rascunho reestruturado para o grupo reescrever
+
+- **Data:** 04/12/2026.
+- **Status:** aceita, a pedido de Gustavo. A redação final é do grupo.
+- **Contexto:** em 01/12/2026, o trabalho foi aprovado com ressalvas. O orientador e os dois avaliadores pediram:
+  - descrever melhor as esteiras e justificar o nome de C0;
+  - esclarecer o papel do LLM e não chamar de agente uma integração de chamada única;
+  - apresentar o Odoo, a defesa em profundidade e o prompt;
+  - incluir figuras como as da apresentação;
+  - simplificar a explicação estatística;
+  - propor um experimento que meça a eficácia de C1.
+
+  Pediram também texto com a voz do grupo, porque o uso de IA ficou evidente. As recomendações estão na [revisão da banca](reviews/2026-12-01-banca.md), sem os nomes dos avaliadores.
+- **Alternativas:**
+  - o grupo reescrever do zero, sem apoio (rejeitada pelo prazo);
+  - a IA reescrever e o texto ser entregue assim (rejeitada, porque repetiria o problema apontado);
+  - a IA preparar um rascunho reestruturado, com figuras, que o grupo reescreve com linguagem própria (adotada).
+- **Decisão:** o rascunho fica em `paper/versao-corrigida/`, separado de `paper/sections/` e do PDF assinado, que permanecem como foram submetidos. Ele traz:
+  - Resumo e Introdução novos;
+  - as esteiras descritas passo a passo, com C0 justificada como integração direta;
+  - o prompt real do código no Quadro 1;
+  - quatro figuras geradas de `paper/versao-corrigida/figuras/figuras-artigo.html`;
+  - a Seção 3.8 em linguagem simples;
+  - a discussão das perguntas do avaliador A;
+  - a proposta de experimento complementar (Seção 4.5).
+
+  A caixa de rascunho na capa diz que a versão não deve ser submetida. A expressão "C0 não é um espantalho" foi retirada do slide 8 e das notas.
+- **Consequências:**
+  - nenhum dado, métrica, hipótese, defesa ou resultado muda;
+  - o experimento complementar só é proposto, sem execução, coleta ou gasto, e qualquer execução futura exige protocolo próprio;
+  - a declaração de uso de IA da versão corrigida precisa dizer que o rascunho foi feito com auxílio de IA e reescrito pelo grupo;
+  - quando o grupo concluir, a versão final substitui `paper/sections/` como nova versão, e o original assinado fica no histórico.
+- **Evidência:** compilação do rascunho com 18 páginas, sem erros, caixas excedentes ou citações indefinidas. O Resumo tem 238 palavras e o Abstract, 226. O validador de documentação passou sobre o PDF. Os números foram conferidos com o artigo submetido e com o código (prompt, política, aprovação e executor).
+- **Responsável:** Gustavo pediu e coordena a reescrita; assistente de código preparou o rascunho e as figuras; Felipe e Thomaz reescrevem as suas seções. Sem aceite humano registrado.
+- **Artefatos afetados:** `paper/versao-corrigida/` (fonte, figuras, scripts de compilação e PDF de rascunho), revisão da banca, slide 8 da apresentação, quadro atual, README do artigo e registro de uso de IA.
