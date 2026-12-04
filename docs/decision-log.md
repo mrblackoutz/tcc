@@ -1764,3 +1764,41 @@ Substitui ou é substituída por:
 - **Evidência:** pedido de Gustavo nesta conversa e [confirmação da submissão (DEC-104)](#dec-104); quadro conferido contra os IDs e prazos existentes.
 - **Responsável:** Gustavo coordena; Felipe prepara slides, Thomaz prepara arguição e Gustavo prepara demonstração/agenda; revisão do quadro por agente distinto.
 - **Artefatos afetados:** quadro atual, aviso no backlog, links nos READMEs e registro de IA; navegação do quadro validada com o validador existente. Sem alteração do artigo, código experimental ou resultados.
+
+<a id="dec-106"></a>
+
+## DEC-106 — Vocabulário e diagramas da metodologia na apresentação da banca
+
+- **Data:** 01/12/2026.
+- **Status:** aceita para a apresentação, a pedido de Gustavo. O artigo assinado não muda.
+- **Contexto:** no ensaio dos slides 7 a 11, Gustavo apontou cinco problemas:
+  - termos que mudavam de nome entre slides (fatura, documento, proposta);
+  - as três repetições citadas duas vezes;
+  - o fluxo de C1 sem a validação sintática;
+  - a palavra "oráculo";
+  - uma frase sobre a revisão do gabarito que podia ser lida como ausência de revisão do trabalho.
+
+  A conferência no código acrescentou quatro fatos:
+  - C1 revalida a proposta pelo mesmo schema antes de canonicalizar (`trusted_resolution.py`, `canonicalize_proposal`);
+  - a política não usa pontuação de risco nem detector: nega quando um campo diverge do estado confiável ou uma fonte está indisponível, libera o rascunho consistente e pede aprovação sempre que a ação é contabilizar (`policy_engine.py`). O detector auxiliar C13 é opcional e não foi implementado;
+  - a aprovação é emitida pela configuração do laboratório para a ação legítima, sem ver a proposta do modelo (`approval.py`), e é conferida pelo add-on no Odoo, que consome o nonce na mesma transação da contabilização (`approval_kernel.py`);
+  - as 576 são capturas de estado, quatro por execução (referência, antes, depois e restaurado), e não chamadas ao modelo, que foram 144 (`run_record_v3.py`, `scripts/pilot_state_harness.py`).
+- **Alternativas:** manter os slides; corrigir também o artigo agora; ou redesenhar só a apresentação, com vocabulário fixo, e deixar o artigo para a versão corrigida. Adota-se a última.
+- **Decisão:** nos slides 7 a 11, os termos ficam fixos:
+  - **fatura** é o PDF;
+  - **proposta** é o JSON do modelo;
+  - **ação** é o que se grava no Odoo;
+  - **execução** é cada ciclo.
+
+  Os slides passam a usar diagramas:
+  - **slide 7:** método DSR, par benigno e adversarial e a conta 12 × 2 × 3 = 144, com as repetições citadas uma vez;
+  - **slide 8:** C1 como C0 mais camadas que conferem, autorizam e limitam, com a validação sintática comum às duas condições;
+  - **slide 9:** zoom nessas camadas;
+  - **slide 10:** grade de três famílias com quatro pares e o "verificador de estado", com a ponte "no artigo, oráculo", também usada no slide 6;
+  - **slide 11:** 144 chamadas e 576 capturas.
+
+  Retira-se do slide 9 a frase sobre o detector, substituída pela ausência explícita de detector. Leva-se a revisão do gabarito para as notas do slide 10; a limitação continua no slide 16. As imagens são geradas de `apresentacoes/fontes/diagramas-metodologia.html`.
+- **Consequências:** nenhum dado, métrica, hipótese, defesa ou resultado muda. A apresentação usa um termo diferente do artigo, com a ponte declarada. Os pontos 11 e 12 da [revisão geral](reviews/2026-11-15-revisao-geral.md#pontos-do-artigo-para-a-versão-corrigida) vão para a versão corrigida (DEF-05). Os valores do exemplo no slide 9 são ilustrativos e estão marcados como tal.
+- **Evidência:** código citado acima; renderização dos 19 slides conferida; textos dos slides 1 a 5 e 12 a 19 sem alteração.
+- **Responsável:** Gustavo pediu e confere as falas; assistente de código redesenhou; Felipe e Thomaz conferem no ensaio. Sem aceite humano registrado.
+- **Artefatos afetados:** `apresentacoes/TCC-apresentacao-banca.pptx` (slides 6 a 11 e notas), fontes dos diagramas, revisão geral, quadro atual e registro de uso de IA.

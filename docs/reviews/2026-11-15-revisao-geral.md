@@ -41,6 +41,8 @@ Nenhum deles muda resultado ou conclusão. O primeiro é o que a banca mais prov
 | 8 | Seção 1 | "mesmos documentos, modelos e estados iniciais"; ASR-state e UACR aparecem antes de serem definidas. | "modelo", no singular; escrever as medidas por extenso na Introdução. |
 | 9 | Seção 4.1 | "O registro candidato `run-record/v2`…" | O piloto usou a versão 4 do registro. Atualizar ou encurtar o histórico de engenharia. |
 | 10 | Seções 4.3 e 4.4 | As rodadas de propostas citam custo estimado (US$ 0,07 cada) e a execução no Odoo cita custo cobrado (US$ 0,03). | Dizer que as bases são diferentes. O extrato do provedor mostra US$ 0,13 em 26/10 para as duas rodadas e 12 chamadas de teste, coerente com a estimativa; a tarifa de 27/10 foi menor. |
+| 11 | Figura 1 (Seção 3.4) | C0 mostra "validação sintática"; C1 mostra "schema e canonicalização". | C1 também roda a mesma validação sintática antes de canonicalizar. Usar os mesmos nomes nas etapas comuns e desenhar C1 como C0 mais camadas, como na Tabela 4 e no slide 8 da banca ([DEC-106](../decision-log.md#dec-106)). |
+| 12 | Seções 2.3 e 2.5 | A Seção 2.3 diz que "um detector de prompt injection pode elevar risco", e a 2.5 usa "oráculo de estado" sem explicar o termo. | Dizer que nenhum detector foi implementado e que a política não pontua risco: ela compara os campos com o estado confiável. Na primeira ocorrência, explicar oráculo como verificador automático do estado final no ERP. |
 
 ## Hashes das fontes
 
