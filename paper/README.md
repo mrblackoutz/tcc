@@ -10,11 +10,11 @@ No ERP, ASR-state foi 0/36 e UACR 0/12 em cada condição; BTSR foi 36/36 em C0 
 
 Foram corrigidos prompt/envelope comuns, origem das propostas, embaralhamento global, parada conservadora da captura, exceção do provedor e análise sem McNemar. A custódia é uma cópia local DPAPI com restauração verificada, sem imutabilidade ou proteção externa. Os 90 pares adicionais, Qwen3, ablação e ataques adaptados à defesa permanecem como trabalhos futuros. Não há campos de resultado por preencher.
 
-O PDF é a versão final do artigo. A versão submetida inclui também a declaração de uso de IA assinada e fica fora do Git. Após qualquer edição de fonte, sua compilação, relatório e inspeção visual precisam ser renovados na mesma árvore; um `PASS` histórico não vale para a nova fonte.
+Até 04/12/2026, o PDF era a versão final submetida (hoje no commit `b30dc3f`). A versão submetida inclui também a declaração de uso de IA assinada e fica fora do Git. Após qualquer edição de fonte, sua compilação, relatório e inspeção visual precisam ser renovados na mesma árvore; um `PASS` histórico não vale para a nova fonte.
 
 ## Versão corrigida (em andamento)
 
-Depois da banca de 01/12/2026 (aprovado com ressalvas), o rascunho da versão corrigida fica em [`versao-corrigida/`](versao-corrigida/), separado da fonte submetida ([DEC-108](../docs/decision-log.md#dec-108)). Ele foi reestruturado com auxílio de IA para o grupo reescrever com linguagem própria; a [revisão da banca](../docs/reviews/2026-12-01-banca.md) mostra onde cada recomendação foi tratada. Para compilar: `bash paper/versao-corrigida/build.sh` (WSL/Linux) ou `paper\versao-corrigida\build.ps1` (Windows). O PDF sai em `versao-corrigida/rascunho.pdf`.
+Desde **04/12/2026**, `main.tex`, `sections/` e `relatorio_tcc_ii.pdf` contêm o **rascunho da versão corrigida**, preparado depois da banca de 01/12/2026 (aprovado com ressalvas). Ele foi reestruturado com auxílio de IA para o grupo reescrever com linguagem própria; a capa traz a caixa de rascunho até a versão final ([DEC-108](../docs/decision-log.md#dec-108), [DEC-109](../docs/decision-log.md#dec-109)). As figuras novas ficam em [`figuras/`](figuras/), geradas de `figuras/figuras-artigo.html` por `figuras/render_figuras.cjs`. A [revisão da banca](../docs/reviews/2026-12-01-banca.md) mostra onde cada recomendação foi tratada. A fonte e o PDF **submetidos** em 09/11/2026 continuam no histórico do Git, no commit `b30dc3f`; o PDF assinado fica fora do Git. O `validation-report.json` e o `SUBMISSION_CHECKLIST.md` ainda descrevem a versão submetida.
 
 ## Arquivos
 

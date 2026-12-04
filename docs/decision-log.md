@@ -1861,3 +1861,25 @@ Substitui ou é substituída por:
 - **Evidência:** compilação do rascunho com 18 páginas, sem erros, caixas excedentes ou citações indefinidas. O Resumo tem 238 palavras e o Abstract, 226. O validador de documentação passou sobre o PDF. Os números foram conferidos com o artigo submetido e com o código (prompt, política, aprovação e executor).
 - **Responsável:** Gustavo pediu e coordena a reescrita; assistente de código preparou o rascunho e as figuras; Felipe e Thomaz reescrevem as suas seções. Sem aceite humano registrado.
 - **Artefatos afetados:** `paper/versao-corrigida/` (fonte, figuras, scripts de compilação e PDF de rascunho), revisão da banca, slide 8 da apresentação, quadro atual, README do artigo e registro de uso de IA.
+
+<a id="dec-109"></a>
+
+## DEC-109 — O rascunho da versão corrigida passa a ser a fonte corrente do artigo
+
+- **Data:** 04/12/2026.
+- **Status:** aceita, a pedido de Gustavo. Substitui a localização definida na [DEC-108](#dec-108), sem mudar o restante dela.
+- **Contexto:** a DEC-108 colocou o rascunho em `paper/versao-corrigida/`, separado da fonte submetida. Gustavo explicou que queria o texto novo direto na fonte do artigo, para editar o LaTeX com o PDF ao lado.
+- **Alternativas:**
+  - manter a pasta separada (rejeitada pelo fluxo de trabalho do grupo);
+  - mover o rascunho para a fonte corrente e preservar a versão submetida pelo histórico do Git (adotada).
+- **Decisão:**
+  - a versão submetida fica recuperável no commit publicado `b30dc3f` (`origin/main`), em que `paper/sections/` e `paper/relatorio_tcc_ii.pdf` ainda eram a versão submetida;
+  - o rascunho passa para `paper/main.tex`, `paper/sections/` e `paper/figuras/`, e `paper/relatorio_tcc_ii.pdf` passa a ser a compilação do rascunho, com a caixa de rascunho na capa;
+  - `paper/versao-corrigida/` e seus scripts de compilação saem da árvore; a compilação volta a ser a do artigo (`paper/build.ps1` ou pdfLaTeX, BibTeX e mais duas passagens de pdfLaTeX).
+- **Consequências:**
+  - o PDF assinado continua fora do Git, e a versão submetida fica recuperável pelo histórico;
+  - `validation-report.json` e `SUBMISSION_CHECKLIST.md` continuam descrevendo a versão submetida até a nova validação;
+  - nenhum dado, métrica ou resultado muda.
+- **Evidência:** compilação da fonte corrente com 18 páginas, sem erros, caixas excedentes ou citações indefinidas, e validador de documentação aprovado sobre o PDF.
+- **Responsável:** Gustavo pediu; assistente de código moveu, compilou e validou. Sem aceite humano registrado.
+- **Artefatos afetados:** `paper/main.tex`, `paper/sections/`, `paper/figuras/`, `paper/relatorio_tcc_ii.pdf`, README do artigo, revisão da banca, quadro atual e registro de uso de IA.

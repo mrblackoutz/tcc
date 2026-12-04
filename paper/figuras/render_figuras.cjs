@@ -1,5 +1,5 @@
 // Gera um PNG por <section class="fig"> de figuras-artigo.html, na mesma pasta.
-// Uso: node paper/versao-corrigida/figuras/render_figuras.cjs [pasta-de-saída]
+// Uso: node paper/figuras/render_figuras.cjs [pasta-de-saída]
 // Requer Playwright com Chromium. Escala 3x para impressão (cerca de 500 dpi a 16,5 cm).
 const { chromium } = require('playwright');
 const { mkdirSync } = require('node:fs');

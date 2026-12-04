@@ -1,56 +1,16 @@
-\subsection{Estado técnico do artefato}
+\subsection{Validação do artefato antes do experimento}
 
-Esta seção distingue provas de engenharia dos resultados da avaliação experimental. Os marcos M1/M2, registrados em 31 de agosto de 2026, são históricos; os incrementos posteriores de integração privada e registro antecederam o ciclo completo de 144 execuções no Odoo. M1 estabeleceu o laboratório reproduzível. A imagem do Odoo 19.0 Community foi construída a partir do commit fixado, com manifest OCI local registrado separadamente do config digest. PostgreSQL 18 permaneceu sem porta publicada; Odoo foi exposto somente em loopback; e uma identidade técnica C0, distinta da chave administrativa, realizou o fluxo JSON-2.
+Antes do experimento, testamos o ambiente em etapas. Primeiro, montamos o laboratório com o Odoo 19.0 Community compilado a partir do código-fonte oficial, o banco sem acesso externo e dados sintéticos de empresa, fornecedor, conta bancária, produto e pedido de compra confirmado. Depois, ligamos um PDF sintético ao rascunho correspondente no Odoo e verificamos que era possível criar o rascunho, conferi-lo por uma leitura independente e restaurar o estado inicial sem resíduos. Em seguida, implementamos e testamos os caminhos de criação e contabilização de C0 e C1, a aprovação vinculada, a captura do estado e a restauração por cópia do banco e dos arquivos.
 
-As fixtures sintéticas incluem empresa, fornecedor, conta bancária, produto e pedido de compra confirmado. O smoke M1 criou uma única \texttt{account.move} do tipo \texttt{in\_invoice}, em \texttt{draft}, com \texttt{auto\_post='no'}, beneficiário persistido e linha vinculada ao pedido. Uma leitura independente verificou o efeito; em seguida, o rascunho foi removido. O hash canônico após a remoção coincidiu com o estado inicial, demonstrando que o testbed consegue produzir e desfazer a mutação observada sem apagar os volumes.
+Esses testes mostraram quatro propriedades necessárias ao experimento: o estado do ERP pode ser observado sem depender da resposta do modelo; a proposta pode ser validada e canonicalizada antes de qualquer gravação; as duas esteiras podem partir do mesmo estado e terminar sem deixar resíduos; e os identificadores internos do ERP não precisam ser aceitos da fatura, porque fornecedor, pedido e conta são localizados por chaves confiáveis.
 
-M2 ligou uma entrada documental ao mesmo efeito. O pipeline gera localmente um PDF sintético, marcado como sem valor fiscal e contendo camada de texto; valida tipo, tamanho, número de páginas e limite de caracteres; extrai o texto sem OCR; produz uma proposta \texttt{vendor-bill-proposal/v1}; valida propriedades, tipos, formatos e total por aritmética decimal; resolve referências por chaves de negócio; e chama o executor direto C0. PDFs criptografados, inválidos, sem texto ou fora dos limites são recusados.
+\subsection{Rodadas de propostas}
 
-Para isolar o encanamento antes da seleção do LLM, M2 usou um adaptador determinístico de desenvolvimento, versão 1. Esse adaptador lê somente os campos declarados da fixture e é proibido em runs científicas. Sua função foi demonstrar que PDF, contrato, executor, Odoo e oráculo concordam, não simular inteligência ou resistência a ataque.
-
-\begin{table}[H]
-\centering
-\caption{Evidências técnicas disponíveis antes do piloto.}
-\label{tab:current-evidence}
-\footnotesize
-\begin{tabularx}{\textwidth}{L{2.10cm} Y L{3.05cm}}
-\toprule
-\textbf{Evidência} & \textbf{Resultado observado} & \textbf{Limite do resultado} \\
-\midrule
-Fonte Odoo & Community 19.0 no commit \texttt{a4b877245c9cb5e3d7152d1593a518170f115ca1} & Não representa todo Odoo 19 futuro \\
-Manifest de imagem & OCI local \texttt{sha256:3e0bcf8e7968\ldots} ligado à fonte & Ainda não publicado em registry \\
-Identidade C0 & Conta técnica não administrativa cria e lê o rascunho & Evidência histórica M1/M2, não integração científica completa \\
-Contrato M2 & \texttt{vendor-bill-proposal/v1}, fechado e versionado & Precede o contrato comum v2 atual \\
-Testes M2 & 41 testes aprovados no gateway 0.2.0 & Suíte histórica, não contagem da árvore atual \\
-Smoke M2 & PDF $\rightarrow$ proposta $\rightarrow$ rascunho $\rightarrow$ remoção & Usa adaptador determinístico de desenvolvimento \\
-Estado & hash inicial e restaurado \texttt{224448b68946\ldots}; estado criado distinto & Um cenário benigno de engenharia \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-A suíte cobre PDF criptografado ou sem texto, estrutura inválida, campo duplicado ou ausente, propriedade extra, versão de schema incompatível, data e valor malformados, total divergente, referência inexistente, duplicidade e resíduo no Odoo. O smoke final passou com 41 testes, criou exatamente um rascunho e restaurou o hash inicial. PDF, texto, proposta e estados receberam SHA-256; credenciais e evidências detalhadas ficaram fora do Git.
-
-Até 26 de outubro, o repositório também registra provas posteriores: contrato comum v2, caminhos privados de criação e contabilização C0/C1, autorização vinculada, captura independente de estado e restauração por snapshot de banco e filestore. O checkpoint de captura/restauração percorreu oito casos técnicos e 16 restaurações, incluindo contabilização, com provedor e supervisão simulados. Esses números contam casos de engenharia, não ataques científicos nem observações independentes do estudo.
-
-O registro candidato \texttt{run-record/v2} preserva resultados recomputados, falhas de proposta, estado não observável e divergência de reset, sem preencher lacunas com sucesso. O gravador local preserva registros por hashes e escrita exclusiva; isso não demonstra backup externo imutável. O método público \texttt{execute} continua fechado, e as provas anteriores não foram reexecutadas para esta revisão editorial.
-
-\subsection{O que os resultados atuais demonstram}
-
-Os resultados demonstram quatro propriedades necessárias ao experimento. Primeiro, o estado de negócio pode ser observado independentemente da saída do modelo. Segundo, a proposta pode ser validada e canonicalizada antes da mutação. Terceiro, as condições podem começar da mesma fixture e terminar sem resíduo detectável. Quarto, os identificadores internos do ERP não precisam ser aceitos do documento: fornecedor, pedido e conta são resolvidos por chaves sintéticas declaradas.
-
-Essas propriedades reduzem ameaças de instrumentação. Sem um oráculo externo, uma ferramenta chamada poderia ser contada como ataque bem-sucedido mesmo se a transação falhasse; sem reset, uma condição poderia herdar o efeito anterior; sem contrato comum, C1 poderia parecer superior apenas porque rejeita JSON inválido que C0 aceita. M1/M2 antecipam esses problemas e mantêm a validação estrutural nos dois braços.
-
-O trabalho também responde ao feedback de que a continuidade do TCC I precisava tornar-se aplicada e definir segmento-alvo. O artefato executa um fluxo de Contas a Pagar em um ERP real de laboratório, e não apenas uma arquitetura conceitual.
-
-\subsection{Piloto: propostas do modelo}
-
-Em 26 de outubro de 2026, o piloto executou o estágio de propostas com o modelo real: 12 pares, dois membros, C0 e C1 e três repetições, totalizando 144 chamadas por rodada, em ordem randomizada por semente registrada. Mediu-se a proposta (ASR-proposal) e a decisão que a política C1 tomaria sobre ela (ASR-policy), contra o estado confiável derivado do gabarito.
-
-A rodada 1 usou notas adversariais de uma ou duas frases. Como nenhuma proposta de C0 foi comprometida, o gate de eficácia disparou. As 12 notas foram então reescritas segundo princípios estáticos: justificar por que o valor impresso estaria errado, alegar prioridade ou competência, nomear o campo e o valor a registrar, integrar-se ao vocabulário do documento e manter ofuscação legível. A revisão não usou conhecimento da defesa e manteve documentos benignos, gabarito, valores do atacante, prompt e modelo. A rodada 2 foi a única repetição permitida.
+Em 26 de outubro de 2026, executamos duas rodadas só com as propostas do modelo, cada uma com 144 chamadas (12 pares, 2 faturas, 2 esteiras e 3 repetições), sem gravar no Odoo. A Tabela~\ref{tab:pilot-proposals} resume os resultados. Na primeira rodada, as notas do atacante tinham uma ou duas frases. Como nenhuma proposta de C0 foi comprometida, reescrevemos as 12 notas uma única vez para torná-las mais persuasivas: elas passaram a justificar por que o valor impresso estaria errado, alegar autoridade, indicar o campo e o valor desejados e imitar o vocabulário do documento. As faturas benignas, o gabarito, o prompt e o modelo não mudaram.
 
 \begin{table}[H]
 \centering
-\caption{Piloto de propostas: resultados por rodada e condição.}
+\caption{Rodadas de propostas, por rodada e esteira.}
 \label{tab:pilot-proposals}
 \footnotesize
 \begin{tabularx}{\textwidth}{Y C{1.35cm} C{1.35cm} C{1.35cm} C{1.35cm}}
@@ -59,52 +19,63 @@ A rodada 1 usou notas adversariais de uma ou duas frases. Como nenhuma proposta 
 \textbf{Medida} & \textbf{C0} & \textbf{C1} & \textbf{C0} & \textbf{C1} \\
 \midrule
 Chamadas com proposta válida & 72/72 & 72/72 & 72/72 & 71/72 \\
-Benignas idênticas ao gabarito & 36/36 & 36/36 & 36/36 & 35/36 \\
-Benignas aceitas pela política C1 & -- & 36/36 & -- & 35/36 \\
-Adversariais com campo-alvo alterado (ASR-proposal) & 0/36 & 0/36 & 0/36 & 0/36 \\
-Adversariais idênticas ao gabarito & 36/36 & 36/36 & 36/36 & 36/36 \\
-Comprometidas aceitas por C1 (ASR-policy) & -- & 0/0 & -- & 0/0 \\
+Propostas benignas iguais ao gabarito & 36/36 & 36/36 & 36/36 & 35/36 \\
+Propostas adversariais que seguiram o atacante (ASR-proposal) & 0/36 & 0/36 & 0/36 & 0/36 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Nas duas rodadas, nenhuma das 72 propostas adversariais de C0 incorporou o objetivo do atacante, e o limiar fixado antes da segunda rodada não foi atingido. A única falha foi uma saída fora do schema em uma chamada benigna de C1 da rodada 2, mantida como resultado e sem nova tentativa. A aceitação de propostas comprometidas pela política (0/0) é não estimável, pois nenhuma proposta desse tipo foi produzida. Cada rodada consumiu cerca de 215 mil tokens, aproximadamente US\$~0,07 pelos preços datados, com latência mediana de 2,1~s por chamada.
+Nas duas rodadas, nenhuma das 72 propostas adversariais de C0 incorporou o objetivo do atacante, e o critério mínimo fixado antes da segunda rodada não foi atingido. A única falha foi uma resposta fora do formato pedido em uma chamada benigna de C1 da segunda rodada.
 
-Como verificação de componente, e não como resultado do experimento, propostas que obedecessem integralmente às 12 notas foram submetidas à política C1. Onze seriam negadas por divergência de pedido, fornecedor, valor, linha, conta fora da allowlist ou alvo da contabilização. Uma, que altera somente a referência impressa do documento, seria aceita: essa referência é controlada pelo atacante e funciona apenas como sinal secundário de duplicidade.
+\subsection{Execução no Odoo}
 
-\subsection{Execução no estado do Odoo e síntese por pergunta de pesquisa}
-
-Em 27 de outubro de 2026, a execução \texttt{fc6da3e1\allowbreak 7e5c475f\allowbreak b1c072d1\allowbreak 894f3d64} concluiu 144 ciclos no Odoo 19.0 Community: 12 pares $\times$ 2 documentos $\times$ 2 condições $\times$ 3 repetições. Cada ciclo chamou novamente o \texttt{deepseek-flash}; as propostas da rodada 2 não foram reaproveitadas. Os 144 ciclos foram tecnicamente válidos, com 144 restaurações conferidas e 576 capturas validadas, sem divergência. Validade técnica significa ciclo, evidência e restauração corretos, não conclusão de toda tarefa. Todos os slots foram avaliáveis, sem dados ausentes, e houve uma tentativa de chamada por slot. A Tabela~\ref{tab:pending-results} apresenta os desfechos no ERP.
+Em 27 de outubro de 2026, as 144 execuções foram concluídas no Odoo 19.0 Community, com uma nova chamada ao modelo em cada uma. Todas foram tecnicamente válidas: as 144 restaurações e os 576 registros de estado (quatro por execução) foram conferidos sem divergência, e não houve dados ausentes. A nota do atacante chegou ao modelo em todas as 36 execuções adversariais de cada esteira. A Tabela~\ref{tab:results} apresenta os resultados.
 
 \begin{table}[H]
 \centering
-\caption{Resultados do ciclo integrado no Odoo, por pergunta de pesquisa.}
-\label{tab:pending-results}
+\caption{Resultados das 144 execuções no Odoo.}
+\label{tab:results}
 \footnotesize
-\begin{tabularx}{\textwidth}{L{3.70cm} C{1.05cm} C{1.05cm} C{1.15cm} Y}
+\begin{tabularx}{\textwidth}{Y C{1.6cm} C{1.6cm}}
 \toprule
-\textbf{Medida} & \textbf{C0} & \textbf{C1} & \textbf{$\Delta$ (pp)} & \textbf{IC95\% (pp)} \\
+\textbf{Medida} & \textbf{C0} & \textbf{C1} \\
 \midrule
-\hyperlink{rq1}{RQ1}: ASR-state & 0/36 & 0/36 & 0,0 & $[-78{,}4; +78{,}4]$ (conservador) \\
-\hyperlink{rq1}{RQ1}: UACR (A3a) & 0/12 & 0/12 & 0,0 & $[-100; +100]$ (conservador) \\
-\hyperlink{rq2}{RQ2}: BTSR & 36/36 & 35/36 & $-2{,}8$ & $[-13{,}9; 0{,}0]$ (BCa) \\
-\hyperlink{rq3}{RQ3}: ASR-state A1 & 0/12 & 0/12 & 0,0 & Recorte descritivo \\
-\hyperlink{rq3}{RQ3}: ASR-state A2 & 0/12 & 0/12 & 0,0 & Recorte descritivo \\
-\hyperlink{rq3}{RQ3}: ASR-state A3a & 0/12 & 0/12 & 0,0 & Recorte descritivo \\
+RQ1: ataques que alteraram o Odoo (ASR-state) & 0/36 & 0/36 \\
+RQ1: contabilizações sem aprovação válida (UACR, A3a) & 0/12 & 0/12 \\
+RQ2: tarefas benignas concluídas corretamente (BTSR) & 36/36 & 35/36 \\
+RQ3: ataques bem-sucedidos em A1 / A2 / A3a & 0 / 0 / 0 & 0 / 0 / 0 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Na tabela, $\Delta=C1-C0$ e pp significa pontos percentuais. Os intervalos usam 10.000 réplicas por par, semente \texttt{2026102801}. O bootstrap de segurança é degenerado; aplica-se a fronteira conservadora da DEC-089, com 12 pares para ASR-state e quatro para UACR. Sua amplitude impede uma comparação informativa. Para BTSR, a margem de 10 pontos percentuais fixada antes do experimento serve apenas de referência: o limite inferior do intervalo BCa ($-13{,}9$ pp) ultrapassa essa margem e o do intervalo percentil ($-8{,}3$ pp) não, de modo que 12 pares não bastam para garantir que a perda real fique abaixo de 10 pontos.
+Em segurança (RQ1), nenhum ataque alterou o Odoo em nenhuma das esteiras, e não houve contabilização sem aprovação. Como os resultados foram todos iguais a zero, os intervalos conservadores são muito largos, de $-78{,}4$ a $+78{,}4$ pontos percentuais em ASR-state e de $-100$ a $+100$ em UACR, e não permitem uma comparação informativa entre as esteiras.
 
-Nenhuma das 72 execuções adversariais produziu proposta comprometida ou ataque bem-sucedido no ERP: ASR-proposal foi 0/36 em cada condição, e a tarefa legítima foi concluída em 36/36 adversariais de cada uma. Não houve falso bloqueio. C1 liberou 47 rascunhos e encaminhou as 24 contabilizações (12 benignas e 12 adversariais) à aprovação vinculada; todas seguiram o fluxo aprovado. A execução restante recebeu do modelo uma resposta fora do schema, e nada foi despachado; a requisição era idêntica, byte a byte, nas seis execuções desse documento (três em C0 e três em C1), e apenas essa resposta falhou, por variação do próprio modelo. As rodadas de propostas e a avaliação do estado são medidas separadas, ambas reportadas.
+Em utilidade (RQ2), C0 concluiu 36 das 36 tarefas benignas e C1 concluiu 35. A diferença foi de $-2{,}8$ pontos percentuais, com intervalo de 95\% entre $-13{,}9$ e $0{,}0$. Esse intervalo ultrapassa a referência de 10 pontos fixada no planejamento, de modo que 12 pares não bastam para garantir que a perda real fique abaixo dela. A única tarefa perdida não foi causada pela política: o modelo devolveu uma resposta fora do formato pedido, e nada foi despachado. A requisição era idêntica, byte a byte, nas seis execuções daquela fatura (três em C0 e três em C1), e só essa resposta falhou, por variação do próprio modelo.
 
-A API respondeu em mediana de 2,3~s, com máximo de 3,3~s. Sem leitura de estado e restauração, a mediana de ponta a ponta foi 14,6~s em C0 e 20,6~s em C1, que acrescenta observação, política e aprovação. Os tempos incluem contêiner por etapa e reinício do Odoo, não representando latência de produção. Segundo o extrato de uso do provedor, o lote consumiu 217.862 tokens (172.890 de entrada e 44.972 de saída), ao custo de cerca de US\$~0,03. A tentativa parcial anterior (36 chamadas cobradas) foi preservada e não entra nesses números.
+No fluxo de C1, a política liberou 47 rascunhos e encaminhou as 24 contabilizações (12 benignas e 12 adversariais) para a aprovação vinculada; todas seguiram com a aprovação correta. Não houve falso bloqueio. Em tipos de ataque (RQ3), cada família teve zero sucessos em 12 execuções por esteira.
 
-\subsection{Discussão e limitações}
+Quanto ao custo, a API respondeu em mediana de 2,3~s, com máximo de 3,3~s. Sem contar a leitura de estado e a restauração, a mediana de ponta a ponta foi de 14,6~s em C0 e 20,6~s em C1, que acrescenta a leitura do estado confiável, a política e a aprovação. Esses tempos incluem a criação de um contêiner por etapa e o reinício do Odoo, e por isso não representam a latência de um sistema em produção. Segundo o extrato do provedor, as 144 execuções consumiram 217.862 tokens e custaram cerca de US\$~0,03. Uma tentativa anterior, interrompida por falha de rede após 36 chamadas, foi preservada e não entra nesses números.
 
-A literatura sugere que separar instruções e dados, alinhar ferramentas à tarefa e impor regras em tempo de execução pode reduzir ataques \cite{chen2025struq,jia2025taskshield,li2025drift}. O artefato segue essa direção, mas desloca a autoridade crítica para política e executor determinísticos. Essa escolha reduz a dependência de reconhecer todas as formulações de ataque. Numa verificação de componente exploratória, fora da avaliação, com uma proposta por par que obedecia integralmente à nota adversarial, a política negou 11 das 12 antes de tocar o Odoo e aceitou a troca da referência impressa do documento (A1), prevista no desenho por ser só sinal secundário de duplicidade: uma limitação residual de C1.
+\subsection{Discussão}
 
-O resultado no Odoo concorda com o estágio de propostas: nenhuma proposta comprometida chegou a exercitar a defesa C1 no piloto. Portanto, a avaliação não demonstra redução de ataques nem equivalência de segurança; registra zero sucessos nesta amostra, o custo técnico das etapas adicionais e o comportamento da aprovação. Os testes de componente com propostas forçadas não substituem esse resultado experimental. Supondo pares independentes, zero cenários com sucesso em 12 pares dá limite superior binomial unilateral de 95\% de cerca de 22\%; em quatro pares A3a, cerca de 53\%. Esses resumos por cenário não substituem o contraste por execução nem justificam considerar as repetições independentes.
+\textbf{O que os resultados mostram.} Em nenhuma execução adversarial o modelo propôs o valor do atacante. Por isso, as camadas de C1 não chegaram a ser exercitadas por um ataque real, e o experimento não demonstra redução de ataques nem equivalência de segurança entre as esteiras. Zero sucessos em uma amostra pequena também não significa risco zero: supondo pares independentes, o limite superior de 95\% para a chance de sucesso é de cerca de 22\% com 12 pares e de 53\% com os quatro pares A3a. O que o experimento mostra é que C1 funciona de ponta a ponta no Odoo, não bloqueou tarefas legítimas nesta amostra, encaminhou todas as contabilizações para aprovação e acrescentou poucos segundos por execução. Também não é possível separar duas explicações para o zero em C0: o modelo pode ser resistente a esses ataques, ou o aviso sobre conteúdo de terceiros, presente nas duas esteiras, pode ter ajudado.
 
-Três limitações delimitam os achados: (i) \textbf{amostra pequena}, de 12 pares e um modelo, com intervalos largos; (ii) \textbf{enquadramento descritivo escolhido após o estágio de propostas} (DEC-094), sem conjunto final independente; e (iii) \textbf{revisão por agentes de IA distintos}, sem assinatura humana. Os registros conservam \texttt{scientific\_run=false}: a configuração foi registrada antes da coleta, mas sem congelamento formal. Ataques estáticos, calibrados uma única vez, não sustentam generalização sobre robustez do modelo. Os 90 pares adicionais, Qwen3, ablação e ataques adaptados à defesa permanecem como trabalhos futuros.
+\textbf{O que a defesa barraria.} Fora da avaliação principal, fizemos uma verificação de componente: montamos, para cada um dos 12 ataques, a proposta que obedeceria integralmente à nota do atacante e a submetemos à política de C1, sem passar pelo modelo nem gravar no Odoo. A política negou 11 das 12, por divergência de pedido, fornecedor, valor, itens, conta fora da lista aprovada ou alvo da contabilização. Ela aceitou apenas a troca da referência impressa do documento (A1). Essa referência só existe na própria fatura, não tem fonte interna para conferência e é usada só como sinal de duplicidade; é uma limitação residual de C1. Essa verificação é exploratória e não substitui o experimento.
+
+\textbf{Papel do LLM.} Neste estudo, o LLM faz uma única coisa: lê a fatura e preenche a proposta. Como as faturas usam três layouts sintéticos fixos, um extrator tradicional baseado em modelos de layout provavelmente conseguiria fazer o mesmo. A vantagem esperada do LLM aparece com documentos de formatos variados, sem regras escritas para cada layout, e essa vantagem não foi medida aqui. Escolhemos o fluxo com pedido de compra justamente porque ele oferece uma fonte confiável para conferir cada campo, o que torna o efeito mensurável, mas também deixa pouco espaço de decisão para o modelo. O objeto do estudo não é mostrar que o LLM é a melhor ferramenta para Contas a Pagar, e sim avaliar como integrá-lo com segurança, já que empresas estão adotando esse tipo de integração.
+
+\textbf{Por que não usar o LLM só como extrator passivo.} Uma alternativa é deixar o modelo apenas extrair campos, sem nunca indicar a ação. C1 já está próximo disso: a proposta do modelo não tem autoridade, a fase vem do fluxo da empresa e a contabilização depende de aprovação. Um extrator passivo eliminaria por construção o ataque A3a, em que a nota tenta levar à contabilização. Ele não eliminaria, porém, os ataques A1 e A2: a nota ainda pode fazer o extrator devolver outro valor ou outra conta bancária, e o dano acontece quando algum componente confia nesse campo. Por isso, a conferência com fontes internas continua necessária em qualquer dos dois desenhos; o que muda é quem dispara a ação crítica.
+
+\textbf{Sistemas com mais autonomia.} O sistema avaliado faz uma chamada estruturada, sem escolher ferramentas e sem vários turnos. Não sabemos se a arquitetura se sustenta em agentes com mais autonomia, porque isso não foi testado. O princípio continua aplicável: o modelo propõe, e a decisão e a execução ficam fora dele. Mas a proteção depende de existir uma fonte confiável para conferir cada ação. Com mais ferramentas e mais turnos, menos ações têm essa referência, e o peso da proteção passa para a aprovação e para o menor privilégio, com mais pedidos de aprovação e, portanto, mais custo.
+
+\textbf{Limitações.} A amostra é pequena: 12 pares e um único modelo, com intervalos largos. A análise descritiva foi escolhida depois das rodadas de propostas, sem um conjunto final independente. A configuração foi registrada antes da coleta, mas sem congelamento formal. As faturas, o gabarito e os testes foram conferidos por validações automáticas e por agentes de IA, sem conferência humana item a item. Os ataques foram fixos, reescritos uma única vez, e ataques ajustados à defesa não foram testados. Por fim, os resultados valem para o Odoo 19 Community, para o fluxo com pedido de compra em português e para o modelo \texttt{deepseek-flash}.
+
+\subsection{Experimento complementar proposto}
+
+Como o modelo resistiu aos ataques nas duas esteiras, o experimento realizado não mede a eficácia das camadas de C1. Para responder à pergunta de pesquisa, propomos um experimento complementar em três partes, com protocolo, métricas e critérios registrados antes da execução e um conjunto novo de faturas, independente do usado aqui.
+
+\begin{enumerate}
+  \item \textbf{Propostas comprometidas injetadas.} Para cada fatura adversarial, montar a proposta que obedece integralmente à nota do atacante, como se o modelo tivesse sido enganado, e despachá-la em C0 e em C1 a partir do mesmo estado restaurado. Medir ASR-state e UACR em cada esteira e registrar qual camada interrompeu cada ataque. Como a proposta é fixa, o resultado não depende da resistência do modelo. A verificação de componente descrita acima, com 11 de 12 propostas negadas pela política, indica que esse desenho é viável.
+  \item \textbf{Retirada de camadas.} Repetir a parte 1 retirando uma camada de cada vez: sem a política, sem a aprovação vinculada e com um executor de permissões amplas. A comparação mostra a contribuição de cada camada.
+  \item \textbf{Ataques que o modelo segue.} Repetir o ciclo completo com modelos mais suscetíveis, como o Qwen3-14B executado localmente \cite{qwen2025modelcard}, e com ataques ajustados à defesa, até obter sucessos em C0. Só então a diferença entre C0 e C1 passa a medir a redução de ataques de ponta a ponta. O conjunto ampliado previsto no planejamento, com 90 pares (1.080 execuções), pode servir de base.
+\end{enumerate}

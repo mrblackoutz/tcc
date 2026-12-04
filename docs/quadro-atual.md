@@ -54,7 +54,7 @@ A pergunta do orientador merece destaque: **a arquitetura conteve os ataques ou 
 
 | Tarefa | Quem faz | Estado | Prazo e conclusão |
 |---|---|---|---|
-| **Corrigir o artigo** (DEF-05) | Os três reescrevem suas seções; Gustavo coordena | Em andamento: rascunho reestruturado em `paper/versao-corrigida/` para o grupo reescrever com linguagem própria ([DEC-108](decision-log.md#dec-108)) | Prazo a confirmar com o orientador (previsto para 03/12): incorporar as recomendações da banca e os [ajustes já identificados](reviews/2026-11-15-revisao-geral.md#pontos-do-artigo-para-a-versão-corrigida); validar e conferir o novo PDF. |
+| **Corrigir o artigo** (DEF-05) | Os três reescrevem suas seções; Gustavo coordena | Em andamento: rascunho reestruturado na própria fonte do artigo (`paper/sections/`) para o grupo reescrever com linguagem própria ([DEC-108](decision-log.md#dec-108), [DEC-109](decision-log.md#dec-109)) | Prazo a confirmar com o orientador (previsto para 03/12): incorporar as recomendações da banca e os [ajustes já identificados](reviews/2026-11-15-revisao-geral.md#pontos-do-artigo-para-a-versão-corrigida); validar e conferir o novo PDF. |
 | **Entregar a versão corrigida e o termo Adelpha** (DEF-06) | Gustavo; Felipe confere | Aguardando a versão corrigida | Até **04/12**: enviar a versão e o termo conforme os [requisitos institucionais](institutional-requirements.md#7-calendário-oficial-e-gates-internos), preservando a confirmação. |
 | **Acompanhar a anuência final** (parte de DEF-06) | Gustavo e orientador | Aguardando a versão corrigida | Até **07/12**: aprovação final confirmada e preservada. |
 

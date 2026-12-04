@@ -16,6 +16,7 @@
 \usepackage{enumitem}
 \usepackage{float}
 \usepackage{caption}
+\DeclareCaptionType{quadro}[Quadro][Lista de quadros]
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{url}
@@ -29,7 +30,7 @@
 \definecolor{LinkBlue}{RGB}{0,61,165}
 \definecolor{DraftGray}{RGB}{246,246,246}
 \newif\ifworkingdraft
-\workingdraftfalse % versão aprovada e assinada pelo orientador em 09/11/2026; \workingdrafttrue reativa a caixa de versão de trabalho
+\workingdrafttrue % rascunho da versão corrigida; \workingdraftfalse retira a caixa de rascunho
 \ifdefined\tccfinal\workingdraftfalse\fi
 
 \geometry{
@@ -78,7 +79,7 @@
 \setlist[itemize]{leftmargin=1.8em,itemsep=0.15em,topsep=0.35em}
 \setlist[enumerate]{leftmargin=2.0em,itemsep=0.15em,topsep=0.35em}
 
-\graphicspath{{assets/}}
+\graphicspath{{assets/}{figuras/}}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -133,7 +134,7 @@
 
   \fcolorbox{black!25}{DraftGray}{%
     \parbox{0.91\textwidth}{\centering\small
-      Versão de trabalho, revisada em 31 de outubro de 2026. Contém os resultados auditados de 144 execuções no Odoo, com análise descritiva de segurança e utilidade. Aprovação final do grupo e do orientador pendente.}}
+      Rascunho da versão corrigida após a banca de 01/12/2026, reestruturado com auxílio de IA para ser reescrito pelo grupo com linguagem própria. Não submeter esta versão.}}
   \fi
 \end{center}
 
@@ -147,7 +148,7 @@
 \end{itshape}
 
 \vspace{0.45cm}
-\noindent\textbf{Palavras-chave:} agentes baseados em LLM; prompt injection indireta; defesa em profundidade; ERP; Contas a Pagar.
+\noindent\textbf{Palavras-chave:} modelos de linguagem (LLM); prompt injection indireta; defesa em profundidade; ERP; Contas a Pagar.
 
 \newpage
 
@@ -161,7 +162,7 @@
 \end{itshape}
 
 \vspace{0.45cm}
-\noindent\textbf{Keywords:} LLM-based agents; indirect prompt injection; defense in depth; ERP; accounts payable.
+\noindent\textbf{Keywords:} large language models; indirect prompt injection; defense in depth; ERP; accounts payable.
 
 \vspace{0.75cm}
 
