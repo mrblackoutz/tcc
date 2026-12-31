@@ -84,3 +84,56 @@ Usamos assistentes de IA como apoio em quase todas as etapas, sob coordenação 
 - **Tradução:** o Abstract foi escrito com apoio de IA a partir do Resumo, e o Gemini também foi usado em traduções.
 - **Geração de imagens:** fica de fora porque o artigo não tem imagens geradas por IA; as figuras e tabelas são feitas em LaTeX.
 - **Material suplementar:** é o repositório, com código, testes, dados sintéticos e documentação.
+
+## Versão corrigida após a banca (dezembro de 2026)
+
+A declaração assinada em novembro vale para o PDF único submetido em 09/11. As assinaturas digitais cobrem aquele artigo, e o período declarado termina em outubro. Como a versão corrigida também teve uso de IA em novembro e dezembro, o grupo decidiu, em 04/12, preencher o formulário de novo. As respostas partem das de outubro, com estas mudanças, revisadas por Gustavo:
+
+- o período vai até dezembro;
+- entram os modelos novos: Claude Opus 5.5 e Fable 5.2, além de Gemini Neon 4 e Gemini Carbon 4, informados por Gustavo;
+- entram a montagem e a conferência do texto em LaTeX, a correção ortográfica e a geração das figuras;
+- o uso no laboratório passa a ser descrito como apoio à automação;
+- saem a frase sobre a origem dos números e das referências, que não trata do uso de IA, e a menção aos usos declarados retrospectivamente.
+
+A reestruturação feita com IA depois da banca fica coberta, de forma geral, pela frase de que a IA ajudou a redigir o artigo e pelas finalidades de planejamento da estrutura e de aprimoramento da redação. O detalhe está no [registro de uso de IA](ai-usage.md).
+
+**Sistema(s) de IA utilizado(s):** os mesmos marcados em outubro (Claude, Gemini, ChatGPT, Copilot e Outro).
+
+**Especifique 'Outro':** igual a outubro.
+
+```text
+Codex (OpenAI); Kimi K3 (Moonshot AI); DeepSeek
+```
+
+**Versão, modelo ou data aproximada de uso:**
+
+```text
+Uso contínuo de agosto a dezembro de 2026, com as versões mais recentes disponíveis a cada momento; nem todas as versões foram registradas. Claude (Anthropic): Opus (incluindo o Opus 5.5), Sonnet e Fable 5.1 e 5.2, via Claude Code e assinatura. Codex (OpenAI): modelos da família GPT. Gemini (Google), incluindo Gemini Neon 4 e Gemini Carbon 4. Kimi K3 (Moonshot AI). DeepSeek (deepseek-flash, via API): modelo avaliado nos experimentos, de setembro a outubro de 2026.
+```
+
+**Finalidade do uso:** marcar todas, como em outubro, incluindo Geração de imagens.
+
+**Especificar 'Outra':**
+
+```text
+Busca e validação de referências; revisão técnica e adversarial de código, testes e documentos por modelos diferentes dos que os produziram; revisão das tarefas e do encaminhamento do trabalho; geração das faturas sintéticas (sem valor fiscal) e das notas de ataque usadas no experimento; apoio à automação do laboratório e da execução do experimento; montagem e conferência do texto em LaTeX, correção ortográfica e geração de imagens. O DeepSeek foi o modelo avaliado nos experimentos (objeto do estudo) e não foi usado para redigir o trabalho.
+```
+
+**Em quais partes da produção a IA foi utilizada?** Marcar todas.
+
+**Especificar 'Outro':**
+
+```text
+Resumo e Abstract; figuras; código, testes, dados sintéticos e documentação do repositório do experimento.
+```
+
+**Descreva, de forma sucinta, como a IA foi utilizada:**
+
+```text
+Usamos assistentes de IA como apoio em quase todas as etapas, sob coordenação do grupo, adotando os modelos de maior porte à medida que eram lançados e ficavam disponíveis. Claude (incluindo Opus 5.5 e Fable 5.1 e 5.2, via Claude Code) e Codex ajudaram a redigir o plano de pesquisa e o artigo, a programar o laboratório no Odoo (gateway, política de autorização, executor e scripts de análise), a gerar as faturas sintéticas e as notas de ataque e a revisar as tarefas e o encaminhamento do trabalho. O Gemini (incluindo Neon 4 e Carbon 4) foi usado para tradução e para buscar e validar referências; o Kimi K3, para revisão adversarial de código. A IA também foi usada na montagem e conferência do texto em LaTeX, na correção ortográfica e na geração das figuras. Partes relevantes foram conferidas por um modelo diferente do que as produziu. O DeepSeek foi o modelo avaliado nos experimentos, ou seja, objeto do estudo. O repositório mantém um registro de uso de IA. O artigo declara como limitação as partes revisadas apenas por IA.
+```
+
+**Antes de enviar:**
+
+- confirmar para que foram usados o Gemini Neon 4 e o Carbon 4; o texto repete o uso do Gemini declarado em outubro (tradução e referências);
+- gerar o PDF único para assinatura só com o texto final, porque qualquer mudança depois das assinaturas exige assinar de novo.

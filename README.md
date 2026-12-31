@@ -5,9 +5,9 @@ Trabalho de Conclusão de Curso II em Ciência da Computação, Faculdade de Com
 - **Autores:** Felipe Ujvari Gasparino de Sousa, Gustavo Nascimento Siqueira e Thomaz de Souza Scopel.
 - **Orientador:** Mario Olimpio de Menezes.
 
-**Artefato principal: o [artigo](paper/relatorio_tcc_ii.pdf)** (PDF, 19 páginas). É a versão final, assinada pelos três autores em 04/11/2026 e pelo orientador em 09/11/2026; a fonte LaTeX está em [`paper/`](paper/README.md).
+**Artefato principal: o [artigo](paper/relatorio_tcc_ii.pdf)** (PDF, 18 páginas). É a versão corrigida após a banca, sem as assinaturas e sem a declaração de uso de IA; a fonte LaTeX está em [`paper/`](paper/README.md). A versão submetida à banca em 09/11/2026 está no commit `b30dc3f`.
 
-**Etapa atual: artigo submetido; banca confirmada para 01/12/2026, 18h–19h, no Prédio 31, Sala 202.** Acompanhe responsáveis, tarefas e estados no **[quadro atual do TCC](docs/quadro-atual.md)**: Felipe prepara os slides, Thomaz prepara a arguição e Gustavo prepara a demonstração; ensaios até 30/11. O [backlog anterior](docs/task-backlog.md) permanece como referência técnica ([DEC-105](docs/decision-log.md#dec-105)).
+**Etapa atual: trabalho concluído e aprovado.** A banca foi em 01/12/2026. O fechamento está no [quadro do TCC](docs/quadro-atual.md) ([DEC-110](docs/decision-log.md#dec-110)); o [backlog anterior](docs/task-backlog.md) permanece como referência técnica.
 
 ## Em resumo
 
@@ -38,7 +38,7 @@ Trabalho de Conclusão de Curso II em Ciência da Computação, Faculdade de Com
 
 ## Como conferir e reproduzir
 
-- **O artigo:** `scripts/validate_current_docs.py` e `paper/validate_paper.ps1` conferem páginas, resumos, títulos, citações e metadados. Os resultados e hashes da compilação corrente estão em [`paper/validation-report.json`](paper/validation-report.json).
+- **O artigo:** `scripts/validate_current_docs.py` e `paper/validate_paper.ps1` conferem páginas, resumos, títulos, citações e metadados. O relatório [`paper/validation-report.json`](paper/validation-report.json) descreve a versão submetida em novembro (commit `b30dc3f`).
 - **Os números:** o [resultado do piloto](docs/pilot-state-resultado.md) traz o comando da análise e confere tokens e chamadas com o extrato de uso do provedor. Os registros brutos de cada execução ficam fora do repositório (ver abaixo); aqui estão os hashes que permitem verificá-los.
 - **O código que rodou:** o [manifesto das fontes](reproducibility/pilot-run-sources-2026-10-27.json) lista os 158 arquivos monitorados pela execução, com o hash gravado e o hash no Git. A [revisão geral de 15/11](docs/reviews/2026-11-15-revisao-geral.md) explica as diferenças de quebra de linha e o que foi conferido.
 - **O laboratório:** roda em Docker, com o Odoo construído a partir do commit fixado `a4b877245c9cb5e3d7152d1593a518170f115ca1`. Os passos estão no [runbook](docs/lab-runbook.md) e na seção "Execução local de M1 e M2", abaixo.

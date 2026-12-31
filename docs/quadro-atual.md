@@ -1,10 +1,10 @@
 # TCC — quadro atual
 
-**Atualizado em 04/12/2026.** O [backlog anterior](task-backlog.md) fica como referência técnica, com seus IDs e registros preservados ([decisão de transição](decision-log.md#dec-105)).
+**Atualizado em 30/12/2026. Trabalho concluído.** O [backlog anterior](task-backlog.md) fica como referência técnica, com seus IDs e registros preservados ([decisão de transição](decision-log.md#dec-105)).
 
 ## Onde estamos
 
-**A banca aconteceu em 01/12/2026: aprovado com ressalvas. A próxima etapa é entregar a versão corrigida.** As recomendações e o plano estão na [revisão da banca](reviews/2026-12-01-banca.md) e na [DEC-108](decision-log.md#dec-108).
+**O TCC foi aprovado e está encerrado, conforme informado por Gustavo em 30/12/2026.** A banca, em 01/12/2026, aprovou com ressalvas; o artigo foi corrigido, e a versão corrigida é a que está em [`paper/`](../paper/README.md) ([DEC-110](decision-log.md#dec-110)). As recomendações estão na [revisão da banca](reviews/2026-12-01-banca.md). As seções de preparação abaixo ficam como histórico.
 
 | Etapa encerrada | Estado |
 |---|---|
@@ -25,9 +25,9 @@ A submissão foi confirmada por Gustavo e reconhecida pelo orientador ([registro
 | Dois avaliadores | Confirmados |
 | Suplente | Confirmado |
 
-**Nota final: aguardando.** Dados conferidos na captura do Oriente fornecida em 16/11; [evidência registrada por hash](../reproducibility/institutional-evidence.lock.json), com a imagem fora do Git. Os nomes dos avaliadores e do suplente estão no Oriente e não são publicados neste repositório. O intervalo de 18h–19h é a reserva da banca; a apresentação continua com **15–20 minutos**.
+**Resultado: aprovado.** A nota não é registrada aqui. Dados conferidos na captura do Oriente fornecida em 16/11; [evidência registrada por hash](../reproducibility/institutional-evidence.lock.json), com a imagem fora do Git. Os nomes dos avaliadores e do suplente estão no Oriente e não são publicados neste repositório. O intervalo de 18h–19h é a reserva da banca; a apresentação continua com **15–20 minutos**.
 
-## Agora — preparar a banca
+## Histórico — preparação da banca
 
 Para revisar o projeto, abram o [alinhamento interativo do grupo](../apresentacoes/TCC-alinhamento-do-grupo.html) no navegador. A página funciona offline e traz cenas da fatura, dos caminhos C0 e C1, do Odoo e das 144 execuções. Para ensaiar, usem a [apresentação da banca](../apresentacoes/TCC-apresentacao-banca.pptx), de 19 slides, com as falas nas notas do apresentador. Thomaz abre com a introdução e o referencial teórico (slides 1–6), Gustavo apresenta a metodologia (7–11) e Felipe fecha com os resultados, as limitações e a conclusão (12–19). São cerca de cinco minutos para cada um, 16 no total.
 
@@ -43,7 +43,7 @@ Para preparar os materiais, usar o [artigo entregue](../paper/relatorio_tcc_ii.p
 
 A pergunta do orientador merece destaque: **a arquitetura conteve os ataques ou o modelo já resistia a eles?** O piloto não distingue essas explicações: nenhum ataque comprometeu C0 ou C1. A contribuição está no artefato implementado, na avaliação do estado do ERP e nos dados de custo e aprovação; não foi demonstrada redução de ataques.
 
-## Em seguida — ensaiar e apresentar
+## Histórico — ensaios e apresentação
 
 | Tarefa | Quem faz | Estado | Pronto quando |
 |---|---|---|---|
@@ -54,9 +54,9 @@ A pergunta do orientador merece destaque: **a arquitetura conteve os ataques ou 
 
 | Tarefa | Quem faz | Estado | Prazo e conclusão |
 |---|---|---|---|
-| **Corrigir o artigo** (DEF-05) | Os três reescrevem suas seções; Gustavo coordena | Em andamento: rascunho reestruturado na própria fonte do artigo (`paper/sections/`) para o grupo reescrever com linguagem própria ([DEC-108](decision-log.md#dec-108), [DEC-109](decision-log.md#dec-109)). Já reescritos pelo grupo: Resumo, Abstract, Introdução, Referencial e Seções 3.4 a 3.6; continuam como no rascunho as Seções 3.1 a 3.3, 3.7, 3.8, 4 e 5 | Prazo a confirmar com o orientador (previsto para 03/12): incorporar as recomendações da banca e os [ajustes já identificados](reviews/2026-11-15-revisao-geral.md#pontos-do-artigo-para-a-versão-corrigida); validar e conferir o novo PDF. |
-| **Entregar a versão corrigida e o termo Adelpha** (DEF-06) | Gustavo; Felipe confere | Aguardando a versão corrigida | Até **04/12**: enviar a versão e o termo conforme os [requisitos institucionais](institutional-requirements.md#7-calendário-oficial-e-gates-internos), preservando a confirmação. |
-| **Acompanhar a anuência final** (parte de DEF-06) | Gustavo e orientador | Aguardando a versão corrigida | Até **07/12**: aprovação final confirmada e preservada. |
+| **Corrigir o artigo** (DEF-05) | Os três reescrevem suas seções; Gustavo coordena | Concluído: versão corrigida em [`paper/`](../paper/README.md) ([DEC-110](decision-log.md#dec-110)) | Prazo a confirmar com o orientador (previsto para 03/12): incorporar as recomendações da banca e os [ajustes já identificados](reviews/2026-11-15-revisao-geral.md#pontos-do-artigo-para-a-versão-corrigida); validar e conferir o novo PDF. |
+| **Entregar a versão corrigida e o termo Adelpha** (DEF-06) | Gustavo; Felipe confere | Encerrado, com a aprovação informada por Gustavo; comprovantes fora do Git | Até **04/12**: enviar a versão e o termo conforme os [requisitos institucionais](institutional-requirements.md#7-calendário-oficial-e-gates-internos), preservando a confirmação. |
+| **Acompanhar a anuência final** (parte de DEF-06) | Gustavo e orientador | Encerrado, com a aprovação informada por Gustavo | Até **07/12**: aprovação final confirmada e preservada. |
 
 Datas de 2026. As correções geram uma nova versão; não substituir o original assinado nem alterar resultados, métricas ou defesa para melhorar o resultado.
 

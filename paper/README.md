@@ -10,7 +10,7 @@ No ERP, ASR-state foi 0/36 e UACR 0/12 em cada condição; BTSR foi 36/36 em C0 
 
 Foram corrigidos prompt/envelope comuns, origem das propostas, embaralhamento global, parada conservadora da captura, exceção do provedor e análise sem McNemar. A custódia é uma cópia local DPAPI com restauração verificada, sem imutabilidade ou proteção externa. Os 90 pares adicionais, Qwen3, ablação e ataques adaptados à defesa permanecem como trabalhos futuros. Não há campos de resultado por preencher.
 
-Até 04/12/2026, o PDF era a versão final submetida (hoje no commit `b30dc3f`). A versão submetida inclui também a declaração de uso de IA assinada e fica fora do Git. Após qualquer edição de fonte, sua compilação, relatório e inspeção visual precisam ser renovados na mesma árvore; um `PASS` histórico não vale para a nova fonte.
+Desde 04/12/2026, a fonte e o PDF deste diretório são a **versão corrigida após a banca**, com 18 páginas ([DEC-110](../docs/decision-log.md#dec-110)). A versão submetida em novembro está no commit `b30dc3f`, e é ela que `validation-report.json` e `SUBMISSION_CHECKLIST.md` descrevem. A versão submetida inclui também a declaração de uso de IA assinada e fica fora do Git. Após qualquer edição de fonte, sua compilação, relatório e inspeção visual precisam ser renovados na mesma árvore; um `PASS` histórico não vale para a nova fonte.
 
 ## Versão corrigida (em andamento)
 

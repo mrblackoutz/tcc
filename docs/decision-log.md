@@ -1883,3 +1883,17 @@ Substitui ou é substituída por:
 - **Evidência:** compilação da fonte corrente com 18 páginas, sem erros, caixas excedentes ou citações indefinidas, e validador de documentação aprovado sobre o PDF.
 - **Responsável:** Gustavo pediu; assistente de código moveu, compilou e validou. Sem aceite humano registrado.
 - **Artefatos afetados:** `paper/main.tex`, `paper/sections/`, `paper/figuras/`, `paper/relatorio_tcc_ii.pdf`, README do artigo, revisão da banca, quadro atual e registro de uso de IA.
+
+<a id="dec-110"></a>
+
+## DEC-110 — Versão corrigida publicada e trabalho encerrado
+
+- **Data:** 30/12/2026.
+- **Status:** aceita, a pedido de Gustavo.
+- **Contexto:** Gustavo informou que o trabalho foi aprovado e pediu para commitar e enviar ao GitHub o que restava. Os commits de dezembro ainda estavam só no computador dele, à espera da reescrita do rascunho.
+- **Alternativas:** manter a versão corrigida só localmente, deixando no repositório público o artigo de novembro (rejeitada); publicar a versão corrigida com o histórico como está (adotada).
+- **Decisão:** `paper/` no `main` passa a ser a versão corrigida após a banca. O quadro atual é encerrado.
+- **Consequências:** a versão submetida em novembro continua no commit `b30dc3f`. Os PDFs assinados, a declaração preenchida e os comprovantes seguem fora do Git. Nenhum dado, métrica ou resultado muda.
+- **Evidência:** artigo com 18 páginas, Resumo com 240 palavras, Abstract com 231 e 20/20 referências, com validação aprovada; o texto é o mesmo do arquivo gerado para assinatura em 04/12. A aprovação foi informada por Gustavo; nenhum comprovante foi conferido nesta sessão.
+- **Responsável:** Gustavo.
+- **Artefatos afetados:** `paper/`, README, quadro atual, revisão da banca, respostas da declaração e registro de uso de IA.
